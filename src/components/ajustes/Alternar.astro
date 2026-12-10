@@ -1,0 +1,30 @@
+---
+/** Interruptor (role="switch") com rótulo e descrição associados. */
+interface Props {
+  chave: "semAnimacoes" | "semCores";
+  id: string;
+  titulo: string;
+  descricao: string;
+}
+const { chave, id, titulo, descricao } = Astro.props;
+---
+
+<div class="flex items-center justify-between gap-4">
+  <p class="flex flex-col gap-2">
+    <span id={`${id}-rotulo`} class="flex items-center gap-2 font-bold uppercase">{titulo}</span>
+    <span id={`${id}-desc`} class="text-left">{descricao}</span>
+  </p>
+  <button
+    type="button"
+    role="switch"
+    aria-checked="false"
+    aria-labelledby={`${id}-rotulo`}
+    aria-describedby={`${id}-desc`}
+    data-alternar={chave}
+    class="peer border-secondary aria-checked:bg-secondary group inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full border-2 bg-transparent transition-colors"
+  >
+    <span
+      class="bg-secondary group-aria-checked:bg-on-secondary pointer-events-none block size-4 translate-x-1 rounded-full shadow-lg transition-transform group-aria-checked:translate-x-6"
+    ></span>
+  </button>
+</div>

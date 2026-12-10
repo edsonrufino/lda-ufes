@@ -1,0 +1,37 @@
+---
+/** Escolha do tema de leitura: grupo de opções (radio) nativo. */
+import Icone from "../ui/Icone.astro";
+interface Props {
+  nome: string;
+  class?: string;
+}
+const { nome, class: classe = "" } = Astro.props;
+const temas = [
+  { valor: "light", rotulo: "Claro", fundo: "bg-white", texto: "text-slate-900" },
+  { valor: "dark", rotulo: "Escuro", fundo: "bg-slate-900", texto: "text-white" },
+  { valor: "cream", rotulo: "Creme", fundo: "bg-amber-100", texto: "text-amber-900" },
+];
+---
+
+<fieldset class={`flex w-full flex-col items-center gap-2 lg:gap-4 ${classe}`}>
+  <legend class="sr-only">Tema de leitura</legend>
+  <div class="flex w-full gap-2 md:gap-4">
+    {
+      temas.map((t, i) => (
+        <label
+          class={`relative flex flex-1 cursor-pointer items-center justify-center rounded-lg border border-slate-300 p-4 has-checked:ring-3 has-checked:ring-secondary has-focus-visible:outline-3 has-focus-visible:outline-offset-4 has-focus-visible:outline-(--color-foco) ${t.fundo}`}
+        >
+          <input type="radio" name={nome} value={t.valor} data-pref="tema" checked={i === 0} class="peer sr-only" />
+          <span class={`text-xl font-bold ${t.texto}`} aria-hidden="true">aA</span>
+          <span class="sr-only">{t.rotulo}</span>
+          <span class={`absolute top-1 right-1 hidden peer-checked:block ${t.texto}`}>
+            <Icone nome="check" class="size-4" />
+          </span>
+        </label>
+      ))
+    }
+  </div>
+  <p class="text-sm" aria-hidden="true">
+    Você selecionou o tema <span class="font-bold" data-nome-tema>Claro</span>
+  </p>
+</fieldset>

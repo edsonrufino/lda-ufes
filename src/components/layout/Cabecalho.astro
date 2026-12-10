@@ -1,0 +1,69 @@
+---
+import Icone from "../ui/Icone.astro";
+import { botao } from "../ui/botao";
+import PainelAjustes from "../ajustes/PainelAjustes.astro";
+import BuscaCabecalho from "./BuscaCabecalho.astro";
+import { url } from "../../lib/url";
+
+interface Props {
+  titulo: string;
+  subtitulo: string;
+  linkInicio?: boolean;
+  busca?: boolean;
+  progresso?: boolean;
+  centralizar?: boolean;
+}
+const { titulo, subtitulo, linkInicio = true, busca = true, progresso = true, centralizar = true } = Astro.props;
+---
+
+<header
+  data-cabecalho
+  class={`bg-theme-background shadow-primary/10 fixed top-0 z-20 flex w-full flex-col justify-between shadow-2xl ${progresso ? "pt-4 lg:pt-6" : "py-4 lg:py-6"}`}
+>
+  <div class="mx-auto flex w-full max-w-7xl flex-wrap items-center gap-x-2 gap-y-2 px-4 lg:flex-nowrap lg:justify-between lg:px-5">
+    {
+      linkInicio && (
+        <a
+          href={url()}
+          class={`${botao({ variante: "secondary" })} order-2 max-lg:ml-auto max-lg:size-11 max-lg:border-transparent max-lg:p-0 lg:order-1 lg:min-w-3xs`}
+        >
+          <Icone nome="home" class="size-6" />
+          <span class="max-lg:sr-only">Página inicial</span>
+        </a>
+      )
+    }
+    <div class={`order-1 flex min-w-0 flex-1 flex-col lg:order-2 lg:max-w-md lg:flex-none ${centralizar ? "lg:text-center" : ""}`}>
+      <p class="text-xs uppercase lg:text-sm">{subtitulo}</p>
+      <p class="text-primary text-sm leading-tight font-bold break-words uppercase lg:text-lg">{titulo}</p>
+    </div>
+    {busca && <BuscaCabecalho class="order-3" />}
+    <PainelAjustes class="order-4 lg:order-3" />
+  </div>
+  {
+    progresso && (
+      <div class="mt-4 h-2 w-full lg:mt-6" aria-hidden="true">
+        <div data-progresso-leitura class="bg-primary h-full w-0" />
+      </div>
+    )
+  }
+</header>
+
+<script>
+  // Altura real do cabeçalho (muda com a fonte escolhida): usada no scroll-padding (WCAG 2.4.11)
+  const cabecalho = document.querySelector<HTMLElement>("[data-cabecalho]");
+  if (cabecalho) {
+    const medir = () =>
+      document.documentElement.style.setProperty("--lda-altura-cabecalho", `${cabecalho.offsetHeight}px`);
+    new ResizeObserver(medir).observe(cabecalho);
+    medir();
+  }
+  const barra = document.querySelector<HTMLElement>("[data-progresso-leitura]");
+  if (barra) {
+    const atualizar = () => {
+      const total = document.documentElement.scrollHeight - innerHeight;
+      barra.style.width = `${total > 0 ? Math.min(100, (scrollY / total) * 100) : 0}%`;
+    };
+    addEventListener("scroll", atualizar, { passive: true });
+    atualizar();
+  }
+</script>

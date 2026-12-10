@@ -1,0 +1,76 @@
+---
+/**
+ * Busca no cabeçalho (telas pequenas). O botão de lupa mostra/esconde o formulário
+ * (Disclosure). O formulário é um GET para /pesquisa e funciona mesmo sem JavaScript.
+ */
+import Icone from "../ui/Icone.astro";
+import { botao } from "../ui/botao";
+import { url } from "../../lib/url";
+interface Props {
+  class?: string;
+}
+const { class: classe = "" } = Astro.props;
+---
+
+<div class={`ml-auto lg:hidden ${classe}`} data-busca-cabecalho>
+  <button
+    type="button"
+    aria-expanded="false"
+    aria-controls="busca-cabecalho"
+    aria-label="Buscar no livro"
+    data-abrir-busca
+    class={`${botao({ variante: "ghost", tamanho: "icon" })} text-secondary`}
+  >
+    <Icone nome="search" class="size-5" />
+  </button>
+  <form
+    id="busca-cabecalho"
+    role="search"
+    aria-label="Buscar no livro"
+    action={url("pesquisa/")}
+    method="get"
+    hidden
+    class="bg-theme-background absolute inset-x-0 top-0 z-20 flex items-center gap-1 p-2 px-4"
+  >
+    <label for="busca-cabecalho-campo" class="sr-only">Buscar no livro</label>
+    <input
+      id="busca-cabecalho-campo"
+      name="q"
+      type="search"
+      required
+      placeholder="Buscar"
+      autocomplete="off"
+      class="min-h-11 w-full flex-1 rounded-lg border-2 border-slate-500 bg-transparent px-4"
+    />
+    <button type="submit" aria-label="Buscar" class={`${botao({ variante: "ghost", tamanho: "icon" })} text-secondary`}>
+      <Icone nome="search" class="size-5" />
+    </button>
+    <button type="button" data-fechar-busca aria-label="Fechar busca" class={botao({ variante: "ghost", tamanho: "icon" })}>
+      <Icone nome="close" class="size-5" />
+    </button>
+  </form>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-busca-cabecalho]").forEach((raiz) => {
+    const abrir = raiz.querySelector<HTMLButtonElement>("[data-abrir-busca]")!;
+    const form = raiz.querySelector<HTMLFormElement>("form")!;
+    const campo = form.querySelector<HTMLInputElement>("input")!;
+    // Enquanto a busca cobre o cabeçalho, os controles por baixo ficam inertes (não recebem foco nem clique)
+    const cobertos = () =>
+      [...(raiz.parentElement?.children ?? [])].filter((el) => el !== raiz) as HTMLElement[];
+    const definir = (aberto: boolean) => {
+      form.hidden = !aberto;
+      abrir.inert = aberto;
+      cobertos().forEach((el) => (el.inert = aberto));
+      abrir.setAttribute("aria-expanded", String(aberto));
+      if (aberto) campo.focus();
+      else abrir.focus();
+    };
+    abrir.addEventListener("click", () => definir(true));
+    raiz.querySelector("[data-fechar-busca]")!.addEventListener("click", () => definir(false));
+    form.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") definir(false);
+    });
+  });
+</script>

@@ -1,0 +1,62 @@
+---
+import Icone from "../ui/Icone.astro";
+import { botao } from "../ui/botao";
+import { obterSumario } from "../../lib/livro";
+import { url } from "../../lib/url";
+interface Props {
+  atual: string;
+}
+const { atual } = Astro.props;
+const sumario = await obterSumario();
+const i = sumario.findIndex((s) => s.id === atual);
+const anterior = i > 0 ? sumario[i - 1] : undefined;
+const proximo = i < sumario.length - 1 ? sumario[i + 1] : undefined;
+const classe = botao({ variante: "secondary" });
+---
+
+<nav aria-label="Navegação entre capítulos" class="mx-auto mt-8 md:mt-14 lg:mt-20">
+  <ul class="flex flex-wrap justify-center gap-4 md:gap-10">
+    {
+      !anterior && (
+        <li>
+          <a href={url()} class={classe}>
+            <Icone nome="home" class="size-5" />
+            <span class="max-md:sr-only">Página inicial</span>
+          </a>
+        </li>
+      )
+    }
+    {
+      anterior && (
+        <li>
+          <a href={url(anterior.href)} rel="prev" class={classe}>
+            <Icone nome="arrow_back" class="size-5" />
+            <span class="max-md:sr-only">Capítulo</span> anterior
+            <span class="sr-only">: {anterior.titulo}</span>
+          </a>
+        </li>
+      )
+    }
+    {
+      proximo && (
+        <li>
+          <a href={url(proximo.href)} rel="next" class={classe}>
+            <span class="max-md:sr-only">Próximo</span> capítulo
+            <span class="sr-only">: {proximo.titulo}</span>
+            <Icone nome="arrow_forward" class="size-5" />
+          </a>
+        </li>
+      )
+    }
+    {
+      !proximo && (
+        <li>
+          <a href={url()} class={classe}>
+            <Icone nome="home" class="size-5" />
+            <span class="max-md:sr-only">Página inicial</span>
+          </a>
+        </li>
+      )
+    }
+  </ul>
+</nav>

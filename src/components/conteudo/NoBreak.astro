@@ -1,0 +1,8 @@
+---
+/**
+ * Mantém um trecho na mesma linha (ex.: "10 kg", "R$ 5,00").
+ * Em telas estreitas o trecho volta a quebrar, para não criar rolagem horizontal (WCAG 1.4.10).
+ */
+---
+
+<span class="sm:whitespace-nowrap"><slot /></span>

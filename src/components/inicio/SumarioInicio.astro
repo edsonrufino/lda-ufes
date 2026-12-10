@@ -1,0 +1,98 @@
+---
+/**
+ * Sumário da página inicial. Cada capítulo com seções tem um botão próprio
+ * (aria-expanded) para mostrar/ocultar as seções — antes era uma <div> clicável,
+ * inacessível por teclado.
+ */
+import Icone from "../ui/Icone.astro";
+import { botao } from "../ui/botao";
+import { obterSumario } from "../../lib/livro";
+import { url } from "../../lib/url";
+const sumario = await obterSumario();
+---
+
+<nav aria-labelledby="sumario-inicio-titulo" data-sumario-inicio class="mx-auto flex w-full max-w-5xl flex-col gap-4 rounded-2xl border-2 border-slate-300 px-5 py-4 md:px-8 md:py-6">
+  <div class="flex w-full flex-wrap items-center justify-between gap-4">
+    <h2 id="sumario-inicio-titulo" class="text-primary min-w-0 text-2xl font-bold uppercase">Sumário</h2>
+    <button type="button" aria-expanded="false" data-alternar-todos class={botao({ variante: "secondary" })}>
+      <span data-icone-recolhido><Icone nome="open_in_full" class="size-6" /></span>
+      <span data-icone-expandido hidden><Icone nome="close_fullscreen" class="size-6" /></span>
+      <span class="text-sm max-lg:sr-only" data-rotulo>Expandir sumário</span>
+    </button>
+  </div>
+  <ol class="flex flex-col">
+    {
+      sumario.map((item) => (
+        <li class="flex flex-col border-b-2 border-slate-300 pt-2 pb-3 last:border-b-0 lg:pt-3 lg:pb-5">
+          <div class="flex items-center gap-3">
+            {item.numero !== undefined && (
+              <span class="text-primary text-2xl lg:text-3xl" aria-hidden="true">
+                {String(item.numero).padStart(2, "0")}
+              </span>
+            )}
+            <a href={url(item.href)} class="min-w-0 grow text-base font-bold [overflow-wrap:anywhere] hover:underline lg:text-lg">
+              {item.numero !== undefined && <span class="sr-only">Capítulo {item.numero}: </span>}
+              {item.titulo}
+            </a>
+            {item.secoes.length > 0 && (
+              <button
+                type="button"
+                aria-expanded="false"
+                aria-controls={`secoes-${item.id}`}
+                data-alternar-secoes
+                class={`${botao({ variante: "ghost", tamanho: "icon" })} text-secondary shrink-0`}
+              >
+                <span class="transition-transform" data-seta>
+                  <Icone nome="chevron_right" class="size-7" />
+                </span>
+                <span class="sr-only">Seções de {item.titulo}</span>
+              </button>
+            )}
+          </div>
+          {item.secoes.length > 0 && (
+            <ul id={`secoes-${item.id}`} hidden class="flex flex-col gap-1 pl-8 md:pl-12">
+              {item.secoes.map((s) => (
+                <li class={s.nivel === 3 ? "ps-4" : ""}>
+                  <a href={url(`${item.href}#${s.id}`)} class="block py-1 hover:underline">
+                    {s.titulo}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<script>
+  const raiz = document.querySelector<HTMLElement>("[data-sumario-inicio]");
+  if (raiz) {
+    const botoes = [...raiz.querySelectorAll<HTMLButtonElement>("[data-alternar-secoes]")];
+    const todos = raiz.querySelector<HTMLButtonElement>("[data-alternar-todos]")!;
+    const definir = (b: HTMLButtonElement, aberto: boolean) => {
+      b.setAttribute("aria-expanded", String(aberto));
+      document.getElementById(b.getAttribute("aria-controls")!)!.hidden = !aberto;
+      b.querySelector<HTMLElement>("[data-seta]")!.classList.toggle("rotate-90", aberto);
+    };
+    const atualizarTodos = () => {
+      const tudo = botoes.length > 0 && botoes.every((b) => b.getAttribute("aria-expanded") === "true");
+      todos.setAttribute("aria-expanded", String(tudo));
+      todos.querySelector<HTMLElement>("[data-icone-recolhido]")!.hidden = tudo;
+      todos.querySelector<HTMLElement>("[data-icone-expandido]")!.hidden = !tudo;
+      todos.querySelector<HTMLElement>("[data-rotulo]")!.textContent = tudo ? "Recolher sumário" : "Expandir sumário";
+    };
+    botoes.forEach((b) =>
+      b.addEventListener("click", () => {
+        definir(b, b.getAttribute("aria-expanded") !== "true");
+        atualizarTodos();
+      }),
+    );
+    todos.addEventListener("click", () => {
+      const abrir = todos.getAttribute("aria-expanded") !== "true";
+      botoes.forEach((b) => definir(b, abrir));
+      atualizarTodos();
+    });
+  }
+</script>

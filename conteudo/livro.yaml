@@ -1,0 +1,51 @@
+# ---------------------------------------------------------------
+# Dados gerais do livro
+# Edite os valores à direita dos dois-pontos. Linhas começando com # são comentários.
+# ---------------------------------------------------------------
+
+titulo: Modelo de Livro Acessível Digital
+subtitulo: Livro Digital            # aparece acima do título no cabeçalho
+ano: 2025
+idioma: pt-BR                       # idioma principal do texto (pt-BR, en, es...)
+
+autores:
+  - nome: Nome do autor 1
+  - nome: Nome do autor 2
+  - nome: Nome do autor 3
+
+# Texto de apresentação mostrado na página inicial.
+apresentacao: >
+  Este é um modelo de Livro Digital Acessível (LDA), desenvolvido pelo Laboratório de
+  Design Instrucional (LDI) da Universidade Federal do Espírito Santo (UFES). O objetivo
+  deste projeto é fornecer um template flexível e acessível para a criação de livros
+  digitais, seguindo as diretrizes de acessibilidade e usabilidade.
+
+# Imagem da página inicial (arquivo dentro de conteudo/imagens).
+capa: capa.svg
+# Descreva a imagem se ela transmitir informação. Deixe vazio ("") se for só decorativa.
+capaAlt: ""
+
+rodape: "© 2025 Universidade Federal do Espírito Santo. Distribuído sob a licença GPL v3."
+
+# Ficha catalográfica (CIP). Remova o bloco inteiro se não quiser exibi-la.
+fichaCatalografica:
+  cabecalho:
+    - Dados Internacionais de Catalogação na Publicação (CIP)
+    - (Nome da Biblioteca, Sigla da Instituição, País)
+  autor: Sobrenome, Nome do Autor.
+  codigo: "Código da Obra (Ex: XXXXX)"
+  detalhes:
+    - "Título da obra [recurso eletrônico] / Nome do Autor Sobrenome, Nome do Autor Sobrenome. - Dados eletrônicos. - Edição. - Cidade : Nome da Instituição, Ano."
+    - "Descrição do recurso (ex: X recurso online (não paginado). : il.)."
+    - Inclui bibliografia.
+    - "ISBN: XXX-XX-XXXXXX-X-X"
+  linkAcesso: ""                     # endereço do livro publicado; vazio oculta o link
+  textoLinkAcesso: Link para o recurso online
+  assuntos: "1. Assunto Principal. I. Sobrenome, Nome do Colaborador. II. Sobrenome, Nome do Colaborador. III. Título."
+  cdu: "CDU: XXX"
+  elaboradoPor: "Elaborado por Nome do Bibliotecário – CRB-X XX-XXXXXX/X"
+
+# Estatísticas de acesso (opcional). Informe o ID do Microsoft Clarity para ativar.
+# Atenção: o Clarity grava sessões de navegação; avise os leitores (LGPD).
+analytics:
+  clarity: ""

@@ -1,0 +1,28 @@
+---
+import Icone from "../ui/Icone.astro";
+import { botao } from "../ui/botao";
+import { url } from "../../lib/url";
+interface Props {
+  id: string;
+  valor?: string;
+  class?: string;
+}
+const { id, valor = "", class: classe = "" } = Astro.props;
+---
+
+<form role="search" aria-label="Buscar no livro" action={url("pesquisa/")} method="get" class={`relative flex w-full ${classe}`}>
+  <label for={id} class="sr-only">Buscar no livro</label>
+  <input
+    id={id}
+    name="q"
+    type="search"
+    value={valor}
+    required
+    placeholder="Buscar"
+    autocomplete="off"
+    class="bg-theme-background min-h-11 w-full flex-1 rounded-xl border-2 border-slate-500 py-2 ps-4 pe-14 lg:min-h-12"
+  />
+  <button type="submit" aria-label="Buscar" class={`${botao({ variante: "ghost", tamanho: "icon" })} text-secondary absolute top-0 right-0`}>
+    <Icone nome="search" class="size-5" />
+  </button>
+</form>

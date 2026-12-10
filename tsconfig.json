@@ -1,21 +1,9 @@
 {
-  "files": [],
-  "references": [
-    { "path": "./tsconfig.app.json" },
-    { "path": "./tsconfig.node.json" }
-  ],
+  "extends": "astro/tsconfigs/strict",
+  "include": [".astro/types.d.ts", "**/*"],
+  "exclude": ["dist", "node_modules"],
   "compilerOptions": {
     "baseUrl": ".",
-    "paths": {
-      "@/*": ["src/*"],
-      "@/app/*": ["src/app/*"],
-      "@/pages/*": ["src/pages/*"],
-      "@/components/*": ["src/app/components/*"],
-      "@/config/*": ["src/settings/*"],
-      "@/hooks/*": ["src/app/hooks/*"],
-      "@/types/*": ["src/app/types/*"],
-      "@/contexts/*": ["src/app/providers/*"],
-      "@/utils/*": ["src/app/utils/*"]
-    }
+    "paths": { "@/*": ["src/*"] }
   }
 }

@@ -1,0 +1,30 @@
+---
+import Icone from "../ui/Icone.astro";
+import { botao } from "../ui/botao";
+---
+
+<button
+  type="button"
+  data-botao-topo
+  class={`${botao({ variante: "secondary", tamanho: "icon" })} invisible fixed right-4 bottom-8 z-10 translate-y-4 opacity-0 transition-all duration-150 ease-in-out`}
+>
+  <Icone nome="arrow_upward" class="size-5" />
+  <span class="sr-only">Voltar ao topo</span>
+</button>
+
+<script>
+  const botao = document.querySelector<HTMLButtonElement>("[data-botao-topo]");
+  if (botao) {
+    const atualizar = () => {
+      const visivel = scrollY > innerHeight / 2;
+      botao.classList.toggle("invisible", !visivel);
+      botao.classList.toggle("opacity-0", !visivel);
+    };
+    addEventListener("scroll", atualizar, { passive: true });
+    atualizar();
+    botao.addEventListener("click", () => {
+      scrollTo({ top: 0 });
+      document.querySelector<HTMLElement>("main h1")?.focus({ preventScroll: true });
+    });
+  }
+</script>

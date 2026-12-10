@@ -1,0 +1,193 @@
+@import "tailwindcss";
+@import "./fontes.css";
+@import "katex/dist/katex.min.css";
+
+/* =========================================================
+   Cores e tipografia (personalize aqui a identidade visual)
+   ========================================================= */
+@theme {
+  --font-sans: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, sans-serif;
+  --color-theme: #161616;
+  --color-theme-background: #ffffff;
+  --color-primary: #00605f;
+  --color-secondary: #ab2020;
+  /* Cor do texto sobre fundos primário/secundário (contraste mínimo 4,5:1) */
+  --color-on-primary: #ffffff;
+  --color-on-secondary: #ffffff;
+  --color-code: #f3f4f6;
+  --color-borda: #cad5e2;
+  --color-foco: #ab2020;
+}
+
+html.dark {
+  --color-theme: #dbdbdb;
+  --color-theme-background: #161616;
+  --color-primary: #01b792;
+  --color-secondary: #ff7a7a;
+  --color-on-primary: #161616;
+  --color-on-secondary: #161616;
+  --color-code: #2b2b2b;
+  --color-borda: #5b6472;
+  --color-foco: #ff7a7a;
+}
+
+html.cream {
+  --color-theme-background: #f0e6d2;
+  --color-theme: #2c2c2c;
+  --color-primary: #00605f;
+  --color-secondary: #ab2020;
+  --color-on-primary: #ffffff;
+  --color-on-secondary: #ffffff;
+  --color-code: #e5d9c0;
+  --color-foco: #ab2020;
+}
+
+/* Modo sem cores: tons de cinza com contraste AA (antes: #a9a9a9, 2,35:1) */
+html.sem-cores {
+  --color-theme: #000000;
+  --color-theme-background: #ffffff;
+  --color-primary: #3d3d3d;
+  --color-secondary: #1f1f1f;
+  --color-on-primary: #ffffff;
+  --color-on-secondary: #ffffff;
+  --color-code: #ededed;
+  --color-borda: #8a8a8a;
+  --color-foco: #000000;
+  filter: grayscale(100%);
+}
+
+/* Preferências de leitura (alteradas pelo painel "Ajustes de leitura") */
+:root {
+  --lda-tamanho-fonte: 16px;
+  --lda-espaco-letras: 0em;
+  --lda-altura-linha: 1.5;
+  --lda-altura-cabecalho: 6.5rem;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-theme-background);
+    color: var(--color-theme);
+    font-size: var(--lda-tamanho-fonte);
+    letter-spacing: var(--lda-espaco-letras);
+    line-height: var(--lda-altura-linha);
+    /* Evita que o cabeçalho fixo e os botões flutuantes cubram o item focado (WCAG 2.4.11) */
+    scroll-padding-top: calc(var(--lda-altura-cabecalho) + 1rem);
+    scroll-padding-bottom: 6rem;
+    /* Quebra palavras longas em telas estreitas com fonte grande (WCAG 1.4.10) */
+    overflow-wrap: break-word;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.sem-animacoes) {
+      scroll-behavior: smooth;
+    }
+  }
+
+  p, blockquote, dl, dd, figure, details, li, td, th {
+    letter-spacing: inherit !important;
+    line-height: inherit !important;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    overflow-wrap: anywhere;
+    letter-spacing: inherit !important;
+    line-height: calc(var(--lda-altura-linha) / 1.325) !important;
+  }
+
+  /* Indicador de foco com outline: continua visível no modo de alto contraste (WCAG 2.4.7) */
+  /* Alvos de foco programático (títulos com tabindex=-1) não são controles. */
+  [tabindex="-1"]:focus-visible:not(a, button, input, select, textarea, summary) {
+    outline: none;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-foco);
+    outline-offset: 2px;
+  }
+  .superficie-primaria {
+    --color-foco: var(--color-on-primary);
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+/* Reduzir animações: preferência do sistema ou opção do leitor */
+.sem-animacoes *,
+.sem-animacoes *::before,
+.sem-animacoes *::after {
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
+
+/* =========================================================
+   Texto dos capítulos (Markdown/MDX)
+   ========================================================= */
+@layer components {
+  .prosa h2 {
+    @apply text-primary my-3 text-lg font-semibold md:my-3.5 md:text-xl lg:mt-8 lg:mb-6 lg:text-2xl;
+  }
+  .prosa h3 {
+    @apply text-primary my-2 mb-3 text-lg font-medium md:mt-4 md:mb-3 md:text-xl lg:mt-6 lg:text-2xl;
+  }
+  .prosa h4,
+  .prosa h5,
+  .prosa h6 {
+    @apply text-primary my-1.5 text-base font-medium md:my-2 md:text-lg lg:text-xl;
+  }
+  .prosa p {
+    @apply my-3 md:my-3.5 lg:my-4;
+  }
+  .prosa ul {
+    @apply my-3 list-disc ps-6 md:my-3.5 lg:my-4;
+  }
+  .prosa ol {
+    @apply my-3 list-decimal ps-6 md:my-3.5 lg:my-4;
+  }
+  .prosa li {
+    @apply marker:text-secondary my-1.5 ps-1 md:my-2;
+  }
+  .prosa :not(pre) > code {
+    @apply bg-code rounded px-1 py-0.5 font-mono text-[0.9em] [overflow-wrap:anywhere];
+  }
+  .prosa pre {
+    @apply bg-code my-3 overflow-x-auto rounded p-3 text-sm md:my-3.5 lg:my-4 lg:p-4;
+  }
+  .prosa a {
+    @apply text-primary underline underline-offset-2 hover:decoration-2;
+  }
+  .prosa img {
+    @apply my-3 h-auto max-w-full rounded-lg md:my-3.5 lg:my-4;
+  }
+  .prosa table {
+    @apply border-borda min-w-full border-collapse border text-sm md:text-base;
+  }
+  .prosa th,
+  .prosa td {
+    @apply border-borda border px-3 py-2 text-start align-top;
+  }
+  .prosa th {
+    @apply bg-code font-bold;
+  }
+  .prosa caption {
+    @apply text-primary mb-2 text-start font-semibold;
+  }
+  .prosa blockquote {
+    @apply border-primary bg-primary/20 mb-4 border-s-4 py-4 ps-8 pe-8 md:ps-16;
+  }
+  .prosa strong {
+    @apply font-bold;
+  }
+  .prosa .katex-display {
+    @apply overflow-x-auto overflow-y-hidden py-1;
+  }
+}

@@ -1,0 +1,76 @@
+---
+/**
+ * Sumário em telas pequenas: diálogo modal nativo (<dialog>), que já prende o foco,
+ * fecha com Esc e torna o resto da página inerte.
+ */
+import Icone from "../ui/Icone.astro";
+import { botao } from "../ui/botao";
+import ListaSumario from "./ListaSumario.astro";
+import FormBusca from "./FormBusca.astro";
+import { url } from "../../lib/url";
+interface Props {
+  atual?: string;
+}
+const { atual } = Astro.props;
+---
+
+<button
+  type="button"
+  aria-haspopup="dialog"
+  aria-controls="sumario-movel"
+  data-abrir-sumario
+  class={`${botao({ variante: "secondary", tamanho: "icon" })} fixed right-4 bottom-8 z-10 lg:hidden`}
+>
+  <Icone nome="manage_search" class="size-5" />
+  <span class="sr-only">Abrir sumário</span>
+</button>
+
+<dialog
+  id="sumario-movel"
+  aria-labelledby="sumario-movel-titulo"
+  class="m-auto max-h-[85dvh] w-[calc(100vw-2rem)] max-w-xl overflow-visible bg-transparent p-0 backdrop:bg-black/50 lg:hidden"
+>
+  <nav
+    aria-labelledby="sumario-movel-titulo"
+    class="bg-theme-background text-theme flex max-h-[calc(85dvh-5rem)] flex-col gap-4 overflow-y-auto rounded-2xl border-2 border-slate-300 px-5 py-4"
+  >
+    <div class="flex w-full items-center justify-between gap-4">
+      <h2 id="sumario-movel-titulo" class="text-primary text-2xl font-bold uppercase">Sumário</h2>
+      <a href={url()} class={botao({ variante: "secondary", tamanho: "icon" })}>
+        <Icone nome="home" class="size-6" />
+        <span class="sr-only">Página inicial</span>
+      </a>
+    </div>
+    <FormBusca id="busca-sumario-movel" />
+    <ListaSumario atual={atual} idPrefixo="movel" />
+  </nav>
+  <button type="button" data-fechar-sumario class={`${botao({ variante: "secondary", tamanho: "icon" })} fixed right-4 bottom-8`}>
+    <Icone nome="close" class="size-5" />
+    <span class="sr-only">Fechar sumário</span>
+  </button>
+</dialog>
+
+<script>
+  const dialogo = document.querySelector<HTMLDialogElement>("#sumario-movel");
+  const abrir = document.querySelector<HTMLButtonElement>("[data-abrir-sumario]");
+  if (dialogo && abrir) {
+    abrir.addEventListener("click", () => dialogo.showModal());
+    dialogo.querySelector("[data-fechar-sumario]")!.addEventListener("click", () => dialogo.close());
+    // Clique no fundo escurecido fecha
+    dialogo.addEventListener("click", (e) => {
+      if (e.target === dialogo) dialogo.close();
+    });
+    // Seguir um link fecha o diálogo; o foco vai para o destino (scripts/navegacao.ts)
+    let seguindoLink = false;
+    dialogo.addEventListener("click", (e) => {
+      if ((e.target as HTMLElement).closest("a")) {
+        seguindoLink = true;
+        dialogo.close();
+      }
+    });
+    dialogo.addEventListener("close", () => {
+      if (!seguindoLink) abrir.focus();
+      seguindoLink = false;
+    });
+  }
+</script>

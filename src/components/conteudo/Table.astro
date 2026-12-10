@@ -1,0 +1,25 @@
+---
+/**
+ * <Table caption="Título da tabela">
+ *
+ * | Coluna A | Coluna B |
+ * | -------- | -------- |
+ * | 1        | 2        |
+ *
+ * </Table>
+ * O título vira <caption> da tabela; o contêiner rolável recebe foco por teclado
+ * (tabelas largas em telas pequenas) e nome acessível.
+ */
+interface Props {
+  caption?: string;
+  class?: string;
+}
+const { caption, class: classe = "" } = Astro.props;
+const escapar = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+let html = await Astro.slots.render("default");
+if (caption) html = html.replace(/<table([^>]*)>/, `<table$1><caption>${escapar(caption)}</caption>`);
+---
+
+<div class={`my-6 overflow-x-auto ${classe}`} tabindex="0" role="region" aria-label={caption ?? "Tabela"}>
+  <Fragment set:html={html} />
+</div>

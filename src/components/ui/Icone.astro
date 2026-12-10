@@ -1,0 +1,64 @@
+---
+/** Ícones Material Design (Apache 2.0). Sempre decorativos: o nome acessível fica no botão/link. */
+import home from "@material-design-icons/svg/filled/home.svg?raw";
+import settingsAccessibility from "@material-design-icons/svg/filled/settings_accessibility.svg?raw";
+import close from "@material-design-icons/svg/filled/close.svg?raw";
+import search from "@material-design-icons/svg/filled/search.svg?raw";
+import arrowBack from "@material-design-icons/svg/filled/arrow_back.svg?raw";
+import arrowForward from "@material-design-icons/svg/filled/arrow_forward.svg?raw";
+import arrowUpward from "@material-design-icons/svg/filled/arrow_upward.svg?raw";
+import add from "@material-design-icons/svg/filled/add.svg?raw";
+import remove from "@material-design-icons/svg/filled/remove.svg?raw";
+import chevronRight from "@material-design-icons/svg/filled/chevron_right.svg?raw";
+import textFormat from "@material-design-icons/svg/filled/text_format.svg?raw";
+import contrast from "@material-design-icons/svg/filled/contrast.svg?raw";
+import accessibilityNew from "@material-design-icons/svg/filled/accessibility_new.svg?raw";
+import playArrow from "@material-design-icons/svg/filled/play_arrow.svg?raw";
+import manageSearch from "@material-design-icons/svg/filled/manage_search.svg?raw";
+import openInFull from "@material-design-icons/svg/filled/open_in_full.svg?raw";
+import closeFullscreen from "@material-design-icons/svg/filled/close_fullscreen.svg?raw";
+import textRotationNone from "@material-design-icons/svg/filled/text_rotation_none.svg?raw";
+import wrapText from "@material-design-icons/svg/filled/wrap_text.svg?raw";
+import textFields from "@material-design-icons/svg/filled/text_fields.svg?raw";
+import check from "@material-design-icons/svg/filled/check.svg?raw";
+import openInNew from "@material-design-icons/svg/filled/open_in_new.svg?raw";
+
+const icones = {
+  "home": home,
+  "settings_accessibility": settingsAccessibility,
+  "close": close,
+  "search": search,
+  "arrow_back": arrowBack,
+  "arrow_forward": arrowForward,
+  "arrow_upward": arrowUpward,
+  "add": add,
+  "remove": remove,
+  "chevron_right": chevronRight,
+  "text_format": textFormat,
+  "contrast": contrast,
+  "accessibility_new": accessibilityNew,
+  "play_arrow": playArrow,
+  "manage_search": manageSearch,
+  "open_in_full": openInFull,
+  "close_fullscreen": closeFullscreen,
+  "text_rotation_none": textRotationNone,
+  "wrap_text": wrapText,
+  "text_fields": textFields,
+  "check": check,
+  "open_in_new": openInNew,
+} as const;
+
+export type NomeIcone = keyof typeof icones;
+
+interface Props {
+  nome: NomeIcone;
+  class?: string;
+}
+
+const { nome, class: classe = "size-5" } = Astro.props;
+const svg = (icones[nome] as string)
+  .replace(/ width="\d+" height="\d+"/, "")
+  .replace("<svg ", `<svg aria-hidden="true" focusable="false" fill="currentColor" class="${classe} shrink-0" `);
+---
+
+<Fragment set:html={svg} />

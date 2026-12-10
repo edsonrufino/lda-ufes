@@ -1,0 +1,40 @@
+---
+import { obterLivro } from "../../lib/livro";
+const { fichaCatalografica: f } = await obterLivro();
+---
+
+{
+  f && (
+    <section aria-labelledby="ficha-titulo" class="mx-auto flex w-full max-w-5xl flex-col gap-4 rounded-2xl border-2 border-slate-300 px-5 py-4 md:px-8 md:py-10">
+      <h2 id="ficha-titulo" class="sr-only">Ficha catalográfica</h2>
+      {f.cabecalho.length > 0 && (
+        <div class="mb-4 border-y border-gray-300 py-2 text-center">
+          {f.cabecalho.map((l) => (
+            <p class="my-2 break-words">{l}</p>
+          ))}
+        </div>
+      )}
+      <div>
+        {f.autor && <p class="my-2 ml-16 break-words">{f.autor}</p>}
+        {f.codigo && <p class="float-left my-2 mr-4 break-words">{f.codigo}</p>}
+        <div class="my-2 ml-16 pl-8 break-words">
+          {f.detalhes.map((l) => (
+            <p class="my-2">{l}</p>
+          ))}
+          {f.linkAcesso && (
+            <p class="my-2">
+              Modo de acesso: <a href={f.linkAcesso} class="text-primary underline">{f.textoLinkAcesso}</a>
+            </p>
+          )}
+          {f.assuntos && <p class="my-2">{f.assuntos}</p>}
+          {f.cdu && <p class="my-2 text-right">{f.cdu}</p>}
+        </div>
+      </div>
+      {f.elaboradoPor && (
+        <div class="mt-4 border-t border-gray-300 py-2 text-center">
+          <p class="my-2">{f.elaboradoPor}</p>
+        </div>
+      )}
+    </section>
+  )
+}

@@ -1,0 +1,23 @@
+---
+/**
+ * <Box type="warning">texto</Box>  type: info | warning | success | danger
+ * O tipo aparece como rótulo em texto (antes indicado só pela cor).
+ */
+interface Props {
+  type?: "info" | "warning" | "success" | "danger";
+  titulo?: string;
+}
+const { type = "info", titulo } = Astro.props;
+const estilos = {
+  info: { classe: "bg-primary/10 border-primary text-theme", rotulo: "Informação" },
+  warning: { classe: "bg-yellow-50 border-yellow-600 text-yellow-950", rotulo: "Atenção" },
+  success: { classe: "bg-green-50 border-green-700 text-green-950", rotulo: "Sucesso" },
+  danger: { classe: "bg-red-50 border-red-700 text-red-950", rotulo: "Cuidado" },
+};
+const { classe, rotulo } = estilos[type];
+---
+
+<div class={`my-4 rounded-xl border-2 p-4 [&_a]:text-current! ${classe}`} role="note">
+  <p class="mt-0! font-bold">{titulo ?? rotulo}</p>
+  <slot />
+</div>

@@ -1,0 +1,18 @@
+---
+/** <Activity title="Atividade 1">enunciado</Activity> */
+interface Props {
+  title: string;
+  /** Nível do título (padrão 3). Use 2 se a atividade não estiver dentro de uma seção. */
+  nivel?: 2 | 3 | 4;
+}
+const { title, nivel = 3 } = Astro.props;
+const Tag = `h${nivel}` as "h3";
+const id = `atividade-${title.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-")}`;
+---
+
+<section class="border-primary mb-8 rounded-2xl border-3" aria-labelledby={id}>
+  <Tag id={id} class="bg-primary text-on-primary superficie-primaria m-0! rounded-t-xl p-4 text-base! font-bold md:text-lg! lg:text-xl!">
+    {title}
+  </Tag>
+  <div class="rounded-b-xl p-4"><slot /></div>
+</section>

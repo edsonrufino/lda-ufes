@@ -1,0 +1,257 @@
+---
+/**
+ * Tutorial de boas-vindas (onboarding).
+ * - <dialog> modal nativo: foco preso, Esc fecha, fundo inerte.
+ * - Nome acessível = título do passo atual (aria-labelledby).
+ * - Ao mudar de passo, o foco vai para o título do novo passo, que informa "passo N de 5".
+ * - O indicador de passos é visual (aria-hidden); antes eram botões vazios.
+ */
+import Icone from "../ui/Icone.astro";
+import Logo from "../ui/Logo.astro";
+import { botao } from "../ui/botao";
+import AjusteTema from "../ajustes/AjusteTema.astro";
+import AjusteTexto from "../ajustes/AjusteTexto.astro";
+import Alternar from "../ajustes/Alternar.astro";
+
+const TOTAL = 5;
+const secao = "flex min-h-full w-full flex-col items-center justify-between gap-10 rounded-3xl px-5 lg:min-h-[700px]";
+const tituloClasse = "text-center text-4xl font-bold lg:text-6xl";
+const linkPular = `${botao({ variante: "link", maiusculas: false })} font-medium`;
+---
+
+<dialog
+  id="tutorial"
+  aria-labelledby="tutorial-passo-1"
+  class="m-auto h-dvh max-h-dvh w-full max-w-full overflow-y-auto bg-transparent p-0 backdrop:bg-black/80 lg:h-auto lg:max-h-[95dvh] lg:max-w-5xl"
+>
+  <div class="relative min-h-full">
+    <button
+      type="button"
+      data-tutorial-fechar
+      class={`${botao({ variante: "ghost", tamanho: "icon" })} absolute top-2 right-2 z-10`}
+      data-cor-fechar
+    >
+      <Icone nome="close" class="size-6" />
+      <span class="sr-only">Fechar tutorial</span>
+    </button>
+
+    <!-- Passo 1 -->
+    <section data-passo="1" class={`${secao} bg-primary text-on-primary superficie-primaria`}>
+      <div class="flex flex-1 flex-col justify-center gap-8 pt-14">
+        <div class="flex flex-col items-center gap-8">
+          <Logo class="mx-auto h-24" />
+          <h2 id="tutorial-passo-1" tabindex="-1" class={tituloClasse}>
+            Boas-vindas! <span class="sr-only">(passo 1 de {TOTAL})</span>
+          </h2>
+        </div>
+        <p class="max-w-lg text-center lg:text-xl">
+          Este é um livro digital acessível.<br /><br />Ajuste a interface de acordo com suas preferências e aproveite a leitura!
+        </p>
+      </div>
+      <div class="flex flex-col items-center gap-6 pb-14">
+        <button type="button" data-tutorial-proximo class={botao({ variante: "secondary" })}>
+          Iniciar <Icone nome="play_arrow" class="size-6" />
+        </button>
+        <ol class="flex items-center gap-4" aria-hidden="true">
+          {Array.from({ length: TOTAL }, (_, i) => <li class={i === 0 ? "bg-secondary size-4 rounded-full" : "bg-on-primary/60 size-2.5 rounded-full"} />)}
+        </ol>
+        <button type="button" data-tutorial-fechar class={linkPular}>Pular tutorial</button>
+      </div>
+    </section>
+
+    <!-- Passo 2: tema -->
+    <section data-passo="2" hidden class={`${secao} bg-theme-background text-theme`}>
+      <div class="flex flex-1 flex-col justify-center gap-8 pt-14">
+        <div class="flex flex-col items-center gap-4">
+          <h2 id="tutorial-passo-2" tabindex="-1" class={`text-primary ${tituloClasse}`}>
+            Temas de leitura <span class="sr-only">(passo 2 de {TOTAL})</span>
+          </h2>
+          <p class="text-center lg:text-xl">Altere o contraste entre o texto e a cor de fundo.</p>
+        </div>
+        <AjusteTema nome="lda-tema-tutorial" class="mx-auto max-w-md" />
+        <div class="flex flex-col items-center gap-6 rounded-2xl border-2 border-zinc-400 py-10">
+          <p>Este é um exemplo de texto.</p>
+        </div>
+      </div>
+      <div class="flex flex-col items-center gap-6 pb-14">
+        <div class="flex items-center gap-4">
+          <button type="button" data-tutorial-anterior class={botao({ variante: "secondary" })}><Icone nome="arrow_back" class="size-6" /> Voltar</button>
+          <button type="button" data-tutorial-proximo class={botao({ variante: "secondary" })}>Avançar <Icone nome="play_arrow" class="size-6" /></button>
+        </div>
+        <ol class="flex items-center gap-4" aria-hidden="true">
+          {Array.from({ length: TOTAL }, (_, i) => <li class={i === 1 ? "bg-secondary size-4 rounded-full" : "size-2.5 rounded-full bg-zinc-400"} />)}
+        </ol>
+        <button type="button" data-tutorial-fechar class={`${linkPular} text-secondary`}>Pular tutorial</button>
+      </div>
+    </section>
+
+    <!-- Passo 3: texto -->
+    <section data-passo="3" hidden class={`${secao} bg-theme-background text-theme`}>
+      <div class="flex flex-1 flex-col justify-center gap-8 pt-14">
+        <div class="flex flex-col items-center gap-4">
+          <h2 id="tutorial-passo-3" tabindex="-1" class={`text-primary ${tituloClasse}`}>
+            Ajustes de texto <span class="sr-only">(passo 3 de {TOTAL})</span>
+          </h2>
+          <p class="text-center lg:text-xl">Altere o estilo do texto que aparecerá na tela.</p>
+        </div>
+        <div class="bg-theme-background mx-auto w-full rounded-lg shadow-sm shadow-slate-300 lg:w-[600px] lg:p-6" data-tutorial-texto>
+          <ul data-tela-tutorial="menu" class="flex flex-col">
+            {
+              [
+                { id: "letras", titulo: "Espaçamento entre letras", icone: "text_rotation_none" as const },
+                { id: "linhas", titulo: "Espaçamento entre linhas", icone: "wrap_text" as const },
+                { id: "fonte", titulo: "Tamanho do texto", icone: "text_fields" as const },
+              ].map((o, i) => (
+                <li class={i === 1 ? "border-y-2 border-slate-300" : ""}>
+                  <button type="button" data-tutorial-ir={o.id} class={`${botao({ variante: "ghost", maiusculas: false })} min-h-14! w-full! justify-between rounded-none`}>
+                    <span class="flex items-center gap-2">
+                      <Icone nome={o.icone} class="text-secondary size-5" />
+                      {o.titulo}
+                    </span>
+                    <Icone nome="arrow_forward" class="text-secondary size-5" />
+                  </button>
+                </li>
+              ))
+            }
+          </ul>
+          {
+            (["letras", "linhas", "fonte"] as const).map((tipo) => (
+              <div data-tela-tutorial={tipo} hidden class="flex flex-col gap-2 p-5">
+                <AjusteTexto tipo={tipo} id={`tutorial-${tipo}`} />
+                <button type="button" data-tutorial-voltar-menu aria-label="Voltar para a lista de ajustes de texto" class={`${botao({ variante: "ghost", tamanho: "icon" })} ml-auto`}>
+                  <Icone nome="arrow_back" class="text-secondary size-5" />
+                </button>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+      <div class="flex flex-col items-center gap-6 pb-14">
+        <div class="flex items-center gap-4">
+          <button type="button" data-tutorial-anterior class={botao({ variante: "secondary" })}><Icone nome="arrow_back" class="size-6" /> Voltar</button>
+          <button type="button" data-tutorial-proximo class={botao({ variante: "secondary" })}>Avançar <Icone nome="play_arrow" class="size-6" /></button>
+        </div>
+        <ol class="flex items-center gap-4" aria-hidden="true">
+          {Array.from({ length: TOTAL }, (_, i) => <li class={i === 2 ? "bg-secondary size-4 rounded-full" : "size-2.5 rounded-full bg-zinc-400"} />)}
+        </ol>
+        <button type="button" data-tutorial-fechar class={`${linkPular} text-secondary`}>Pular tutorial</button>
+      </div>
+    </section>
+
+    <!-- Passo 4: sem distrações -->
+    <section data-passo="4" hidden class={`${secao} bg-theme-background text-theme`}>
+      <div class="flex flex-1 flex-col justify-center gap-8 pt-14">
+        <div class="flex flex-col items-center gap-4">
+          <h2 id="tutorial-passo-4" tabindex="-1" class={`text-primary ${tituloClasse}`}>
+            Sem distrações <span class="sr-only">(passo 4 de {TOTAL})</span>
+          </h2>
+          <p class="text-center lg:text-xl">Animações e cores</p>
+        </div>
+        <div class="mx-auto flex w-full max-w-md flex-col gap-6">
+          <Alternar chave="semAnimacoes" id="tutorial-anim" titulo="Reduzir animações" descricao="Quando ativado, remove animações e transições durante a leitura." />
+          <Alternar chave="semCores" id="tutorial-cores" titulo="Modo sem cores" descricao="Quando ativado, exibe o livro em tons de cinza com alto contraste." />
+        </div>
+      </div>
+      <div class="flex flex-col items-center gap-6 pb-14">
+        <div class="flex items-center gap-4">
+          <button type="button" data-tutorial-anterior class={botao({ variante: "secondary" })}><Icone nome="arrow_back" class="size-6" /> Voltar</button>
+          <button type="button" data-tutorial-proximo class={botao({ variante: "secondary" })}>Avançar <Icone nome="play_arrow" class="size-6" /></button>
+        </div>
+        <ol class="flex items-center gap-4" aria-hidden="true">
+          {Array.from({ length: TOTAL }, (_, i) => <li class={i === 3 ? "bg-secondary size-4 rounded-full" : "size-2.5 rounded-full bg-zinc-400"} />)}
+        </ol>
+        <button type="button" data-tutorial-fechar class={`${linkPular} text-secondary`}>Pular tutorial</button>
+      </div>
+    </section>
+
+    <!-- Passo 5 -->
+    <section data-passo="5" hidden class={`${secao} bg-primary text-on-primary superficie-primaria`}>
+      <div class="flex flex-1 flex-col justify-center gap-8 pt-14">
+        <div class="flex flex-col items-center gap-8">
+          <Logo class="mx-auto h-24" />
+          <h2 id="tutorial-passo-5" tabindex="-1" class={tituloClasse}>
+            Tudo certo! <span class="sr-only">(passo 5 de {TOTAL})</span>
+          </h2>
+        </div>
+        <p class="max-w-lg text-center">
+          Sua leitura está prestes a começar, aproveite!<br /><br />Você pode alterar suas preferências a qualquer momento
+          através do painel “Ajustes de leitura”.
+        </p>
+      </div>
+      <div class="flex flex-col items-center gap-6 pb-14">
+        <button type="button" data-tutorial-fechar class={botao({ variante: "secondary" })}>
+          Iniciar leitura <Icone nome="play_arrow" class="size-6" />
+        </button>
+        <ol class="flex items-center gap-4" aria-hidden="true">
+          {Array.from({ length: TOTAL }, (_, i) => <li class={i === 4 ? "bg-secondary size-4 rounded-full" : "bg-on-primary/60 size-2.5 rounded-full"} />)}
+        </ol>
+        <button type="button" data-tutorial-anterior class={linkPular}>Voltar para o tutorial</button>
+      </div>
+    </section>
+  </div>
+</dialog>
+
+<script>
+  const CHAVE = "lda:tutorial-visto";
+  const dialogo = document.querySelector<HTMLDialogElement>("#tutorial")!;
+  const passos = [...dialogo.querySelectorAll<HTMLElement>("[data-passo]")];
+  const fechar = dialogo.querySelector<HTMLElement>("[data-cor-fechar]")!;
+  let atual = 1;
+  let focoAnterior: HTMLElement | null = null;
+
+  const mostrarTelaTexto = (nome: string) => {
+    dialogo.querySelectorAll<HTMLElement>("[data-tela-tutorial]").forEach((t) => (t.hidden = t.dataset.telaTutorial !== nome));
+  };
+
+  const irPara = (n: number, focar = true) => {
+    atual = Math.min(Math.max(n, 1), passos.length);
+    passos.forEach((p) => (p.hidden = Number(p.dataset.passo) !== atual));
+    dialogo.setAttribute("aria-labelledby", `tutorial-passo-${atual}`);
+    // Botão fechar com contraste adequado nos passos de fundo colorido
+    fechar.classList.toggle("text-on-primary", atual === 1 || atual === passos.length);
+    mostrarTelaTexto("menu");
+    if (focar) dialogo.querySelector<HTMLElement>(`#tutorial-passo-${atual}`)?.focus();
+  };
+
+  const abrir = () => {
+    focoAnterior = document.activeElement as HTMLElement | null;
+    irPara(1, false);
+    dialogo.showModal();
+    dialogo.querySelector<HTMLElement>("#tutorial-passo-1")?.focus();
+  };
+
+  dialogo.addEventListener("click", (e) => {
+    const alvo = e.target as HTMLElement;
+    if (alvo.closest("[data-tutorial-proximo]")) irPara(atual + 1);
+    else if (alvo.closest("[data-tutorial-anterior]")) irPara(atual - 1);
+    else if (alvo.closest("[data-tutorial-fechar]")) dialogo.close();
+    else if (alvo.closest("[data-tutorial-ir]")) {
+      const nome = alvo.closest<HTMLElement>("[data-tutorial-ir]")!.dataset.tutorialIr!;
+      mostrarTelaTexto(nome);
+      dialogo.querySelector<HTMLElement>(`[data-tela-tutorial='${nome}'] [data-ajuste] [data-titulo-ajuste]`)?.focus();
+    } else if (alvo.closest("[data-tutorial-voltar-menu]")) {
+      const origem = alvo.closest<HTMLElement>("[data-tela-tutorial]")!.dataset.telaTutorial;
+      mostrarTelaTexto("menu");
+      dialogo.querySelector<HTMLElement>(`[data-tutorial-ir='${origem}']`)?.focus();
+    }
+  });
+
+  const marcarVisto = () => {
+    try {
+      localStorage.setItem(CHAVE, "true");
+    } catch {}
+  };
+  dialogo.addEventListener("cancel", marcarVisto);
+  dialogo.addEventListener("close", () => {
+    marcarVisto();
+    focoAnterior?.focus();
+  });
+
+  document.addEventListener("lda:abrir-tutorial", abrir);
+
+  let visto = false;
+  try {
+    visto = localStorage.getItem(CHAVE) === "true";
+  } catch {}
+  if (!visto) abrir();
+</script>

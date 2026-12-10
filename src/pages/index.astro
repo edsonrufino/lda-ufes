@@ -1,0 +1,24 @@
+---
+import Base from "../layouts/Base.astro";
+import Cabecalho from "../components/layout/Cabecalho.astro";
+import Rodape from "../components/layout/Rodape.astro";
+import BotaoTopo from "../components/layout/BotaoTopo.astro";
+import Banner from "../components/inicio/Banner.astro";
+import SumarioInicio from "../components/inicio/SumarioInicio.astro";
+import FichaCatalografica from "../components/inicio/FichaCatalografica.astro";
+import { obterLivro } from "../lib/livro";
+const livro = await obterLivro();
+---
+
+<Base descricao={livro.apresentacao}>
+  <Cabecalho titulo={livro.titulo} subtitulo={livro.subtitulo} linkInicio={false} progresso={false} centralizar={false} />
+  <main id="conteudo" tabindex="-1" class="mt-[var(--lda-altura-cabecalho)] focus:outline-none">
+    <Banner />
+    <div class="mx-auto my-14 flex w-full max-w-7xl flex-col gap-14 px-4 lg:mt-28 lg:gap-28 lg:px-5">
+      <SumarioInicio />
+      <FichaCatalografica />
+    </div>
+  </main>
+  <Rodape />
+  <BotaoTopo />
+</Base>

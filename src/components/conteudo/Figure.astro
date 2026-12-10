@@ -1,0 +1,34 @@
+---
+/**
+ * <Figure src="grafico.png" alt="Descrição curta">Legenda</Figure>
+ * - src: arquivo em conteudo/imagens (aceita também imgSrc, nome usado no projeto original)
+ * - alt: obrigatório. Use alt="" apenas para imagens decorativas.
+ * - descricao: descrição longa opcional (gráficos, mapas, diagramas), exibida em um "Ver descrição".
+ */
+import { Image } from "astro:assets";
+import { resolverImagem } from "../../lib/imagens";
+interface Props {
+  src?: string;
+  imgSrc?: string;
+  alt: string;
+  descricao?: string;
+}
+const { src, imgSrc, alt, descricao } = Astro.props;
+const arquivo = src ?? imgSrc;
+if (!arquivo) throw new Error("[LDA] <Figure> precisa do atributo src com o nome da imagem.");
+const imagem = resolverImagem(arquivo);
+const temLegenda = Astro.slots.has("default");
+---
+
+<figure class="mx-auto my-8 max-w-3xl">
+  <Image src={imagem} alt={alt ?? ""} class="h-auto w-full rounded-md" />
+  {
+    descricao && (
+      <details class="mt-2 text-sm md:text-base">
+        <summary class="text-primary cursor-pointer font-bold">Ver descrição detalhada da imagem</summary>
+        <p class="mt-2">{descricao}</p>
+      </details>
+    )
+  }
+  {temLegenda && <figcaption class="mt-2 text-sm md:text-base"><slot /></figcaption>}
+</figure>

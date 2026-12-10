@@ -1,0 +1,56 @@
+---
+import { Image } from "astro:assets";
+import Icone from "../ui/Icone.astro";
+import { botao } from "../ui/botao";
+import { obterLivro, obterSumario } from "../../lib/livro";
+import { resolverImagem } from "../../lib/imagens";
+import { url } from "../../lib/url";
+
+const livro = await obterLivro();
+const sumario = await obterSumario();
+const capa = livro.capa ? resolverImagem(livro.capa) : undefined;
+const primeiro = sumario[0];
+---
+
+<section class="relative lg:min-h-[80dvh]" aria-labelledby="titulo-livro">
+  {
+    capa ? (
+      <Image
+        src={capa}
+        alt={livro.capaAlt ?? ""}
+        class="top-0 left-0 z-0 h-32 w-full object-cover sm:h-48 md:h-60 lg:absolute lg:h-full"
+        widths={[640, 1280, 1920]}
+        sizes="100vw"
+      />
+    ) : (
+      <div class="from-primary to-primary/50 top-0 left-0 z-0 h-32 w-full bg-gradient-to-b sm:h-48 md:h-60 lg:absolute lg:h-full" aria-hidden="true" />
+    )
+  }
+  <div class="mx-auto flex w-full max-w-7xl px-4 lg:px-5">
+    <div class="bg-theme-background relative z-1 ml-auto flex flex-col justify-center gap-4 py-4 lg:min-h-[80dvh] lg:max-w-[576px] lg:gap-8 lg:px-20 xl:mr-32">
+      <div class="flex flex-col gap-1">
+        <p class="text-primary text-sm uppercase">{livro.subtitulo} • {livro.ano}</p>
+        <h1 id="titulo-livro" tabindex="-1" class="text-primary mt-2 text-2xl leading-[1.1] font-bold md:text-3xl lg:mt-5 lg:text-4xl xl:text-5xl">
+          {livro.titulo}
+        </h1>
+        {
+          livro.autores.length > 0 && (
+            <ul class="mt-2 flex flex-col gap-1" aria-label="Autores">
+              {livro.autores.map((a) => (
+                <li class="text-sm font-bold md:text-base">{a.nome}</li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+      {livro.apresentacao && <p class="text-sm md:text-base">{livro.apresentacao}</p>}
+      {
+        primeiro && (
+          <a href={url(primeiro.href)} class={botao({ variante: "secondary" })}>
+            <Icone nome="play_arrow" class="size-6" /> Iniciar leitura
+          </a>
+        )
+      }
+    </div>
+  </div>
+</section>

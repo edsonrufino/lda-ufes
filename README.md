@@ -1,141 +1,85 @@
-![Capa do Projeto LDA](github-cover.png)
+# Livro Digital Acessível (LDA) – versão Astro
 
-# Descrição
+O projeto do Livro Digital Acessível (LDA) é uma iniciativa do Laboratório de Design Instrucional (LDI), vinculado à Superintendência de Educação a Distância (SEAD) da Universidade Federal do Espírito Santo (UFES). Foi financiado pela Coordenação de Aperfeiçoamento de Pessoal de Nível Superior (CAPES) por meio do edital Inova EAD 2023.
 
-O projeto do Livro Digital Acessível (LDA) é uma iniciativa do Laboratório de Design Instrucional (LDI), vinculado à Superintendência de Educação a Distância (SEAD) da Universidade Federal do Espírito Santo (UFES).
+Esta é a migração do modelo original (React + Vite, uma SPA) para o [Astro](https://astro.build), um gerador de sites estáticos. O visual é o mesmo; o que muda:
 
-Seu principal objetivo é oferecer uma experiência tecnológica que simplifique o processo de aprendizado e facilite a criação de recursos educacionais abertos de forma gratuita.
+- **Conteúdo separado da apresentação.** Quem escreve o livro mexe só na pasta `conteudo/`. Não é preciso abrir código.
+- **HTML estático.** Cada capítulo é uma página própria: o texto aparece sem JavaScript, links diretos funcionam e o carregamento é mais rápido.
+- **Erros claros.** Campos obrigatórios faltando, imagens inexistentes, imagens sem texto alternativo e títulos que pulam níveis geram avisos com o nome do arquivo e a linha.
+- **Acessibilidade revisada** segundo a WCAG 2.2 (nível AA) e os padrões do WAI-ARIA. Ver [ACESSIBILIDADE.md](ACESSIBILIDADE.md).
 
-Este projeto foi financiado pela Coordenação de Aperfeiçoamento de Pessoal de Nível Superior (CAPES) por meio do edital Inova EAD 2023.
+## Para começar
 
-# Tabela de Conteúdos
+Requisitos: [Node.js](https://nodejs.org) 22 ou mais recente.
 
-- [Descrição](#descrição)
-- [Stack Tecnológica](#stack-tecnológica)
-- [Qualidade de Código e Padronização](#qualidade-de-código-e-padronização)
-- [Estrutura de Pastas](#estrutura-de-pastas)
-- [Estrutura de Páginas](#estrutura-de-páginas)
-- [Configuração e Execução do Projeto](#configuração-e-execução-do-projeto)
-- [Autores](#autores)
-- [Licença](#licença)
+```bash
+npm install       # instala as dependências (uma vez)
+npm run dev       # abre o livro em http://localhost:4321 e atualiza a cada alteração
+npm run build     # gera o site final na pasta dist/
+```
 
-# Stack Tecnológica
+## Onde fica cada coisa
 
-- **React:** Biblioteca JavaScript para construção de interfaces de usuário.
-- **Vite:** Ferramenta de build e desenvolvimento rápido para projetos web modernos.
-- **TypeScript:** Superset do JavaScript que adiciona tipagem estática.
-- **Tailwind CSS:** Framework CSS utilitário para estilização rápida.
-- **MDX:** Permite usar componentes JSX em arquivos Markdown.
+```
+conteudo/                ← tudo o que o autor edita
+├── livro.yaml           título, autores, apresentação, capa, rodapé, ficha catalográfica
+├── capitulos/           um arquivo .mdx por capítulo
+└── imagens/             figuras e capa
+src/                     ← apresentação e funcionamento (não precisa mexer)
+scripts/                 ← teste automático de acessibilidade
+```
 
-# Qualidade de Código e Padronização
+O guia completo para autores está em [AUTORIA.md](AUTORIA.md). O capítulo de exemplo `conteudo/capitulos/guia-de-componentes.mdx` mostra todos os recursos em uso.
 
-- **ESLint:** Ferramenta de linting para JavaScript e TypeScript.
-- **Prettier:** Formatador de código automático.
-- **Husky:** Gerenciamento de git hooks para garantir a qualidade do código antes de commits/pushes (ex: rodar linters e testes).
-- **Lint Staged:** Permite rodar linters/formatadores apenas nos arquivos modificados que estão prestes a serem commitados.
+## Publicar
 
-# Inicialização do Husky (Importante para evitar commits com erros)
+O site gerado em `dist/` é estático e pode ir para qualquer hospedagem (GitHub Pages, servidor da universidade, Netlify etc.).
 
-O Husky é uma ferramenta essencial para garantir a qualidade do código através de git hooks. Para inicializar o Husky no projeto, siga os passos:
+Se o livro não ficar na raiz do domínio, informe o endereço ao gerar o site:
 
-2. **Inicialização do Husky:**
-   ```bash
-   npx husky init
-   ```
+| Variável   | Exemplo                       | Para quê                                  |
+| ---------- | ----------------------------- | ----------------------------------------- |
+| `LDA_SITE` | `https://usuario.github.io`   | Domínio onde o livro será publicado       |
+| `LDA_BASE` | `/meu-livro/`                 | Subpasta. Use `/` para a raiz do domínio  |
 
-# Estrutura de Pastas
+```bash
+LDA_SITE=https://usuario.github.io LDA_BASE=/meu-livro/ npm run build
+```
 
-| Pasta     | Descrição                                  |
-| --------- | ------------------------------------------ |
-| `/app`    | Core do projeto (mantida pelo repositório) |
-| `/home`   | Página inicial                             |
-| `/pages`  | Arquivos das páginas em .mdx               |
-| `/public` | Imagens e arquivos                         |
-| `/fonts`  | Fontes do projeto                          |
-| `/styles` | Folhas de estilo                           |
+Também é possível gravar esses valores num arquivo `.env` (veja `.env.example`).
 
-# Estrutura de Páginas
+### GitHub Pages
 
-O MDX é uma extensão do Markdown que permite incorporar componentes React diretamente nos arquivos de conteúdo. No nosso projeto, utilizamos o MDX para criar páginas dinâmicas onde podemos misturar conteúdo em Markdown com componentes React interativos.
+O fluxo `.github/workflows/publicar.yml` gera e publica o livro a cada envio para a branch `main`, já com o endereço certo. Basta ativar em **Settings → Pages → Source: GitHub Actions**.
 
-| Tipo de Arquivo        | Descrição                                                         |
-| ---------------------- | ----------------------------------------------------------------- |
-| `{nome-da-pagina}.mdx` | Arquivos de conteúdo que combinam Markdown com componentes React. |
+## Teste de acessibilidade
 
-O frontmatter (a seção entre `---` no início do arquivo) é uma característica do MDX que nos permite definir metadados para cada página, como título, ordem e template, que são utilizados para configurar a apresentação e estrutura do capítulo no livro digital.
+```bash
+npm run test:a11y
+```
 
-| Propriedade | Descrição                                                                                           |
-| ----------- | --------------------------------------------------------------------------------------------------- |
-| `order`     | Define a ordem de exibição do capítulo no sumário. Neste caso, é o primeiro capítulo (1).           |
-| `template`  | Especifica o template a ser usado para renderizar o conteúdo. Valores possíveis: `chapter`, `page`. |
-| `title`     | Define o título principal do capítulo que será exibido na página.                                   |
-| `subtitle`  | Fornece um subtítulo ou descrição adicional para o capítulo.                                        |
-| `cover`     | Especifica o caminho para a imagem de capa do capítulo. O diretorio é `./public/covers/`.           |
+Gera o site e verifica, num navegador real:
 
-# Configuração e Execução do Projeto
+- todas as páginas com o [axe-core](https://github.com/dequelabs/axe-core) nos quatro temas (claro, escuro, creme e sem cores), no computador e no celular;
+- o painel de ajustes, o sumário móvel, a busca do cabeçalho e o tutorial, usando só o teclado;
+- o refluxo em 320 px com texto em 32 px e espaçamentos máximos;
+- títulos de página únicos, IDs sem repetição e a busca com caracteres especiais.
 
-Siga os passos abaixo para configurar e executar o projeto localmente:
+Se o Chromium instalado não for o esperado pelo Playwright, indique o caminho com `CHROMIUM_PATH=/caminho/do/chromium`.
 
-1.  **Clone o repositório:**
+Testes automáticos encontram só parte dos problemas. Antes de publicar, teste também com leitor de tela (NVDA, VoiceOver ou TalkBack) e com o alto contraste do Windows.
 
-    ```bash
-    git clone <URL_DO_REPOSITORIO>
-    cd lda-ufes
-    ```
-
-2.  **Instale as dependências:**
-
-    ```bash
-    npm install
-    # ou
-    # yarn install
-    ```
-
-3.  **Execute o projeto em modo de desenvolvimento:**
-
-    ```bash
-    npm run dev
-    # ou
-    # yarn dev
-    ```
-
-    Abra [http://localhost:5173](http://localhost:5173) (ou a porta indicada no terminal) no seu navegador para ver a aplicação.
-
-4.  **Para build de produção:**
-
-    ```bash
-    npm run build
-    # ou
-    # yarn build
-    ```
-
-    Após executar o comando de build, os arquivos otimizados para produção serão gerados na pasta `dist`. Para visualizar a versão de produção localmente, você pode usar um servidor estático como o `serve`:
-
-5.  **Para rodar o linter:**
-    ```bash
-    npm run lint
-    # ou
-    # yarn lint
-    ```
-
-# Autores
+## Autores
 
 Este projeto é uma nova versão de um produto concebido e desenvolvido originalmente pela equipe do Laboratório de Design Instrucional (LDI/SEAD/UFES).
 
-# Licença
+## Licença
 
-Este projeto é distribuído sob a licença GNU General Public License v3 (GPL v3).
+Distribuído sob a licença GNU General Public License v3 (GPL v3). Consulte [LICENSE.md](LICENSE.md).
 
-**Informações de Copyright:**
 - Copyright (c) 2025 Universidade Federal do Espírito Santo
 - Desenvolvido pelo Laboratório de Design Instrucional (LDI/SEAD/UFES)
 - Financiado pela Coordenação de Aperfeiçoamento de Pessoal de Nível Superior (CAPES)
 
-**Características da Licença GPL v3:**
-- ✅ **Software Livre**: Garante que o software permaneça livre para todos os usuários
-- ✅ **Código Aberto**: Exige que o código fonte seja disponibilizado
-- ✅ **Distribuição Gratuita**: Atende aos requisitos de financiamento público da CAPES
-- ✅ **Copyleft**: Versões modificadas devem ser distribuídas sob a mesma licença
-- ✅ **Proteção de Patentes**: Inclui proteções contra patentes de software
-
-Para mais detalhes sobre a licença, consulte o arquivo [LICENSE.md](LICENSE.md).
+Ícones: [Material Design Icons](https://github.com/marella/material-design-icons) (Apache 2.0). Fonte: [Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/) (SIL Open Font License).

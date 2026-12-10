@@ -1,0 +1,11 @@
+---
+interface Props {
+  fonte?: string;
+}
+const { fonte } = Astro.props;
+---
+
+<figure class="mb-4">
+  <blockquote class="border-primary bg-primary/20 border-s-4 py-4 ps-8 pe-8 md:ps-16"><slot /></blockquote>
+  {fonte && <figcaption class="mt-1 text-sm">— {fonte}</figcaption>}
+</figure>

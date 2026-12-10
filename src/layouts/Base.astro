@@ -1,0 +1,73 @@
+---
+import "../styles/global.css";
+import { obterLivro } from "../lib/livro";
+import { url } from "../lib/url";
+import Tutorial from "../components/tutorial/Tutorial.astro";
+
+interface Props {
+  /** Título desta página (aparece na aba do navegador antes do nome do livro). */
+  titulo?: string;
+  descricao?: string;
+}
+const { titulo, descricao } = Astro.props;
+const livro = await obterLivro();
+const tituloAba = titulo ? `${titulo} – ${livro.titulo}` : livro.titulo;
+const clarity = livro.analytics.clarity;
+---
+
+<!doctype html>
+<html lang={livro.idioma} class="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloAba}</title>
+    {descricao && <meta name="description" content={descricao} />}
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" href={url("favicon.svg")} type="image/svg+xml" />
+    <!-- Aplica as preferências de leitura antes da primeira pintura (evita "piscar" de tema) -->
+    <script is:inline>
+      (function () {
+        try {
+          var ls = localStorage, h = document.documentElement;
+          var tema = ls.getItem("lda:tema");
+          if (["light", "dark", "cream"].indexOf(tema) >= 0) h.className = tema;
+          var anim = ls.getItem("lda:sem-animacoes");
+          if (anim === "true" || (anim === null && matchMedia("(prefers-reduced-motion: reduce)").matches))
+            h.classList.add("sem-animacoes");
+          if (ls.getItem("lda:sem-cores") === "true") h.classList.add("sem-cores");
+          var f = ls.getItem("lda:fonte"), l = ls.getItem("lda:letras"), a = ls.getItem("lda:linhas");
+          if (f) h.style.setProperty("--lda-tamanho-fonte", f + "px");
+          if (l) h.style.setProperty("--lda-espaco-letras", l + "em");
+          if (a) h.style.setProperty("--lda-altura-linha", a);
+        } catch (e) {}
+      })();
+    </script>
+    {
+      clarity && (
+        <script is:inline define:vars={{ clarity }}>
+          (function (c, l, a, r, i, t, y) {
+            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+            t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+          })(window, document, "clarity", "script", clarity);
+        </script>
+      )
+    }
+  </head>
+  <body class="text-theme bg-theme-background min-h-dvh">
+    <a
+      href="#conteudo"
+      class="bg-secondary text-on-secondary sr-only z-50 rounded-lg px-4 py-3 font-bold focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+    >
+      Pular para o conteúdo
+    </a>
+    <slot />
+    <Tutorial />
+    <script>
+      import { iniciarPreferencias } from "../scripts/preferencias";
+      import { iniciarNavegacao } from "../scripts/navegacao";
+      iniciarPreferencias();
+      iniciarNavegacao();
+    </script>
+  </body>
+</html>

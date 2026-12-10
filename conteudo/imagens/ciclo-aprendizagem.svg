@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="600" height="420" font-family="sans-serif" font-size="22" text-anchor="middle">
+  <rect width="600" height="420" fill="#ffffff"/>
+  <defs><marker id="s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#00605f"/></marker></defs>
+  <g fill="none" stroke="#00605f" stroke-width="4" marker-end="url(#s)">
+    <path d="M360 70 Q470 80 490 160"/><path d="M490 260 Q470 340 360 350"/><path d="M240 350 Q130 340 110 260"/><path d="M110 160 Q130 80 240 70"/>
+  </g>
+  <g fill="#00605f"><rect x="220" y="30" width="160" height="60" rx="12"/><rect x="420" y="180" width="160" height="60" rx="12"/><rect x="220" y="330" width="160" height="60" rx="12"/><rect x="20" y="180" width="160" height="60" rx="12"/></g>
+  <g fill="#ffffff"><text x="300" y="68">Experiência</text><text x="500" y="218">Reflexão</text><text x="300" y="368">Conceituação</text><text x="100" y="212" font-size="18">Experimen-</text><text x="100" y="232" font-size="18">tação</text></g>
+</svg>

@@ -1,0 +1,42 @@
+---
+/** Um ajuste em escala (tamanho do texto, espaçamento entre letras ou entre linhas). */
+import Icone, { type NomeIcone } from "../ui/Icone.astro";
+import { botao } from "../ui/botao";
+
+interface Props {
+  tipo: "fonte" | "letras" | "linhas";
+  id: string;
+}
+const { tipo, id } = Astro.props;
+
+const info: Record<Props["tipo"], { titulo: string; icone: NomeIcone; inicial: string }> = {
+  letras: { titulo: "Espaçamento entre letras", icone: "text_rotation_none", inicial: "0% (valor recomendado)" },
+  linhas: { titulo: "Espaçamento entre linhas", icone: "wrap_text", inicial: "150% (valor recomendado)" },
+  fonte: { titulo: "Tamanho do texto", icone: "text_fields", inicial: "16 px (valor recomendado)" },
+};
+const { titulo, icone, inicial } = info[tipo];
+const minusculo = titulo.charAt(0).toLowerCase() + titulo.slice(1);
+---
+
+<div role="group" aria-labelledby={`${id}-titulo`} data-ajuste={tipo} class="flex flex-col gap-2">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <p id={`${id}-titulo`} tabindex="-1" data-titulo-ajuste class="text-sm font-bold uppercase">{titulo}</p>
+    <div class="flex items-center gap-1">
+      <button type="button" data-acao="menos" aria-label={`Diminuir ${minusculo}`} class={botao({ variante: "ghost", tamanho: "icon" })}>
+        <Icone nome="remove" class="text-secondary size-7" />
+      </button>
+      <button type="button" data-acao="padrao" aria-label={`Voltar ${minusculo} ao valor recomendado`} disabled class={botao({ variante: "ghost", tamanho: "icon" })}>
+        <Icone nome={icone} class="text-secondary size-7" />
+      </button>
+      <button type="button" data-acao="mais" aria-label={`Aumentar ${minusculo}`} class={botao({ variante: "ghost", tamanho: "icon" })}>
+        <Icone nome="add" class="text-secondary size-7" />
+      </button>
+    </div>
+  </div>
+  <div class="border-primary h-3 w-full border-2" aria-hidden="true">
+    <div data-barra class="bg-primary h-full transition-all duration-300" style="width: 33%"></div>
+  </div>
+  <p class="text-sm">
+    Você selecionou: <span data-status aria-live="polite" class="text-primary font-bold">{inicial}</span>
+  </p>
+</div>

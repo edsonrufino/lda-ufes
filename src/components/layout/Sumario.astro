@@ -1,0 +1,54 @@
+---
+/** Sumário lateral (telas grandes). */
+import Icone from "../ui/Icone.astro";
+import { botao } from "../ui/botao";
+import ListaSumario from "./ListaSumario.astro";
+import FormBusca from "./FormBusca.astro";
+interface Props {
+  atual?: string;
+}
+const { atual } = Astro.props;
+---
+
+<aside class="sticky top-[calc(var(--lda-altura-cabecalho)+1.5rem)] hidden w-full max-w-[25rem] flex-col gap-8 self-start lg:flex" aria-label="Sumário e busca">
+  <FormBusca id="busca-sumario" />
+  <nav
+    aria-labelledby="sumario-titulo"
+    data-sumario
+    class="bg-theme-background flex max-h-[calc(100dvh-var(--lda-altura-cabecalho)-9rem)] w-full flex-col gap-4 overflow-y-auto rounded-2xl border-2 border-slate-300 px-5 py-4 md:px-8 md:py-6"
+  >
+    <div class="flex w-full items-center justify-between gap-4">
+      <h2 id="sumario-titulo" class="text-primary text-2xl font-bold uppercase">Sumário</h2>
+      <button type="button" aria-expanded="true" aria-controls="sumario-lateral" data-minimizar class={botao({ variante: "secondary" })}>
+        <span data-icone-expandido><Icone nome="close_fullscreen" class="size-6" /></span>
+        <span data-icone-minimizado hidden><Icone nome="open_in_full" class="size-6" /></span>
+        <span class="text-sm" data-rotulo>Minimizar</span>
+      </button>
+    </div>
+    <div id="sumario-lateral">
+      <ListaSumario atual={atual} idPrefixo="lateral" />
+    </div>
+  </nav>
+</aside>
+
+<style>
+  [data-sumario][data-minimizado] :global([data-item-sumario]:not([data-atual])),
+  [data-sumario][data-minimizado] :global([data-secoes]) {
+    display: none;
+  }
+</style>
+
+<script>
+  const nav = document.querySelector<HTMLElement>("[data-sumario]");
+  const botao = nav?.querySelector<HTMLButtonElement>("[data-minimizar]");
+  if (nav && botao) {
+    const definir = (minimizado: boolean) => {
+      nav.toggleAttribute("data-minimizado", minimizado);
+      botao.setAttribute("aria-expanded", String(!minimizado));
+      botao.querySelector<HTMLElement>("[data-icone-expandido]")!.hidden = minimizado;
+      botao.querySelector<HTMLElement>("[data-icone-minimizado]")!.hidden = !minimizado;
+      botao.querySelector<HTMLElement>("[data-rotulo]")!.textContent = minimizado ? "Expandir" : "Minimizar";
+    };
+    botao.addEventListener("click", () => definir(!nav.hasAttribute("data-minimizado")));
+  }
+</script>

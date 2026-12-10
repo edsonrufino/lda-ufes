@@ -1,0 +1,17 @@
+---
+import Base from "../layouts/Base.astro";
+import { botao } from "../components/ui/botao";
+import { url } from "../lib/url";
+---
+
+<Base titulo="Página não encontrada">
+  <main
+    id="conteudo"
+    tabindex="-1"
+    class="bg-primary text-on-primary superficie-primaria flex min-h-dvh flex-col items-center justify-center p-6 text-center focus:outline-none"
+  >
+    <h1 class="mb-4 text-4xl font-bold">Ops! Página não encontrada</h1>
+    <p class="mb-8 text-lg">Desculpe, a página que você está procurando não existe.</p>
+    <a href={url()} class={botao({ variante: "secondary" })}>Voltar para a página inicial</a>
+  </main>
+</Base>

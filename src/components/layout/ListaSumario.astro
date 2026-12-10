@@ -1,0 +1,60 @@
+---
+/**
+ * Lista de capítulos e seções. aria-current="page" marca o capítulo aberto
+ * (antes indicado apenas pela cor).
+ */
+import { obterSumario } from "../../lib/livro";
+import { url } from "../../lib/url";
+interface Props {
+  atual?: string;
+  /** Mostra só o capítulo atual (sumário minimizado). */
+  idPrefixo: string;
+}
+const { atual, idPrefixo } = Astro.props;
+const sumario = await obterSumario();
+---
+
+<ol class="flex flex-col" data-lista-sumario>
+  {
+    sumario.map((item) => {
+      const ehAtual = item.id === atual;
+      return (
+        <li
+          class="flex flex-col border-b-2 border-slate-300 pt-2 pb-3 last:border-b-0 lg:pt-3 lg:pb-5"
+          data-item-sumario
+          data-atual={ehAtual ? "" : undefined}
+        >
+          <div class="flex items-center gap-3">
+            {item.numero !== undefined && (
+              <span
+                aria-hidden="true"
+                class={`flex size-10 shrink-0 items-center justify-center rounded-md text-xl lg:text-2xl ${ehAtual ? "bg-primary text-on-primary" : "text-primary"}`}
+              >
+                {String(item.numero).padStart(2, "0")}
+              </span>
+            )}
+            <a
+              href={url(item.href)}
+              aria-current={ehAtual ? "page" : undefined}
+              class="min-w-0 grow rounded-sm text-base font-bold [overflow-wrap:anywhere] hover:underline aria-[current=page]:underline lg:text-lg"
+            >
+              {item.numero !== undefined && <span class="sr-only">Capítulo {item.numero}: </span>}
+              {item.titulo}
+            </a>
+          </div>
+          {item.secoes.length > 0 && (
+            <ul class="flex flex-col gap-1 pl-[52px] md:pl-12" id={`${idPrefixo}-${item.id}`} data-secoes>
+              {item.secoes.map((s) => (
+                <li class={s.nivel === 3 ? "ps-4" : ""}>
+                  <a href={url(`${item.href}#${s.id}`)} class="hover:text-secondary block py-1 hover:underline">
+                    {s.titulo}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </li>
+      );
+    })
+  }
+</ol>

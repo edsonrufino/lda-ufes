@@ -1,0 +1,165 @@
+---
+/**
+ * Painel "Ajustes de leitura" (padrão Disclosure do WAI-ARIA APG).
+ * - aria-expanded/aria-controls no botão; Esc ou clique fora fecham e devolvem o foco.
+ * - Ao trocar de categoria o foco vai para o título da nova tela; ao voltar, para a categoria de origem.
+ */
+import Icone, { type NomeIcone } from "../ui/Icone.astro";
+import { botao } from "../ui/botao";
+import AjusteTexto from "./AjusteTexto.astro";
+import AjusteTema from "./AjusteTema.astro";
+import Alternar from "./Alternar.astro";
+
+interface Props {
+  class?: string;
+}
+const { class: classe = "" } = Astro.props;
+
+const categorias: { id: string; titulo: string; descricao: string; icone: NomeIcone }[] = [
+  { id: "texto", titulo: "Ajuste de texto", descricao: "Altere o tamanho e espaçamento do texto para melhorar sua leitura.", icone: "text_format" },
+  { id: "tema", titulo: "Tema de leitura", descricao: "Altere o tema para mudar as cores do fundo e texto.", icone: "contrast" },
+  { id: "leitura", titulo: "Personalizar leitura", descricao: "Opções adicionais para você.", icone: "accessibility_new" },
+];
+const caixa =
+  "bg-theme-background absolute top-12 right-0 z-30 w-[calc(100vw-2rem)] max-w-[600px] rounded-lg rounded-tr-none p-4 shadow-sm shadow-slate-300 lg:top-14 lg:w-[600px] lg:p-6 max-h-[calc(100dvh-var(--lda-altura-cabecalho))] overflow-y-auto";
+---
+
+<div class={`relative ${classe}`} data-painel-ajustes>
+  <button
+    type="button"
+    aria-expanded="false"
+    aria-controls="painel-ajustes"
+    data-abrir-ajustes
+    class={`${botao({ variante: "secondary" })} max-lg:size-11 max-lg:border-transparent max-lg:p-0 lg:min-w-3xs`}
+  >
+    <span data-icone-fechado><Icone nome="settings_accessibility" class="size-5" /></span>
+    <span data-icone-aberto hidden><Icone nome="close" class="size-5" /></span>
+    <span class="max-lg:sr-only" data-rotulo-ajustes>Ajustes de leitura</span>
+  </button>
+
+  <div id="painel-ajustes" class={caixa} hidden data-painel>
+    <!-- Menu de categorias -->
+    <section data-tela="menu" aria-labelledby="ajustes-titulo">
+      <h2 id="ajustes-titulo" tabindex="-1" class="text-primary mb-4 text-center text-sm font-semibold uppercase lg:mb-8 lg:text-base">
+        Ajustes de leitura
+      </h2>
+      <ul class="flex flex-col gap-4">
+        {
+          categorias.map((c, i) => (
+            <li class={i < categorias.length - 1 ? "border-b border-slate-300 pb-4" : "pb-4"}>
+              <button type="button" data-ir-para={c.id} class="flex w-full cursor-pointer items-center justify-between gap-2 rounded-md text-start">
+                <span class="flex flex-col gap-2">
+                  <span class="text-secondary flex items-center gap-2 font-bold uppercase">
+                    <Icone nome={c.icone} class="size-4" />
+                    {c.titulo}
+                  </span>
+                  <span>{c.descricao}</span>
+                </span>
+                <Icone nome="chevron_right" class="text-secondary size-8" />
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- Ajustes de texto -->
+    <section data-tela="texto" aria-labelledby="ajustes-texto-titulo" hidden>
+      <div class="relative mb-8 flex items-center justify-center">
+        <button type="button" data-voltar class={`${botao({ variante: "ghost", tamanho: "icon" })} absolute -top-2 left-0`} aria-label="Voltar para Ajustes de leitura">
+          <Icone nome="arrow_back" class="text-secondary size-5" />
+        </button>
+        <h2 id="ajustes-texto-titulo" tabindex="-1" class="text-primary text-sm font-semibold uppercase lg:text-base">Ajustes de texto</h2>
+      </div>
+      <div class="flex flex-col gap-6">
+        <AjusteTexto tipo="letras" id="painel-letras" />
+        <AjusteTexto tipo="linhas" id="painel-linhas" />
+        <AjusteTexto tipo="fonte" id="painel-fonte" />
+      </div>
+    </section>
+
+    <!-- Tema -->
+    <section data-tela="tema" aria-labelledby="ajustes-tema-titulo" hidden>
+      <div class="relative mb-8 flex items-center justify-center">
+        <button type="button" data-voltar class={`${botao({ variante: "ghost", tamanho: "icon" })} absolute -top-2 left-0`} aria-label="Voltar para Ajustes de leitura">
+          <Icone nome="arrow_back" class="text-secondary size-5" />
+        </button>
+        <h2 id="ajustes-tema-titulo" tabindex="-1" class="text-primary text-sm font-semibold uppercase lg:text-base">Tema de leitura</h2>
+      </div>
+      <AjusteTema nome="lda-tema-painel" />
+    </section>
+
+    <!-- Personalizar leitura -->
+    <section data-tela="leitura" aria-labelledby="ajustes-leitura-titulo" hidden>
+      <div class="relative mb-8 flex items-center justify-center">
+        <button type="button" data-voltar class={`${botao({ variante: "ghost", tamanho: "icon" })} absolute -top-2 left-0`} aria-label="Voltar para Ajustes de leitura">
+          <Icone nome="arrow_back" class="text-secondary size-5" />
+        </button>
+        <h2 id="ajustes-leitura-titulo" tabindex="-1" class="text-primary text-sm font-semibold uppercase lg:text-base">Personalizar leitura</h2>
+      </div>
+      <div class="flex flex-col gap-6">
+        <Alternar chave="semAnimacoes" id="painel-anim" titulo="Reduzir animações" descricao="Quando ativado, remove animações e transições durante a leitura." />
+        <Alternar chave="semCores" id="painel-cores" titulo="Modo sem cores" descricao="Quando ativado, exibe o livro em tons de cinza com alto contraste." />
+        <button type="button" data-abrir-tutorial class={`${botao({ variante: "ghost", maiusculas: false })} text-secondary self-start underline`}>
+          Ver o tutorial de boas-vindas novamente
+        </button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-painel-ajustes]").forEach((raiz) => {
+    const abrir = raiz.querySelector<HTMLButtonElement>("[data-abrir-ajustes]")!;
+    const painel = raiz.querySelector<HTMLElement>("[data-painel]")!;
+    const telas = [...painel.querySelectorAll<HTMLElement>("[data-tela]")];
+    let origem: string | null = null;
+
+    const mostrarTela = (nome: string, focar = true) => {
+      telas.forEach((t) => (t.hidden = t.dataset.tela !== nome));
+      if (focar) painel.querySelector<HTMLElement>(`[data-tela='${nome}'] h2`)?.focus();
+    };
+
+    const definirAberto = (aberto: boolean, devolverFoco = true) => {
+      painel.hidden = !aberto;
+      abrir.setAttribute("aria-expanded", String(aberto));
+      raiz.querySelector<HTMLElement>("[data-icone-fechado]")!.hidden = aberto;
+      raiz.querySelector<HTMLElement>("[data-icone-aberto]")!.hidden = !aberto;
+      raiz.querySelector("[data-rotulo-ajustes]")!.textContent = aberto ? "Fechar ajustes" : "Ajustes de leitura";
+      if (aberto) mostrarTela("menu", false);
+      else if (devolverFoco) abrir.focus();
+    };
+
+    abrir.addEventListener("click", () => definirAberto(painel.hidden === true, false));
+
+    painel.addEventListener("click", (e) => {
+      const alvo = e.target as HTMLElement;
+      const ir = alvo.closest<HTMLElement>("[data-ir-para]");
+      if (ir) {
+        origem = ir.dataset.irPara!;
+        mostrarTela(origem);
+        return;
+      }
+      if (alvo.closest("[data-voltar]")) {
+        mostrarTela("menu", false);
+        painel.querySelector<HTMLElement>(`[data-ir-para='${origem}']`)?.focus();
+        return;
+      }
+      if (alvo.closest("[data-abrir-tutorial]")) {
+        definirAberto(false, false);
+        document.dispatchEvent(new CustomEvent("lda:abrir-tutorial"));
+      }
+    });
+
+    raiz.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !painel.hidden) {
+        e.stopPropagation();
+        definirAberto(false);
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!painel.hidden && !raiz.contains(e.target as Node)) definirAberto(false, false);
+    });
+  });
+</script>
