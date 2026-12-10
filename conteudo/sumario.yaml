@@ -1,0 +1,18 @@
+# ---------------------------------------------------------------
+# Ordem do livro
+# Cada linha é o nome de um arquivo da pasta conteudo/capitulos, sem o ".md".
+# Os capítulos são numerados nesta ordem. Páginas (tipo: pagina) não recebem número.
+# Um arquivo que não estiver aqui não aparece no livro.
+# ---------------------------------------------------------------
+
+- pagina
+
+# Para agrupar capítulos em partes, use "parte" e "capitulos":
+- parte: "Parte I – Exemplos"
+  capitulos:
+    - capitulo-1
+    - capitulo-2
+
+- parte: "Parte II – Referência"
+  capitulos:
+    - guia-de-recursos

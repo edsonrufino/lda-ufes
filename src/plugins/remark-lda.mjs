@@ -1,17 +1,15 @@
 /**
  * remark-lda
  *
- * 1. Compatibilidade: converte componentes de título usados no projeto original
- *    (<Subtitle>, <H2>, <H3>, <ChapterTitle>, <References>) em títulos Markdown reais,
- *    para que entrem no sumário e recebam âncoras únicas.
- * 2. Verificações de acessibilidade do conteúdo: avisa no terminal sobre imagens sem
- *    texto alternativo, níveis de título pulados, links com texto genérico etc.
- *    Com a variável LDA_ESTRITO=1 os avisos viram erros e interrompem o build.
+ * Verificações de acessibilidade do conteúdo: avisa no terminal sobre imagens sem texto
+ * alternativo, níveis de título pulados, links com texto genérico e problemas nas marcações
+ * ::: (estes vindos de remark-diretivas). Com a variável LDA_ESTRITO=1 os avisos viram erros
+ * e interrompem a geração do livro.
  */
+import { readFileSync } from "node:fs";
 import path from "node:path";
 
 const TEXTO_LINK_GENERICO = /^(clique aqui|aqui|link|saiba mais|leia mais|veja|acesse)$/i;
-const TITULO_COMPONENTE = { Subtitle: 2, H2: 2, H3: 3, ChapterTitle: 2 };
 
 function textoDe(node) {
   if (!node) return "";
@@ -42,36 +40,36 @@ function percorrer(node, visitar, pai = null, indice = 0) {
   return 1;
 }
 
+/**
+ * Nos arquivos .md, o texto chega aqui sem o cabeçalho (---). Este é o número de linhas que
+ * precisam ser somadas para que o aviso aponte a linha certa do arquivo.
+ */
+function linhasDoCabecalho(arquivo, corpo) {
+  try {
+    const original = readFileSync(arquivo, "utf8");
+    if (original === corpo || !original.startsWith("---")) return 0;
+    const fim = original.indexOf("\n---", 3);
+    if (fim < 0) return 0;
+    const antes = original.slice(0, original.indexOf("\n", fim + 1) + 1);
+    const resto = original.slice(antes.length);
+    const deslocamento = antes.split("\n").length - 1;
+    // O corpo pode ter perdido linhas em branco do início.
+    const branco = resto.length - resto.trimStart().length;
+    const linhasBranco = resto.slice(0, branco).split("\n").length - 1;
+    return corpo.trimStart() === corpo ? deslocamento + linhasBranco : deslocamento;
+  } catch {
+    return 0;
+  }
+}
+
 export default function remarkLda() {
   return (tree, file) => {
     const arquivo = path.relative(process.cwd(), file.path || file.history?.[0] || "arquivo");
     const estrito = process.env.LDA_ESTRITO === "1";
     const problemas = [];
-    const avisar = (node, msg) => {
-      const linha = node?.position?.start?.line;
-      problemas.push(`${arquivo}${linha ? `:${linha}` : ""}  ${msg}`);
-    };
-
-    // 1. Componentes de título -> títulos Markdown
-    percorrer(tree, (node) => {
-      if (node.type !== "mdxJsxFlowElement" && node.type !== "mdxJsxTextElement") return;
-      if (node.name in TITULO_COMPONENTE) {
-        if (node.name === "ChapterTitle") {
-          avisar(node, "<ChapterTitle> dentro do texto foi convertido em título de seção (##). O título do capítulo vem do campo 'title'.");
-        }
-        const nivel = Number(atributo(node, "nivel")) || TITULO_COMPONENTE[node.name];
-        const filhos = node.children.length === 1 && node.children[0].type === "paragraph"
-          ? node.children[0].children
-          : node.children;
-        return [{ type: "heading", depth: nivel, children: filhos, position: node.position }];
-      }
-      if (node.name === "References") {
-        return [
-          { type: "heading", depth: 2, children: [{ type: "text", value: "Referências" }], position: node.position },
-          ...node.children,
-        ];
-      }
-    });
+    const extra = file.path ? linhasDoCabecalho(file.path, String(file.value ?? "")) : 0;
+    const local = (linha) => (linha ? `:${linha + extra}` : "");
+    const avisar = (node, msg) => problemas.push(`${arquivo}${local(node?.position?.start?.line)}  ${msg}`);
 
     // 2. Verificações
     let nivelAnterior = 1;
@@ -87,7 +85,7 @@ export default function remarkLda() {
         nivelAnterior = node.depth;
       }
       if (node.type === "image" && !node.alt) {
-        avisar(node, `Imagem "${node.url}" sem texto alternativo. Descreva-a em ![descrição](arquivo). Se for apenas decorativa, ignore este aviso.`);
+        avisar(node, `Imagem "${path.basename(node.url)}" sem texto alternativo. Descreva-a em ![descrição](arquivo). Se for apenas decorativa, ignore este aviso.`);
       }
       if (node.type === "link") {
         const t = textoDe(node).trim();
@@ -95,17 +93,15 @@ export default function remarkLda() {
         else if (TEXTO_LINK_GENERICO.test(t)) avisar(node, `Link com texto genérico ("${t}"). Diga para onde o link leva.`);
       }
       if (node.type === "mdxJsxFlowElement" || node.type === "mdxJsxTextElement") {
-        if (["Figure", "Figura"].includes(node.name) && atributo(node, "alt") === undefined) {
-          avisar(node, `<${node.name}> sem o atributo alt. Descreva a imagem (ou use alt="" se for decorativa).`);
-        }
-        if (["Equation", "Equacao"].includes(node.name) && atributo(node, "imgSrc") && !atributo(node, "alt")) {
-          avisar(node, `<${node.name}> com imagem e sem alt. Escreva como a equação deve ser lida (ou use LaTeX: $$ ... $$).`);
-        }
         if (node.name === "img" && atributo(node, "alt") === undefined) {
           avisar(node, "<img> sem o atributo alt.");
         }
       }
     });
+
+    for (const { linha, msg } of file.data.avisosLda || []) {
+      problemas.push(`${arquivo}${local(linha)}  ${msg}`);
+    }
 
     if (problemas.length) {
       const msg = `\n[LDA] Verificação de acessibilidade do conteúdo:\n  - ${problemas.join("\n  - ")}\n`;

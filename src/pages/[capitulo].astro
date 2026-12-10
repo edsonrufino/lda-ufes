@@ -7,7 +7,6 @@ import Rodape from "../components/layout/Rodape.astro";
 import Sumario from "../components/layout/Sumario.astro";
 import SumarioMovel from "../components/layout/SumarioMovel.astro";
 import NavegacaoCapitulos from "../components/layout/NavegacaoCapitulos.astro";
-import { componentesConteudo } from "../components/conteudo";
 import { obterSumario, type ItemSumario } from "../lib/livro";
 import { resolverImagem } from "../lib/imagens";
 
@@ -19,18 +18,18 @@ export async function getStaticPaths() {
 const { item } = Astro.props as { item: ItemSumario };
 const { data } = item.entrada;
 const { Content } = await render(item.entrada);
-const capa = data.cover ? resolverImagem(data.cover) : undefined;
+const capa = data.capa ? resolverImagem(data.capa) : undefined;
 const rotulo = item.numero !== undefined ? `Capítulo ${item.numero}` : "Página";
 ---
 
-<Base titulo={data.title} descricao={data.subtitle}>
-  <Cabecalho titulo={data.title} subtitulo={data.subtitle ?? rotulo} />
+<Base titulo={data.titulo} descricao={data.subtitulo}>
+  <Cabecalho titulo={data.titulo} subtitulo={data.subtitulo ?? rotulo} />
   <div class="mt-[var(--lda-altura-cabecalho)]">
     {
       capa ? (
         <Image
           src={capa}
-          alt={data.coverAlt ?? ""}
+          alt={data.capaAlt ?? ""}
           class="h-full max-h-48 w-full object-cover md:max-h-64 lg:max-h-96 xl:max-h-120"
           widths={[640, 1280, 1920]}
           sizes="100vw"
@@ -45,11 +44,11 @@ const rotulo = item.numero !== undefined ? `Capítulo ${item.numero}` : "Página
       <article class="prosa">
         <header class="mb-6">
           <h1 tabindex="-1" class="text-primary mb-4 text-2xl font-bold md:text-3xl lg:text-4xl">
-            {item.numero !== undefined && <span class="sr-only">{rotulo}: </span>}{data.title}
+            {item.numero !== undefined && <span class="sr-only">{rotulo}: </span>}{data.titulo}
           </h1>
-          {data.subtitle && <p class="text-primary text-lg font-semibold md:text-xl lg:text-2xl">{data.subtitle}</p>}
+          {data.subtitulo && <p class="text-primary text-lg font-semibold md:text-xl lg:text-2xl">{data.subtitulo}</p>}
         </header>
-        <Content components={componentesConteudo} />
+        <Content />
       </article>
       <NavegacaoCapitulos atual={item.id} />
     </main>

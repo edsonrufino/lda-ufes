@@ -2,6 +2,8 @@
 
 Este modelo segue a **WCAG 2.2, nível AA**, e os padrões de interação do **WAI-ARIA Authoring Practices Guide (APG)**.
 
+Os blocos citados abaixo (`:::nota`, `:::figura`...) são descritos no [guia para autores](AUTORIA.md); o HTML que geram vem de `src/plugins/remark-diretivas.mjs`.
+
 A tabela abaixo liga cada item da revisão feita no projeto original (`lda-ufes`, arquivo `REVISAO-ACESSIBILIDADE.md`) ao que foi feito nesta versão. Todos os itens marcados como resolvidos são verificados por `npm run test:a11y`, exceto quando indicado.
 
 ## Críticos
@@ -12,7 +14,7 @@ A tabela abaixo liga cada item da revisão feita no projeto original (`lda-ufes`
 | C2 | Painel de ajustes sem padrão ARIA e sem gestão de foco | Padrão *disclosure*: `aria-expanded`/`aria-controls`. Ao trocar de tela, o foco vai para o título dela; "voltar" devolve o foco à categoria de origem; `Esc` e clique fora fecham e devolvem o foco ao botão. |
 | C3 | "Animações e cores" desligado quebrava o contraste | Paleta própria para o modo sem cores (tokens `on-primary`/`on-secondary`), testada com o axe. |
 | C4 | Tema escuro: branco sobre verde (2,56:1) | Texto escuro (`#161616`) sobre as cores primária e secundária do tema escuro; blocos de código com fundo próprio. |
-| C5 | Equações e imagens sem alternativa | LaTeX convertido em MathML (KaTeX, saída `htmlAndMathml`); `Equation` é uma `figure` com legenda "Equação N"; `Figure` aceita `descricao` longa; o build avisa sobre imagens sem `alt`. |
+| C5 | Equações e imagens sem alternativa | LaTeX convertido em MathML (KaTeX, saída `htmlAndMathml`); `:::equacao` gera uma `figure`; `:::figura` aceita descrição detalhada (em `details`); o build avisa sobre imagens sem `alt`. |
 | C6 | IDs duplicados, âncoras quebradas | IDs gerados pelo texto completo do título, sem acentos e mantendo números (`subsecao-11`, `subsecao-12`); únicos por página. |
 | C7 | Sumário da Home não abria por teclado | Cada capítulo é um `<button aria-expanded aria-controls>`; botão "Expandir/Recolher sumário" para todos. |
 
@@ -32,7 +34,7 @@ A tabela abaixo liga cada item da revisão feita no projeto original (`lda-ufes`
 | A10 | Um `h1` por página; hierarquia `h2`/`h3` contínua; *landmarks* `header`, `nav` (nomeadas), `main`, `aside`, `footer`. |
 | A11 | Título de aba único em cada página ("Página – Livro"), incluindo busca e 404. |
 | A12 | Não se aplica: cada capítulo é uma página HTML real, e o navegador anuncia a troca. Âncoras internas movem o foco para o título de destino. |
-| A13 | `Strong` usa `<strong>`. |
+| A13 | `:destaque[...]` gera `<strong>`. |
 | A14 | Foco com `outline` de 3 px (visível também no alto contraste do Windows); cor própria sobre superfícies coloridas. |
 
 ## Médios e baixos
@@ -47,11 +49,11 @@ A tabela abaixo liga cada item da revisão feita no projeto original (`lda-ufes`
 | M6 | `prefers-reduced-motion` define o padrão; rolagem suave só sem redução de movimento. |
 | M7 | **Parcial.** Foco por `outline` funciona em `forced-colors`. O tema inicial ainda não segue `prefers-color-scheme` (é mudança de comportamento visual; ver PRIORIDADES-DESIGN.md). |
 | M8 | Barra de progresso de leitura marcada como decorativa (`aria-hidden`). |
-| M9 | `Link` externo com ícone e texto "(abre em nova aba)". |
+| M9 | Links abrem na mesma aba: o leitor decide se quer outra aba (técnica G200 da WCAG). |
 | M10 | O link da ficha catalográfica só aparece se for informado em `livro.yaml`. |
-| M11 | `Note` com título visível e `aria-label`; `Box` com o tipo escrito ("Atenção", "Cuidado"...), não só pela cor; `Blockquote` com `figure`/`figcaption` para a fonte. |
-| M12 | `Activity` como `section` com `aria-labelledby` e `h3`. |
-| M13 | `Table` com `caption`; contêiner rolável focável (`tabindex="0"`, `role="region"`, nome). |
+| M11 | `:::nota` com título visível e `aria-label`; caixas (`:::atencao`, `:::cuidado`...) com o tipo escrito, não só pela cor; `:::citacao` com `figure`/`figcaption` para a fonte. |
+| M12 | `:::atividade` como `section` com `aria-labelledby` e `h3`. |
+| M13 | `:::tabela` com `caption` dentro da tabela; contêiner rolável focável (`tabindex="0"`, `role="region"`, nome). |
 | M14 | O nome acessível dos botões de navegação contém o texto visível e o destino ("Próximo capítulo: …"). |
 | M15 | Listas com recuo único; verificado no teste de refluxo. |
 | B1 | Busca do cabeçalho: foco no campo ao abrir, `Esc` fecha e devolve o foco à lupa; controles cobertos ficam `inert`. |

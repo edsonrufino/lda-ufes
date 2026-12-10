@@ -190,4 +190,85 @@ html.sem-cores {
   .prosa .katex-display {
     @apply overflow-x-auto overflow-y-hidden py-1;
   }
+
+  /* ---------------------------------------------------------------------
+   * Blocos do "Markdown do LDA" (:::nota, :::figura...), gerados por
+   * src/plugins/remark-diretivas.mjs
+   * ------------------------------------------------------------------- */
+  .prosa .lda-titulo-bloco {
+    @apply mt-0 font-bold;
+  }
+  .prosa .lda-nota {
+    @apply bg-primary/30 my-4 rounded-2xl p-4;
+  }
+  .prosa .lda-caixa {
+    @apply my-4 rounded-xl border-2 p-4 [&_a]:text-current!;
+  }
+  .prosa .lda-caixa-informacao {
+    @apply bg-primary/10 border-primary text-theme;
+  }
+  .prosa .lda-caixa-atencao {
+    @apply border-yellow-600 bg-yellow-50 text-yellow-950;
+  }
+  .prosa .lda-caixa-sucesso {
+    @apply border-green-700 bg-green-50 text-green-950;
+  }
+  .prosa .lda-caixa-cuidado {
+    @apply border-red-700 bg-red-50 text-red-950;
+  }
+  .prosa .lda-atividade {
+    @apply border-primary my-8 rounded-2xl border-3;
+  }
+  .prosa .lda-atividade-titulo {
+    @apply bg-primary text-on-primary m-0 rounded-t-xl p-4 text-base font-bold md:text-lg lg:text-xl;
+    --color-foco: var(--color-on-primary);
+  }
+  .prosa .lda-atividade-corpo {
+    @apply rounded-b-xl p-4;
+  }
+  .prosa .lda-citacao {
+    @apply my-4;
+  }
+  .prosa .lda-citacao blockquote {
+    @apply mb-0;
+  }
+  .prosa .lda-citacao figcaption {
+    @apply mt-1 text-sm;
+  }
+  .prosa .lda-figura {
+    @apply mx-auto my-8 max-w-3xl;
+  }
+  .prosa .lda-figura img {
+    @apply my-0 w-full rounded-md;
+  }
+  .prosa .lda-legenda {
+    @apply mt-2 text-sm md:text-base;
+  }
+  .prosa .lda-descricao {
+    @apply mt-2 text-sm md:text-base;
+  }
+  .prosa .lda-descricao summary {
+    @apply text-primary cursor-pointer font-bold;
+  }
+  .prosa .lda-tabela {
+    @apply my-6 overflow-x-auto;
+  }
+  .prosa .lda-tabela caption {
+    @apply mt-0;
+  }
+  .prosa .lda-equacao {
+    @apply my-4 flex flex-col items-start;
+  }
+  .prosa .lda-equacao-formula {
+    @apply border-secondary max-w-full overflow-x-auto rounded-lg border-2 p-2;
+  }
+  .prosa .lda-equacao-formula .katex-display {
+    @apply my-0;
+  }
+  .prosa .lda-destaque {
+    @apply text-primary font-bold;
+  }
+  .prosa .lda-sem-quebra {
+    @apply sm:whitespace-nowrap;
+  }
 }

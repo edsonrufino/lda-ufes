@@ -25,6 +25,26 @@ capa: capa.svg
 # Descreva a imagem se ela transmitir informação. Deixe vazio ("") se for só decorativa.
 capaAlt: ""
 
+# ---------------------------------------------------------------
+# Dados de publicação (opcionais). Aparecem para buscadores e bibliotecas
+# e serão usados também nas versões EPUB e PDF.
+# ---------------------------------------------------------------
+descricao: ""                        # resumo curto do livro; se vazio, usa a apresentação
+editora: Universidade Federal do Espírito Santo
+local: Vitória
+edicao: "1. ed."
+isbn: ""
+licenca:
+  nome: GNU General Public License v3
+  url: https://www.gnu.org/licenses/gpl-3.0.html
+
+# Resumo dos recursos de acessibilidade, em linguagem simples.
+acessibilidade:
+  resumo: >
+    Este livro pode ser lido com leitor de tela e navegado pelo teclado. Todas as imagens
+    têm texto alternativo, e gráficos e diagramas têm descrição detalhada. As equações
+    estão em MathML. O leitor pode mudar o tamanho da letra, o espaçamento e as cores.
+
 rodape: "© 2025 Universidade Federal do Espírito Santo. Distribuído sob a licença GPL v3."
 
 # Ficha catalográfica (CIP). Remova o bloco inteiro se não quiser exibi-la.

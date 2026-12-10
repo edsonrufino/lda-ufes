@@ -6,9 +6,9 @@
  */
 import Icone from "../ui/Icone.astro";
 import { botao } from "../ui/botao";
-import { obterSumario } from "../../lib/livro";
-import { url } from "../../lib/url";
-const sumario = await obterSumario();
+import { agruparPorParte, obterSumario } from "../../lib/livro";
+import ItemSumarioInicio from "./ItemSumarioInicio.astro";
+const grupos = agruparPorParte(await obterSumario());
 ---
 
 <nav aria-labelledby="sumario-inicio-titulo" data-sumario-inicio class="mx-auto flex w-full max-w-5xl flex-col gap-4 rounded-2xl border-2 border-slate-300 px-5 py-4 md:px-8 md:py-6">
@@ -22,46 +22,20 @@ const sumario = await obterSumario();
   </div>
   <ol class="flex flex-col">
     {
-      sumario.map((item) => (
-        <li class="flex flex-col border-b-2 border-slate-300 pt-2 pb-3 last:border-b-0 lg:pt-3 lg:pb-5">
-          <div class="flex items-center gap-3">
-            {item.numero !== undefined && (
-              <span class="text-primary text-2xl lg:text-3xl" aria-hidden="true">
-                {String(item.numero).padStart(2, "0")}
-              </span>
-            )}
-            <a href={url(item.href)} class="min-w-0 grow text-base font-bold [overflow-wrap:anywhere] hover:underline lg:text-lg">
-              {item.numero !== undefined && <span class="sr-only">Capítulo {item.numero}: </span>}
-              {item.titulo}
-            </a>
-            {item.secoes.length > 0 && (
-              <button
-                type="button"
-                aria-expanded="false"
-                aria-controls={`secoes-${item.id}`}
-                data-alternar-secoes
-                class={`${botao({ variante: "ghost", tamanho: "icon" })} text-secondary shrink-0`}
-              >
-                <span class="transition-transform" data-seta>
-                  <Icone nome="chevron_right" class="size-7" />
-                </span>
-                <span class="sr-only">Seções de {item.titulo}</span>
-              </button>
-            )}
-          </div>
-          {item.secoes.length > 0 && (
-            <ul id={`secoes-${item.id}`} hidden class="flex flex-col gap-1 pl-8 md:pl-12">
-              {item.secoes.map((s) => (
-                <li class={s.nivel === 3 ? "ps-4" : ""}>
-                  <a href={url(`${item.href}#${s.id}`)} class="block py-1 hover:underline">
-                    {s.titulo}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
-        </li>
-      ))
+      grupos.map((grupo, g) =>
+        grupo.parte ? (
+          <li class="flex flex-col border-b-2 border-slate-300 pt-4 last:border-b-0">
+            <h3 id={`inicio-parte-${g}`} class="text-secondary text-base font-bold uppercase lg:text-lg">
+              {grupo.parte}
+            </h3>
+            <ol class="flex flex-col" aria-labelledby={`inicio-parte-${g}`}>
+              {grupo.itens.map((item) => <ItemSumarioInicio item={item} />)}
+            </ol>
+          </li>
+        ) : (
+          grupo.itens.map((item) => <ItemSumarioInicio item={item} />)
+        ),
+      )
     }
   </ol>
 </nav>

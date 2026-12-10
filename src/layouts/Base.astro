@@ -13,6 +13,35 @@ const { titulo, descricao } = Astro.props;
 const livro = await obterLivro();
 const tituloAba = titulo ? `${titulo} – ${livro.titulo}` : livro.titulo;
 const clarity = livro.analytics.clarity;
+const resumo = descricao ?? livro.descricao ?? livro.apresentacao.replace(/\s+/g, " ").trim().slice(0, 300);
+
+// Metadados do livro para buscadores e bibliotecas (schema.org), incluindo os recursos de acessibilidade.
+const metadados = {
+  "@context": "https://schema.org",
+  "@type": "Book",
+  name: livro.titulo,
+  inLanguage: livro.idioma,
+  datePublished: livro.ano,
+  author: livro.autores.map((a) => ({ "@type": "Person", name: a.nome })),
+  ...(livro.editora && { publisher: { "@type": "Organization", name: livro.editora } }),
+  ...(livro.isbn && { isbn: livro.isbn }),
+  ...(livro.edicao && { bookEdition: livro.edicao }),
+  ...(livro.licenca && { license: livro.licenca.url ?? livro.licenca.nome }),
+  bookFormat: "https://schema.org/EBook",
+  accessMode: ["textual", "visual"],
+  accessModeSufficient: [["textual"]],
+  accessibilityFeature: [
+    "alternativeText",
+    "longDescription",
+    "MathML",
+    "structuralNavigation",
+    "tableOfContents",
+    "readingOrder",
+    "displayTransformability",
+  ],
+  accessibilityHazard: ["noFlashingHazard", "noMotionSimulationHazard", "noSoundHazard"],
+  ...(livro.acessibilidade.resumo && { accessibilitySummary: livro.acessibilidade.resumo.replace(/\s+/g, " ").trim() }),
+};
 ---
 
 <!doctype html>
@@ -21,7 +50,8 @@ const clarity = livro.analytics.clarity;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{tituloAba}</title>
-    {descricao && <meta name="description" content={descricao} />}
+    {resumo && <meta name="description" content={resumo} />}
+    <script type="application/ld+json" set:html={JSON.stringify(metadados).replace(/</g, "\\u003c")} />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" href={url("favicon.svg")} type="image/svg+xml" />
     <!-- Aplica as preferências de leitura antes da primeira pintura (evita "piscar" de tema) -->
