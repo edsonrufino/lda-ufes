@@ -5,11 +5,12 @@
  * 2. Sobe um servidor local, abre as páginas no Chromium (Playwright) e roda o axe-core
  *    (regras WCAG 2.0/2.1/2.2 A e AA + boas práticas) em todos os temas e em dois tamanhos de tela.
  * 3. Testa comportamentos que o axe não cobre: teclado, foco, Esc, reflow em 320 px etc.
+ * 4. Confere se todos os links internos levam a uma página e a uma âncora que existem.
  * Sai com código 1 se encontrar problemas (útil na integração contínua).
  */
 import { createServer } from "node:http";
-import { existsSync, readFileSync, statSync } from "node:fs";
-import { extname, join, normalize } from "node:path";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { extname, join, normalize, relative, sep } from "node:path";
 import { createRequire } from "node:module";
 import { chromium } from "playwright";
 
@@ -72,7 +73,51 @@ function servir() {
   }).listen(PORTA);
 }
 
+/** Todos os arquivos .html da pasta dist/. */
+function paginasGeradas(pasta = join(process.cwd(), "dist")) {
+  return readdirSync(pasta, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? paginasGeradas(join(pasta, e.name)) : e.name.endsWith(".html") ? [join(pasta, e.name)] : [],
+  );
+}
+
+/** Confere links internos e âncoras lendo o HTML gerado (sem navegador). */
+function testarLinks() {
+  const raiz = join(process.cwd(), "dist");
+  const base = (process.env.LDA_BASE || "/").replace(/\/?$/, "/");
+  const html = new Map();
+  for (const arquivo of paginasGeradas()) {
+    const rota = "/" + relative(raiz, arquivo).split(sep).join("/").replace(/index\.html$/, "");
+    html.set(rota, readFileSync(arquivo, "utf8"));
+  }
+  const ids = new Map([...html].map(([rota, h]) => [rota, new Set([...h.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))]));
+  let total = 0;
+  for (const [rota, h] of html) {
+    if (rota === "/404.html") continue;
+    for (const [, bruto] of h.matchAll(/<a\s[^>]*?href="([^"]*)"/g)) {
+      const href = bruto.replace(/&amp;/g, "&");
+      if (/^(https?:|mailto:|tel:|javascript:)/i.test(href)) continue;
+      total++;
+      const alvo = new URL(href, `http://x${base}${rota.slice(1)}`);
+      let caminho = decodeURIComponent(alvo.pathname);
+      if (!caminho.startsWith(base)) {
+        falhas.push(`[link] ${rota}: "${href}" aponta para fora do livro (${base})`);
+        continue;
+      }
+      caminho = "/" + caminho.slice(base.length);
+      if (!caminho.endsWith("/") && !extname(caminho)) caminho += "/";
+      const ancora = decodeURIComponent(alvo.hash.slice(1));
+      if (!html.has(caminho) && !existsSync(join(raiz, caminho))) falhas.push(`[link] ${rota}: "${href}" leva a uma página que não existe`);
+      else if (ancora && !ids.get(caminho)?.has(ancora)) falhas.push(`[link] ${rota}: "${href}" leva a uma âncora que não existe`);
+    }
+  }
+  const quebrados = falhas.filter((f) => f.startsWith("[link]")).length;
+  ok(quebrados === 0, `${total} links internos verificados${quebrados ? ` – ${quebrados} quebrado(s)` : ""}`);
+}
+
 async function main() {
+  console.log("\n0. Links internos e âncoras");
+  testarLinks();
+
   const servidor = servir();
   try {
     // CHROMIUM_PATH: use um Chromium já instalado em vez do baixado por "npx playwright install"

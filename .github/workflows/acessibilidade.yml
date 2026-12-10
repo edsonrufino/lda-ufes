@@ -1,0 +1,42 @@
+name: Acessibilidade
+
+# Roda a cada envio e a cada pull request. Se algum teste falhar,
+# o pull request fica marcado em vermelho antes do merge.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: acessibilidade-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Instalar o navegador dos testes
+        run: npx playwright install --with-deps chromium
+
+      - name: Verificar tipos
+        run: npm run check
+
+      - name: Gerar o livro e testar a acessibilidade
+        run: npm run test:a11y
+        env:
+          # Avisos [LDA] do conteúdo (imagem sem alt, título pulando nível...) viram erro.
+          LDA_ESTRITO: "1"
