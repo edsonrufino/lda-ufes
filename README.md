@@ -114,7 +114,10 @@ O comando `npm run test:a11y` abre o livro num navegador e verifica:
 - todas as páginas com o [axe-core](https://github.com/dequelabs/axe-core), nos quatro temas (claro, escuro, creme e sem cores), no computador e no celular;
 - o painel de ajustes, o sumário do celular, a busca e o tutorial, usando só o teclado;
 - se o texto cabe numa tela de 320 pixels com letra de 32 pixels e espaçamentos no máximo;
-- se cada página tem título próprio, se não há identificadores repetidos e se a busca aceita caracteres especiais.
+- se cada página tem título próprio, se não há identificadores repetidos e se a busca aceita caracteres especiais;
+- se todos os links internos levam a uma página e a uma seção que existem.
+
+No GitHub, esse teste roda sozinho a cada envio e a cada pull request (arquivo `.github/workflows/acessibilidade.yml`). Lá, os avisos `[LDA]` do conteúdo também contam como erro. Se algo falhar, o pull request fica marcado em vermelho, e o relatório mostra o problema.
 
 Se o Playwright não encontrar o navegador, informe o caminho em `CHROMIUM_PATH`.
 
