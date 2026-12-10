@@ -10,6 +10,9 @@ import remarkDirective from "remark-directive";
 import remarkLda from "./src/plugins/remark-lda.mjs";
 import remarkDiretivas, { rehypeLegendaTabela } from "./src/plugins/remark-diretivas.mjs";
 import rehypeIds from "./src/plugins/rehype-ids.mjs";
+import rehypeCitation from "rehype-citation";
+import rehypeReferencias from "./src/plugins/rehype-referencias.mjs";
+import { existsSync } from "node:fs";
 
 /**
  * Endereço de publicação.
@@ -19,6 +22,25 @@ import rehypeIds from "./src/plugins/rehype-ids.mjs";
  */
 // Lê também as variáveis LDA_* gravadas em .env (as do terminal têm prioridade).
 Object.assign(process.env, { ...loadEnv("production", process.cwd(), "LDA_"), ...process.env });
+
+// Citações [@chave] no padrão ABNT, a partir de conteudo/referencias.bib (se existir).
+const BIBLIOGRAFIA = "conteudo/referencias.bib";
+const citacoes = existsSync(BIBLIOGRAFIA)
+  ? [
+      [
+        rehypeCitation,
+        {
+          bibliography: BIBLIOGRAFIA,
+          csl: "src/citacao/abnt.csl",
+          lang: "src/citacao/locales-pt-BR.xml",
+          path: process.cwd(),
+          linkCitations: true,
+          inlineBibClass: [],
+        },
+      ],
+      rehypeReferencias,
+    ]
+  : [];
 
 const site = process.env.LDA_SITE || undefined;
 const base = process.env.LDA_BASE || "/";
@@ -32,9 +54,10 @@ export default defineConfig({
     // - remark-directive + remark-diretivas: blocos :::nota, :::figura etc. (o "Markdown do LDA")
     // - remark-math + rehype-katex: equações em LaTeX ($...$, $$...$$) viram MathML + KaTeX
     // - remark-lda: verificações de acessibilidade do conteúdo
+    // - rehype-citation + rehype-referencias: citações [@chave] e lista de referências ABNT
     processor: unified({
       remarkPlugins: [remarkMath, remarkDirective, remarkDiretivas, remarkLda],
-      rehypePlugins: [rehypeLegendaTabela, rehypeIds, [rehypeKatex, { output: "htmlAndMathml", strict: false }]],
+      rehypePlugins: [rehypeLegendaTabela, ...citacoes, rehypeIds, [rehypeKatex, { output: "htmlAndMathml", strict: false }]],
     }),
   },
   integrations: [mdx()],

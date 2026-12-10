@@ -17,16 +17,34 @@
  * No meio do texto:
  *   :destaque[texto]               ênfase na cor do livro
  *   :semquebra[NBR 9050]           trecho que não quebra de linha em telas maiores
+ *   @fig-ciclo, @tab-x, @eq-x      referência a uma figura, tabela ou equação (vira "Figura 2.1")
+ *
+ * Figuras, tabelas e equações são numeradas automaticamente (ver numeracao.mjs).
  *
  * Também permite usar só o nome da imagem: ![texto alternativo](ciclo.svg) procura o arquivo
  * em conteudo/imagens.
  *
  * As classes CSS usadas aqui (lda-*) ficam em src/styles/global.css.
  */
+import { existsSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import GithubSlugger from "github-slugger";
+import { capituloDoArquivo, indiceDoLivro, PREFIXOS } from "./numeracao.mjs";
 
 const PASTA_IMAGENS = path.join(process.cwd(), "conteudo", "imagens");
+
+const BIBLIOGRAFIA = path.join(process.cwd(), "conteudo", "referencias.bib");
+let chavesCache = { mtime: 0, chaves: new Set() };
+/** Chaves das referências em conteudo/referencias.bib (ex.: freire1996). */
+function chavesDaBibliografia() {
+  if (!existsSync(BIBLIOGRAFIA)) return undefined;
+  const mtime = statSync(BIBLIOGRAFIA).mtimeMs;
+  if (mtime !== chavesCache.mtime) {
+    const texto = readFileSync(BIBLIOGRAFIA, "utf8");
+    chavesCache = { mtime, chaves: new Set([...texto.matchAll(/@\w+\s*\{\s*([^,\s]+)\s*,/g)].map((m) => m[1])) };
+  }
+  return chavesCache.chaves;
+}
 
 const CAIXAS = {
   informacao: "Informação",
@@ -77,6 +95,26 @@ export default function remarkDiretivas() {
     const slugger = new GithubSlugger();
     const avisos = (file.data.avisosLda ||= []);
     const avisar = (node, msg) => avisos.push({ linha: node?.position?.start?.line, msg });
+
+    // Numeração: os blocos deste capítulo, na ordem do texto, já com o número no livro.
+    const livro = indiceDoLivro();
+    const capitulo = capituloDoArquivo(arquivo);
+    const numerados = livro.porCapitulo.get(capitulo) ?? [];
+    let proximo = 0;
+    const numerar = (node) => {
+      const item = numerados[proximo];
+      if (item?.tipo !== node.name) return undefined;
+      proximo++;
+      if (item.id && livro.repetidos.has(item.id)) {
+        avisar(node, `O identificador #${item.id} é usado em mais de um lugar do livro. Cada figura, tabela ou equação precisa de um nome único.`);
+      }
+      return item;
+    };
+    const legenda = (item, rotulo) => [
+      ...(item ? [{ type: "lda", data: { hName: "span", hProperties: { className: ["lda-rotulo"] } }, children: [texto(item.rotulo)] }] : []),
+      ...(item && rotulo ? [texto(" – ")] : []),
+      ...(rotulo ?? []),
+    ];
 
     const visitar = (node, pai, indice) => {
       if (node.type === "image") corrigirCaminhoImagem(node, arquivo);
@@ -141,6 +179,7 @@ export default function remarkDiretivas() {
           }
           if (node.attributes?.descricao) descricao.push({ type: "paragraph", children: [texto(node.attributes.descricao)] });
           if (!imagem) avisar(node, ":::figura sem imagem. Coloque a imagem dentro do bloco: ![texto alternativo](arquivo.png)");
+          const item = numerar(node);
           novo = elemento(
             "figure",
             [
@@ -148,18 +187,19 @@ export default function remarkDiretivas() {
               ...(descricao.length
                 ? [elemento("details", [paragrafo("summary", [texto("Ver descrição detalhada da imagem")]), ...descricao], { className: ["lda-descricao"] })]
                 : []),
-              ...(rotulo ? [paragrafo("figcaption", rotulo, { className: ["lda-legenda"] })] : []),
+              ...(rotulo || item ? [paragrafo("figcaption", legenda(item, rotulo), { className: ["lda-legenda"] })] : []),
             ],
             { className: ["lda-figura"], id },
           );
           node.data = { ...node.data, figura: true };
         } else if (node.name === "tabela") {
+          const item = numerar(node);
           const idLegenda = id ? `${id}-titulo` : undefined;
           if (!corpo.some((c) => c.type === "table")) avisar(node, ":::tabela sem tabela dentro do bloco.");
           if (!rotulo) avisar(node, ":::tabela sem título. Escreva o título entre colchetes: :::tabela[Título da tabela]");
           novo = elemento(
             "div",
-            [...(rotulo ? [paragrafo("caption", rotulo, { id: idLegenda, className: ["lda-legenda"] })] : []), ...corpo],
+            [...(rotulo || item ? [paragrafo("caption", legenda(item, rotulo), { id: idLegenda, className: ["lda-legenda"] })] : []), ...corpo],
             {
               className: ["lda-tabela"],
               id,
@@ -171,7 +211,15 @@ export default function remarkDiretivas() {
           );
         } else if (node.name === "equacao") {
           if (!corpo.some((c) => c.type === "math")) avisar(node, ":::equacao sem fórmula. Escreva a fórmula entre $$ e $$ dentro do bloco.");
-          novo = elemento("figure", [elemento("div", corpo, { className: ["lda-equacao-formula"] })], { className: ["lda-equacao"], id });
+          const item = numerar(node);
+          novo = elemento(
+            "figure",
+            [
+              elemento("div", corpo, { className: ["lda-equacao-formula"] }),
+              ...(item ? [paragrafo("figcaption", legenda(item), { className: ["lda-legenda"] })] : []),
+            ],
+            { className: ["lda-equacao"], id },
+          );
         } else {
           avisar(node, `Bloco ":::${node.name}" desconhecido. Os blocos disponíveis são: ${BLOCOS.join(", ")}.`);
           novo = elemento("div", corpo);
@@ -188,6 +236,56 @@ export default function remarkDiretivas() {
     };
 
     tree.children.forEach((filho, i) => visitar(filho, tree, i));
+
+    // Referências cruzadas: @fig-ciclo -> link "Figura 2.1"
+    const REFERENCIA = /(^|[^\w@.])@((fig|tab|eq)-[\w-]*\w)/g;
+    const referenciar = (node) => {
+      if (!node.children || node.type === "link" || node.type === "code" || node.type === "inlineCode") return;
+      const novos = [];
+      let mudou = false;
+      for (const filho of node.children) {
+        if (filho.type !== "text" || !filho.value.includes("@")) {
+          referenciar(filho);
+          novos.push(filho);
+          continue;
+        }
+        let ultimo = 0;
+        for (const m of filho.value.matchAll(REFERENCIA)) {
+          const alvo = livro.porId.get(m[2]);
+          if (!alvo) {
+            avisar(filho, `Referência @${m[2]} não encontrada. Confira se existe um bloco :::${PREFIXOS[m[3]]} com {#${m[2]}}.`);
+            continue;
+          }
+          const inicio = m.index + m[1].length;
+          if (inicio > ultimo) novos.push(texto(filho.value.slice(ultimo, inicio)));
+          const url = alvo.capitulo === capitulo ? `#${m[2]}` : `../${alvo.capitulo}/#${m[2]}`;
+          novos.push({ type: "link", url, children: [texto(alvo.rotulo)] });
+          ultimo = inicio + m[2].length + 1;
+          mudou = true;
+        }
+        if (ultimo < filho.value.length) novos.push(ultimo ? texto(filho.value.slice(ultimo)) : filho);
+      }
+      if (mudou) node.children = novos;
+    };
+    referenciar(tree);
+
+    // Citações [@chave]: avisa sobre chaves que não estão no referencias.bib
+    const chaves = chavesDaBibliografia();
+    const conferirCitacoes = (node) => {
+      if (node.type === "code" || node.type === "inlineCode") return;
+      if (node.type === "text") {
+        for (const grupo of node.value.matchAll(/\[([^\]]*@[^\]]*)\]/g)) {
+          for (const m of grupo[1].matchAll(/(?:^|[\s;])-?@([\w:.#$%&\-+?<>~/]+)/g)) {
+            const chave = m[1].replace(/[.,;:]+$/, "");
+            if (/^(fig|tab|eq)-/.test(chave)) continue;
+            if (!chaves) avisar(node, `Citação [@${chave}] sem o arquivo conteudo/referencias.bib.`);
+            else if (!chaves.has(chave)) avisar(node, `Citação [@${chave}] não encontrada em conteudo/referencias.bib.`);
+          }
+        }
+      }
+      (node.children || []).forEach(conferirCitacoes);
+    };
+    conferirCitacoes(tree);
     file.data.arquivoLda = nomeArquivo;
   };
 }

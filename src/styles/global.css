@@ -265,6 +265,15 @@ html.sem-cores {
   .prosa .lda-equacao-formula .katex-display {
     @apply my-0;
   }
+  .prosa .lda-rotulo {
+    @apply font-bold;
+  }
+  .prosa .lda-equacao .lda-legenda {
+    @apply text-primary mt-1 text-sm;
+  }
+  .prosa .lda-referencias .csl-entry {
+    @apply my-3;
+  }
   .prosa .lda-destaque {
     @apply text-primary font-bold;
   }

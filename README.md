@@ -52,6 +52,7 @@ Para escrever o livro, você só mexe na pasta `conteudo`.
 | `conteudo/sumario.yaml` | A ordem dos capítulos, que podem ser agrupados em partes | Sim |
 | `conteudo/capitulos/` | Um arquivo para cada capítulo, em Markdown (`.md`) | Sim |
 | `conteudo/imagens/` | Figuras e capa | Sim |
+| `conteudo/referencias.bib` | Referências bibliográficas, para as citações | Sim |
 | `src/` | Aparência e funcionamento do livro | Não |
 | `scripts/` | Teste automático de acessibilidade | Não |
 
@@ -97,7 +98,7 @@ Esta parte é para quem vai mudar o visual ou o funcionamento do modelo.
 
 ### Tecnologias
 
-O modelo usa o [Astro](https://astro.build), que gera um site estático: cada capítulo vira uma página HTML pronta. O visual usa Tailwind CSS. As equações usam KaTeX e são entregues em MathML. Os capítulos são escritos em Markdown, com blocos `:::` para notas, figuras, tabelas e outros recursos (`src/plugins/remark-diretivas.mjs`). Arquivos `.mdx` continuam aceitos para casos excepcionais.
+O modelo usa o [Astro](https://astro.build), que gera um site estático: cada capítulo vira uma página HTML pronta. O visual usa Tailwind CSS. As equações usam KaTeX e são entregues em MathML. Os capítulos são escritos em Markdown, com blocos `:::` para notas, figuras, tabelas e outros recursos (`src/plugins/remark-diretivas.mjs`). Arquivos `.mdx` continuam aceitos para casos excepcionais. Figuras, tabelas e equações são numeradas na conversão (`src/plugins/numeracao.mjs`), e as citações usam o rehype-citation com o estilo ABNT da Citation Style Language (`src/citacao/`, licença CC BY-SA 3.0).
 
 ### Comandos
 
