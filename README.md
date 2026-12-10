@@ -1,85 +1,154 @@
-# Livro Digital Acessível (LDA) – versão Astro
+# Livro Digital Acessível (LDA)
 
-O projeto do Livro Digital Acessível (LDA) é uma iniciativa do Laboratório de Design Instrucional (LDI), vinculado à Superintendência de Educação a Distância (SEAD) da Universidade Federal do Espírito Santo (UFES). Foi financiado pela Coordenação de Aperfeiçoamento de Pessoal de Nível Superior (CAPES) por meio do edital Inova EAD 2023.
+O LDA é um modelo para criar livros digitais acessíveis. Você escreve o texto, e o modelo cuida da aparência, da navegação e da acessibilidade.
 
-Esta é a migração do modelo original (React + Vite, uma SPA) para o [Astro](https://astro.build), um gerador de sites estáticos. O visual é o mesmo; o que muda:
+O livro pronto é um site. Ele funciona no computador e no celular. O leitor pode aumentar a letra, mudar as cores e usar leitor de tela.
 
-- **Conteúdo separado da apresentação.** Quem escreve o livro mexe só na pasta `conteudo/`. Não é preciso abrir código.
-- **HTML estático.** Cada capítulo é uma página própria: o texto aparece sem JavaScript, links diretos funcionam e o carregamento é mais rápido.
-- **Erros claros.** Campos obrigatórios faltando, imagens inexistentes, imagens sem texto alternativo e títulos que pulam níveis geram avisos com o nome do arquivo e a linha.
-- **Acessibilidade revisada** segundo a WCAG 2.2 (nível AA) e os padrões do WAI-ARIA. Ver [ACESSIBILIDADE.md](ACESSIBILIDADE.md).
+## Quem fez
 
-## Para começar
+O LDA é uma iniciativa do Laboratório de Design Instrucional (LDI), da Superintendência de Educação a Distância (SEAD) da Universidade Federal do Espírito Santo (UFES). A Coordenação de Aperfeiçoamento de Pessoal de Nível Superior (CAPES) financiou o projeto pelo edital Inova EAD 2023.
 
-Requisitos: [Node.js](https://nodejs.org) 22 ou mais recente.
+## O que você quer fazer?
 
-```bash
-npm install       # instala as dependências (uma vez)
-npm run dev       # abre o livro em http://localhost:4321 e atualiza a cada alteração
-npm run build     # gera o site final na pasta dist/
-```
+| Se você quer… | Leia |
+| --- | --- |
+| Escrever um livro | [Guia para autores](AUTORIA.md) |
+| Ver o livro no seu computador | [Como abrir o livro no seu computador](#como-abrir-o-livro-no-seu-computador) |
+| Colocar o livro na internet | [Como publicar o livro](#como-publicar-o-livro) |
+| Saber o que foi feito para a acessibilidade | [Acessibilidade](ACESSIBILIDADE.md) |
+| Mudar o visual ou o funcionamento | [Para quem desenvolve](#para-quem-desenvolve) |
+
+## Como abrir o livro no seu computador
+
+Você só precisa fazer os passos 1 a 3 uma vez.
+
+1. **Instale o Node.js.** É o programa que monta o livro. Baixe a versão marcada como "LTS" em [nodejs.org](https://nodejs.org). Use a versão 22 ou mais nova.
+2. **Baixe o modelo.** No GitHub, clique em **Code** e depois em **Download ZIP**. Descompacte o arquivo numa pasta do seu computador.
+3. **Instale as peças do modelo.** Abra o terminal na pasta do livro e digite:
+
+   ```bash
+   npm install
+   ```
+
+   O terminal é a janela onde você digita comandos. No Windows, abra a pasta, clique com o botão direito num espaço vazio e escolha **Abrir no Terminal**. No macOS, use o aplicativo **Terminal**.
+
+4. **Abra o livro.** No terminal, digite:
+
+   ```bash
+   npm run dev
+   ```
+
+5. **Veja o resultado.** Abra o navegador no endereço <http://localhost:4321>.
+
+Deixe o terminal aberto enquanto escreve. Cada vez que você salva um arquivo, o navegador mostra a mudança. Para parar, aperte `Ctrl` + `C` no terminal.
 
 ## Onde fica cada coisa
 
-```
-conteudo/                ← tudo o que o autor edita
-├── livro.yaml           título, autores, apresentação, capa, rodapé, ficha catalográfica
-├── capitulos/           um arquivo .mdx por capítulo
-└── imagens/             figuras e capa
-src/                     ← apresentação e funcionamento (não precisa mexer)
-scripts/                 ← teste automático de acessibilidade
-```
+Para escrever o livro, você só mexe na pasta `conteudo`.
 
-O guia completo para autores está em [AUTORIA.md](AUTORIA.md). O capítulo de exemplo `conteudo/capitulos/guia-de-componentes.mdx` mostra todos os recursos em uso.
+| Pasta ou arquivo | O que guarda | Você mexe? |
+| --- | --- | --- |
+| `conteudo/livro.yaml` | Título, autores, apresentação, capa, rodapé e ficha catalográfica | Sim |
+| `conteudo/capitulos/` | Um arquivo para cada capítulo | Sim |
+| `conteudo/imagens/` | Figuras e capa | Sim |
+| `src/` | Aparência e funcionamento do livro | Não |
+| `scripts/` | Teste automático de acessibilidade | Não |
 
-## Publicar
+O capítulo `conteudo/capitulos/guia-de-componentes.mdx` mostra todos os recursos em uso. Abra esse arquivo e copie o que precisar.
 
-O site gerado em `dist/` é estático e pode ir para qualquer hospedagem (GitHub Pages, servidor da universidade, Netlify etc.).
+## Como publicar o livro
 
-Se o livro não ficar na raiz do domínio, informe o endereço ao gerar o site:
+Publicar é colocar o livro na internet. Você tem duas opções.
 
-| Variável   | Exemplo                       | Para quê                                  |
-| ---------- | ----------------------------- | ----------------------------------------- |
-| `LDA_SITE` | `https://usuario.github.io`   | Domínio onde o livro será publicado       |
-| `LDA_BASE` | `/meu-livro/`                 | Subpasta. Use `/` para a raiz do domínio  |
+### Opção 1: GitHub Pages (recomendada)
 
-```bash
-LDA_SITE=https://usuario.github.io LDA_BASE=/meu-livro/ npm run build
-```
+O GitHub publica o livro de graça, de forma automática, cada vez que você envia mudanças.
 
-Também é possível gravar esses valores num arquivo `.env` (veja `.env.example`).
+1. Crie uma conta no [GitHub](https://github.com), se ainda não tiver.
+2. Coloque o projeto num repositório seu. Um repositório é a pasta do projeto guardada no GitHub.
+3. No repositório, abra **Settings**, depois **Pages**.
+4. Em **Source**, escolha **GitHub Actions**.
 
-### GitHub Pages
+Pronto. Em poucos minutos, o endereço do livro aparece nessa mesma tela.
 
-O fluxo `.github/workflows/publicar.yml` gera e publica o livro a cada envio para a branch `main`, já com o endereço certo. Basta ativar em **Settings → Pages → Source: GitHub Actions**.
+### Opção 2: outro servidor
 
-## Teste de acessibilidade
+Use esta opção se o livro vai ficar no site da sua instituição.
 
-```bash
-npm run test:a11y
-```
+1. No terminal, digite:
 
-Gera o site e verifica, num navegador real:
+   ```bash
+   npm run build
+   ```
 
-- todas as páginas com o [axe-core](https://github.com/dequelabs/axe-core) nos quatro temas (claro, escuro, creme e sem cores), no computador e no celular;
-- o painel de ajustes, o sumário móvel, a busca do cabeçalho e o tutorial, usando só o teclado;
-- o refluxo em 320 px com texto em 32 px e espaçamentos máximos;
-- títulos de página únicos, IDs sem repetição e a busca com caracteres especiais.
+2. O livro pronto fica na pasta `dist`. Copie todo o conteúdo dela para o servidor.
 
-Se o Chromium instalado não for o esperado pelo Playwright, indique o caminho com `CHROMIUM_PATH=/caminho/do/chromium`.
+Se o livro não ficar na raiz do site (por exemplo, `https://site.ufes.br/meu-livro/`), informe o endereço antes do passo 1:
 
-Testes automáticos encontram só parte dos problemas. Antes de publicar, teste também com leitor de tela (NVDA, VoiceOver ou TalkBack) e com o alto contraste do Windows.
+1. Copie o arquivo `.env.example` e dê à cópia o nome `.env`.
+2. Preencha os dois campos:
+   - `LDA_SITE`: o endereço do site. Exemplo: `https://site.ufes.br`
+   - `LDA_BASE`: a pasta do livro, com barra no começo e no fim. Exemplo: `/meu-livro/`
 
-## Autores
+## Para quem desenvolve
 
-Este projeto é uma nova versão de um produto concebido e desenvolvido originalmente pela equipe do Laboratório de Design Instrucional (LDI/SEAD/UFES).
+Esta parte é para quem vai mudar o visual ou o funcionamento do modelo.
+
+### Tecnologias
+
+O modelo usa o [Astro](https://astro.build), que gera um site estático: cada capítulo vira uma página HTML pronta. O visual usa Tailwind CSS. As equações usam KaTeX e são entregues em MathML. Os capítulos são escritos em MDX (Markdown com componentes).
+
+### Comandos
+
+| Comando | O que faz |
+| --- | --- |
+| `npm run dev` | Abre o livro para edição em <http://localhost:4321> |
+| `npm run build` | Gera o site final na pasta `dist` |
+| `npm run check` | Procura erros de tipo no código |
+| `npm run test:a11y` | Gera o site e roda o teste de acessibilidade |
+
+### Teste de acessibilidade
+
+O comando `npm run test:a11y` abre o livro num navegador e verifica:
+
+- todas as páginas com o [axe-core](https://github.com/dequelabs/axe-core), nos quatro temas (claro, escuro, creme e sem cores), no computador e no celular;
+- o painel de ajustes, o sumário do celular, a busca e o tutorial, usando só o teclado;
+- se o texto cabe numa tela de 320 pixels com letra de 32 pixels e espaçamentos no máximo;
+- se cada página tem título próprio, se não há identificadores repetidos e se a busca aceita caracteres especiais.
+
+Se o Playwright não encontrar o navegador, informe o caminho em `CHROMIUM_PATH`.
+
+O teste automático não encontra todos os problemas. Antes de publicar, teste também com leitor de tela (NVDA, VoiceOver ou TalkBack) e com o alto contraste do Windows.
+
+### Variáveis de ambiente
+
+| Variável | Para que serve | Exemplo |
+| --- | --- | --- |
+| `LDA_SITE` | Endereço do site | `https://usuario.github.io` |
+| `LDA_BASE` | Pasta do livro no site | `/meu-livro/` |
+| `LDA_ESTRITO` | Com `1`, os avisos de acessibilidade do conteúdo interrompem a geração do site | `1` |
+
+No GitHub Pages, o arquivo `.github/workflows/publicar.yml` preenche `LDA_SITE` e `LDA_BASE` sozinho.
+
+### Documentos do projeto
+
+- [AUTORIA.md](AUTORIA.md): guia para autores.
+- [ACESSIBILIDADE.md](ACESSIBILIDADE.md): o que foi feito para atender à WCAG 2.2 e ao WAI-ARIA.
+- [PRIORIDADES-DESIGN.md](PRIORIDADES-DESIGN.md): mudanças de visual a decidir.
+- [REVISAO-ACESSIBILIDADE.md](REVISAO-ACESSIBILIDADE.md): revisão da versão anterior, feita em React.
 
 ## Licença
 
-Distribuído sob a licença GNU General Public License v3 (GPL v3). Consulte [LICENSE.md](LICENSE.md).
+Você pode usar, copiar, modificar e distribuir o LDA de graça. Se distribuir uma versão modificada, ela também precisa ser livre, sob a mesma licença: a GNU General Public License v3 (GPL v3). Leia o texto completo em [LICENSE.md](LICENSE.md).
 
 - Copyright (c) 2025 Universidade Federal do Espírito Santo
 - Desenvolvido pelo Laboratório de Design Instrucional (LDI/SEAD/UFES)
 - Financiado pela Coordenação de Aperfeiçoamento de Pessoal de Nível Superior (CAPES)
 
-Ícones: [Material Design Icons](https://github.com/marella/material-design-icons) (Apache 2.0). Fonte: [Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/) (SIL Open Font License).
+Esta versão foi feita a partir do produto criado originalmente pela equipe do LDI/SEAD/UFES.
+
+Ícones: [Material Design Icons](https://github.com/marella/material-design-icons) (licença Apache 2.0). Fonte: [Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/) (licença SIL Open Font).
+
+## Sobre este texto
+
+Este texto segue a norma ABNT NBR ISO 24495-1, de linguagem simples. Se algo não ficou claro, abra uma *issue* no GitHub (um aviso de problema) e conte para a gente.
