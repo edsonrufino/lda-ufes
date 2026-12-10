@@ -6,13 +6,13 @@ import type { APIRoute } from "astro";
 import { obterSumario } from "../lib/livro";
 
 const TITULO_MD = /^(#{1,6})\s+(.*)$/;
-const TITULO_JSX = /^\s*<(Subtitle|H2|H3|ChapterTitle)[^>]*>(.*?)<\/\1>\s*$/;
-const REFERENCIAS = /^\s*<References[\s>]/;
 
 function limpar(texto: string): string {
   return texto
     .replace(/\$\$[\s\S]*?\$\$/g, " ")
     .replace(/^\s*(import|export)\s.*$/gm, "")
+    .replace(/^\s*:{3,}[^\n]*$/gm, " ") // linhas de abertura e fechamento dos blocos :::
+    .replace(/:[a-z]+\[([^\]]*)\](\{[^}]*\})?/g, "$1") // :destaque[texto] -> texto
     .replace(/<[^>]+>/g, " ")
     .replace(/\{[^}]*\}/g, " ")
     .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
@@ -42,16 +42,17 @@ export const GET: APIRoute = async () => {
         });
       }
     };
+    let emCodigo = false;
     for (const linha of linhas) {
-      const md = linha.match(TITULO_MD);
-      const jsx = linha.match(TITULO_JSX);
-      const ref = REFERENCIAS.test(linha);
-      if (md || jsx || ref) {
-        const nivel = md ? md[1].length : jsx?.[1] === "H3" ? 3 : 2;
+      // Linhas dentro de blocos de código (```) nunca são títulos.
+      if (/^\s*(```|~~~)/.test(linha)) emCodigo = !emCodigo;
+      const md = emCodigo ? null : linha.match(TITULO_MD);
+      if (md) {
+        const nivel = md[1].length;
         fechar();
         // As seções do sumário (níveis 2 e 3) seguem a mesma ordem dos títulos no texto
         const secao = nivel >= 2 && nivel <= 3 ? secoes.shift() : undefined;
-        atual = { titulo: secao?.titulo ?? limpar(md?.[2] ?? jsx?.[2] ?? "Referências"), id: secao?.id, linhas: [] };
+        atual = { titulo: secao?.titulo ?? limpar(md[2]), id: secao?.id, linhas: [] };
         continue;
       }
       atual.linhas.push(linha);

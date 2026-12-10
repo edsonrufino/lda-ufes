@@ -33,7 +33,9 @@ const { atual } = Astro.props;
 
 <style>
   [data-sumario][data-minimizado] :global([data-item-sumario]:not([data-atual])),
-  [data-sumario][data-minimizado] :global([data-secoes]) {
+  [data-sumario][data-minimizado] :global([data-secoes]),
+  [data-sumario][data-minimizado] :global([data-rotulo-parte]),
+  [data-sumario][data-minimizado] :global([data-parte]:not(:has([data-atual]))) {
     display: none;
   }
 </style>

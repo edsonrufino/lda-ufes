@@ -8,7 +8,7 @@ Antes de começar, abra o livro no seu computador. Os passos estão no [README](
 
 1. [Onde você escreve](#1-onde-você-escreve)
 2. [Como preencher os dados do livro](#2-como-preencher-os-dados-do-livro)
-3. [Como criar um capítulo](#3-como-criar-um-capítulo)
+3. [Como criar um capítulo e definir a ordem](#3-como-criar-um-capítulo-e-definir-a-ordem)
 4. [Como organizar o texto com títulos](#4-como-organizar-o-texto-com-títulos)
 5. [Como formatar o texto](#5-como-formatar-o-texto)
 6. [Como colocar imagens](#6-como-colocar-imagens)
@@ -24,6 +24,7 @@ Antes de começar, abra o livro no seu computador. Os passos estão no [README](
 Você só mexe na pasta `conteudo`:
 
 - `livro.yaml`: os dados gerais do livro;
+- `sumario.yaml`: a ordem dos capítulos;
 - `capitulos`: um arquivo para cada capítulo;
 - `imagens`: as figuras e a capa.
 
@@ -49,35 +50,62 @@ Cuidados:
 - **Linhas que começam com `#` são comentários.** Elas explicam o campo e não aparecem no livro.
 - **Use aspas quando o texto tiver dois-pontos.** Exemplo: `rodape: "Edição: 2026"`.
 
-## 3. Como criar um capítulo
+## 3. Como criar um capítulo e definir a ordem
 
 1. Na pasta `conteudo/capitulos`, copie um capítulo que já existe.
-2. Mude o nome do arquivo. Use letras minúsculas, sem acentos e com hífen no lugar do espaço. O nome vira o endereço da página: `leis-de-newton.mdx` fica em `/leis-de-newton/`.
+2. Mude o nome do arquivo. Use letras minúsculas, sem acentos e com hífen no lugar do espaço. O nome vira o endereço da página: `leis-de-newton.md` fica em `/leis-de-newton/`.
 3. Preencha o cabeçalho do capítulo. É o bloco entre as duas linhas `---`, no início do arquivo:
 
    ```yaml
    ---
-   title: "Leis de Newton"
-   order: 2
-   subtitle: "Como as forças mudam o movimento"
+   titulo: "Leis de Newton"
+   subtitulo: "Como as forças mudam o movimento"
    ---
    ```
 
 4. Escreva o texto abaixo do cabeçalho.
+5. Coloque o nome do arquivo, sem o `.md`, no `conteudo/sumario.yaml`, na posição em que o capítulo deve aparecer.
 
 ### Campos do cabeçalho
 
 | Campo | Obrigatório? | O que é |
 | --- | --- | --- |
-| `title` | Sim | Título do capítulo. |
-| `order` | Sim | Posição no sumário: 1, 2, 3… |
-| `subtitle` | Não | Frase que aparece abaixo do título. |
-| `template` | Não | `chapter` para capítulo numerado (é o padrão) ou `page` para página sem número, como "Apresentação". |
-| `cover` | Não | Nome da imagem que aparece no topo do capítulo. A imagem fica em `conteudo/imagens`. |
-| `coverAlt` | Não | Descrição da imagem do topo. Deixe `""` se a imagem for só decorativa. |
-| `draft` | Não | Use `true` para um capítulo em rascunho. Ele aparece enquanto você escreve, mas fica fora do livro publicado. |
+| `titulo` | Sim | Título do capítulo. |
+| `subtitulo` | Não | Frase que aparece abaixo do título. |
+| `tipo` | Não | `capitulo` para capítulo numerado (é o padrão) ou `pagina` para página sem número, como "Apresentação". |
+| `capa` | Não | Nome da imagem que aparece no topo do capítulo. A imagem fica em `conteudo/imagens`. |
+| `capaAlt` | Não | Descrição da imagem do topo. Deixe `""` se a imagem for só decorativa. |
+| `rascunho` | Não | Use `true` para um capítulo em rascunho. Ele aparece enquanto você escreve, mas fica fora do livro publicado. |
 
-Se faltar um campo obrigatório, o livro não é gerado. O terminal mostra uma mensagem com o nome do arquivo e do campo que falta.
+Se faltar um campo obrigatório ou se um nome estiver errado, o livro não é gerado. O terminal mostra o arquivo e o campo com problema.
+
+### A ordem do livro: `sumario.yaml`
+
+O arquivo `conteudo/sumario.yaml` lista os capítulos na ordem em que aparecem. Os capítulos são numerados nessa ordem. Páginas (`tipo: pagina`) não recebem número.
+
+```yaml
+- apresentacao
+- leis-de-newton
+- energia
+```
+
+Para agrupar capítulos em partes, use `parte` e `capitulos`:
+
+```yaml
+- apresentacao
+- parte: "Parte I – Mecânica"
+  capitulos:
+    - leis-de-newton
+    - energia
+- parte: "Parte II – Ondas"
+  capitulos:
+    - som
+```
+
+Cuidados:
+
+- **Um capítulo que não estiver no `sumario.yaml` não aparece no livro.** O terminal avisa.
+- **Se o `sumario.yaml` citar um arquivo que não existe,** o livro não é gerado, e o terminal mostra os nomes disponíveis.
 
 ## 4. Como organizar o texto com títulos
 
@@ -101,57 +129,59 @@ Não use um `#` sozinho no texto. Esse nível é do título do capítulo. Se voc
 | --- | --- |
 | `**texto**` | **negrito** |
 | `_texto_` | _itálico_ |
-| `<Strong>texto</Strong>` | negrito na cor do livro |
+| `:destaque[texto]` | negrito na cor do livro |
 | `- item` | lista com marcadores |
 | `1. item` | lista numerada |
 
 Deixe uma linha em branco entre um parágrafo e outro.
 
-Para que uma expressão não seja quebrada no fim da linha, como "NBR 9050", use `<NoBreak>NBR 9050</NoBreak>`. Isso vale para telas maiores. No celular, a expressão pode quebrar, para o texto caber na tela.
+Para que uma expressão não seja quebrada no fim da linha, como "NBR 9050", use `:semquebra[NBR 9050]`. Isso vale para telas maiores. No celular, a expressão pode quebrar, para o texto caber na tela.
 
 ## 6. Como colocar imagens
 
 1. Copie a imagem para a pasta `conteudo/imagens`.
 2. No capítulo, escreva:
 
-   ```mdx
-   <Figure
-     src="grafico-vendas.png"
-     alt="Gráfico de barras: as vendas cresceram de 10 mil para 40 mil entre 2020 e 2024."
-   >
-     Figura 1 – Evolução das vendas. Fonte: IBGE (2024).
-   </Figure>
+   ```md
+   :::figura[Evolução das vendas. Fonte: IBGE (2024).]
+   ![Gráfico de barras: as vendas cresceram de 10 mil para 40 mil entre 2020 e 2024.](grafico-vendas.png)
+   :::
    ```
 
-O texto entre `<Figure>` e `</Figure>` é a legenda. Todos os leitores veem a legenda.
+O texto entre colchetes logo depois de `:::figura` é a **legenda**. Todos os leitores veem a legenda.
 
-### Como escrever o texto alternativo (`alt`)
+O texto entre os colchetes da imagem, depois de `!`, é o **texto alternativo**.
+
+Basta escrever o nome do arquivo: o livro procura a imagem na pasta `conteudo/imagens`.
+
+Uma imagem sem legenda pode ficar fora do bloco: `![texto alternativo](foto.jpg)`.
+
+### Como escrever o texto alternativo
 
 O texto alternativo descreve a imagem para quem não pode vê-la. O leitor de tela lê esse texto em voz alta.
 
-- **Toda imagem precisa de `alt`.**
+- **Toda imagem precisa de texto alternativo.**
 - **Diga o que a imagem mostra e o que ela quer dizer.** Não comece com "Imagem de" ou "Foto de".
 - **Seja breve:** até cerca de 150 caracteres.
 - **Não repita a legenda.**
-- **Imagem só decorativa?** Use `alt=""`. O leitor de tela vai pular a imagem.
+- **Imagem só decorativa?** Deixe os colchetes vazios: `![](enfeite.png)`. O livro avisa, para você confirmar que é decorativa.
 
 | Evite | Prefira |
 | --- | --- |
-| `alt="gráfico"` | `alt="Gráfico de barras: as vendas cresceram de 10 mil para 40 mil entre 2020 e 2024."` |
-| `alt="Imagem de uma célula"` | `alt="Célula animal com núcleo no centro e mitocôndrias em volta."` |
+| `![gráfico](vendas.png)` | `![Gráfico de barras: as vendas cresceram de 10 mil para 40 mil entre 2020 e 2024.](vendas.png)` |
+| `![Imagem de uma célula](celula.png)` | `![Célula animal com núcleo no centro e mitocôndrias em volta.](celula.png)` |
 
 ### Gráficos, diagramas e mapas
 
-Essas imagens têm informação demais para caber no `alt`. Acrescente uma descrição completa no campo `descricao`:
+Essas imagens têm informação demais para caber no texto alternativo. Escreva uma descrição completa **depois da imagem, dentro do bloco**:
 
-```mdx
-<Figure
-  src="ciclo.svg"
-  alt="Diagrama circular com as quatro etapas do ciclo de aprendizagem."
-  descricao="A etapa Experiência leva à Reflexão. A Reflexão leva à Conceituação. A Conceituação leva à Experimentação, que volta à Experiência."
->
-  Figura 2 – Ciclo de aprendizagem.
-</Figure>
+```md
+:::figura[Ciclo de aprendizagem.]
+![Diagrama circular com as quatro etapas do ciclo de aprendizagem.](ciclo.svg)
+
+A etapa Experiência leva à Reflexão. A Reflexão leva à Conceituação.
+A Conceituação leva à Experimentação, que volta à Experiência.
+:::
 ```
 
 A descrição aparece num botão "Ver descrição detalhada da imagem", que todo leitor pode abrir.
@@ -160,17 +190,17 @@ A descrição aparece num botão "Ver descrição detalhada da imagem", que todo
 
 **Para outro capítulo do livro:**
 
-```mdx
+```md
 [Veja o capítulo sobre as Leis de Newton](../leis-de-newton/)
 ```
 
 **Para outro site:**
 
-```mdx
-<Link href="https://www.ibge.gov.br">site do IBGE</Link>
+```md
+[site do IBGE](https://www.ibge.gov.br)
 ```
 
-Esse link abre numa nova aba. O modelo avisa isso a quem usa leitor de tela.
+Os links abrem na mesma aba. Assim, o leitor decide se quer abrir em outra aba, e o botão "voltar" do navegador continua funcionando.
 
 **O texto do link deve dizer para onde ele leva.** Muitos leitores de tela listam só os links da página, fora da frase.
 
@@ -184,86 +214,84 @@ Escreva as equações em LaTeX, a linguagem padrão para fórmulas matemáticas.
 
 **No meio da frase**, coloque a fórmula entre `$`:
 
-```mdx
+```md
 A energia é dada por $E = mc^2$.
 ```
 
 **Em destaque e com número**, use:
 
-```mdx
-<Equation id="2.1">
-
+```md
+:::equacao
 $$
 x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
 $$
-
-</Equation>
+:::
 ```
 
-Deixe uma linha em branco antes e depois de cada `$$`.
-
-Não use imagem de equação: o leitor de tela não consegue ler. Se não houver outra saída, use `<Equation id="2.1" imgSrc="formula.png" alt="…">` e escreva no `alt` como a fórmula é lida em voz alta. Exemplo: "x é igual a menos b, mais ou menos a raiz de b ao quadrado menos 4ac, tudo dividido por 2a".
+Não use imagem de equação: o leitor de tela não consegue ler. Se não houver outra saída, use uma figura e escreva no texto alternativo como a fórmula é lida em voz alta. Exemplo: "x é igual a menos b, mais ou menos a raiz de b ao quadrado menos 4ac, tudo dividido por 2a".
 
 ## 9. Como usar caixas, citações, tabelas e atividades
+
+Todos estes recursos usam a mesma forma: uma linha que abre com `:::` e o nome do bloco, o conteúdo, e uma linha só com `:::` para fechar.
 
 ### Nota
 
 Para uma observação que complementa o texto:
 
-```mdx
-<Note>
+```md
+:::nota
 A gravidade na Lua é cerca de um sexto da gravidade na Terra.
-</Note>
+:::
 ```
 
-### Caixa de destaque
+### Caixas de destaque
 
-```mdx
-<Box type="warning">
+```md
+:::atencao
 Use óculos de proteção durante o experimento.
-</Box>
+:::
 ```
 
 O tipo aparece escrito no topo da caixa. Assim, ninguém depende só da cor para entender.
 
-| `type` | Aparece escrito |
+| Bloco | Aparece escrito |
 | --- | --- |
-| `info` | Informação |
-| `warning` | Atenção |
-| `success` | Sucesso |
-| `danger` | Cuidado |
+| `:::informacao` | Informação |
+| `:::atencao` | Atenção |
+| `:::sucesso` | Sucesso |
+| `:::cuidado` | Cuidado |
+
+Para trocar o texto do topo, escreva-o entre colchetes: `:::atencao[Antes de começar]`.
 
 ### Citação longa
 
-```mdx
-<Blockquote fonte="Paulo Freire, Pedagogia da Autonomia">
+```md
+:::citacao{fonte="Paulo Freire, Pedagogia da Autonomia"}
 Ensinar não é transferir conhecimento, mas criar as possibilidades para a sua própria produção ou a sua construção.
-</Blockquote>
+:::
 ```
 
 ### Tabela
 
-```mdx
-<Table caption="Tabela 1 – Planetas do Sistema Solar">
-
-| Planeta | Distância do Sol | Luas |
-| ------- | ---------------- | ---- |
-| Terra   | 150 milhões de km | 1   |
-| Marte   | 228 milhões de km | 2   |
-
-</Table>
+```md
+:::tabela[Planetas do Sistema Solar]
+| Planeta | Distância do Sol  | Luas |
+| ------- | ----------------- | ---- |
+| Terra   | 150 milhões de km | 1    |
+| Marte   | 228 milhões de km | 2    |
+:::
 ```
 
-- O `caption` é o título da tabela. Todos os leitores veem esse título.
+- O texto entre colchetes é o título da tabela. Todos os leitores veem esse título.
 - A primeira linha é o cabeçalho das colunas.
 - Use tabela só para dados. Não use tabela para posicionar textos ou imagens na página.
 
 ### Atividade
 
-```mdx
-<Activity title="Atividade 1">
+```md
+:::atividade[Atividade 1]
 Explique, com suas palavras, a diferença entre massa e peso.
-</Activity>
+:::
 ```
 
 ## 10. Como entender os avisos
@@ -272,15 +300,17 @@ Enquanto você escreve, o modelo confere alguns cuidados de acessibilidade. Quan
 
 ```
 [LDA] Verificação de acessibilidade do conteúdo:
-  - conteudo/capitulos/leis-de-newton.mdx:42  Imagem "../imagens/foto.jpg" sem texto alternativo. ...
-  - conteudo/capitulos/leis-de-newton.mdx:57  Link com texto genérico ("aqui"). Diga para onde o link leva.
+  - conteudo/capitulos/leis-de-newton.md:42  Imagem "foto.jpg" sem texto alternativo. ...
+  - conteudo/capitulos/leis-de-newton.md:57  Link com texto genérico ("aqui"). Diga para onde o link leva.
 ```
 
 No exemplo, `:42` quer dizer linha 42. A maioria dos editores mostra o número da linha na margem esquerda.
 
 | Aviso | O que fazer |
 | --- | --- |
-| Imagem sem texto alternativo | Escreva o `alt`. Veja a [seção 6](#6-como-colocar-imagens). |
+| Imagem sem texto alternativo | Escreva o texto alternativo. Veja a [seção 6](#6-como-colocar-imagens). |
+| Bloco desconhecido | Confira o nome depois de `:::`. Os nomes estão na [seção 9](#9-como-usar-caixas-citações-tabelas-e-atividades). |
+| Figura sem imagem, tabela sem tabela | Coloque a imagem ou a tabela entre as linhas `:::` do bloco. |
 | Link com texto genérico | Troque "clique aqui" pelo nome do destino. Veja a [seção 7](#7-como-colocar-links). |
 | O título pulou de nível | Use `###` depois de `##`. Veja a [seção 4](#4-como-organizar-o-texto-com-títulos). |
 | Título de nível 1 no conteúdo | Troque `#` por `##`. |
@@ -291,12 +321,12 @@ Os avisos não impedem a geração do livro. Para impedir a publicação enquant
 
 Confira cada item:
 
-- [ ] Toda imagem tem `alt`. Imagens decorativas têm `alt=""`.
-- [ ] Gráficos, diagramas e mapas têm `descricao`.
+- [ ] Toda imagem tem texto alternativo. Imagens decorativas têm os colchetes vazios.
+- [ ] Gráficos, diagramas e mapas têm descrição detalhada.
 - [ ] Os títulos seguem a ordem `##` e `###`, sem pular níveis.
 - [ ] Os links dizem para onde levam.
 - [ ] As equações estão em LaTeX, e não em imagem.
-- [ ] As tabelas têm `caption` e cabeçalho.
+- [ ] As tabelas têm título e cabeçalho.
 - [ ] Nenhuma informação depende só da cor. Evite, por exemplo, "a resposta certa está em vermelho".
 - [ ] Os vídeos têm legenda, e os áudios têm transcrição.
 - [ ] O terminal não mostra nenhum aviso `[LDA]`.
@@ -324,10 +354,10 @@ O seu livro também fica mais acessível quando o texto é fácil de entender. A
 
 **Leitor de tela:** programa que lê em voz alta o que está na tela. Pessoas cegas ou com baixa visão usam esse programa.
 
-**MDX:** o formato dos capítulos. É texto comum com algumas marcações, como `##` para títulos e `<Figure>` para figuras.
+**Markdown:** o formato dos capítulos. É texto comum com algumas marcações, como `##` para títulos e `**` para negrito. O LDA acrescenta os blocos com `:::`, como `:::nota` e `:::figura`.
 
 **Terminal:** janela onde você digita comandos para o computador.
 
-**Texto alternativo (`alt`):** descrição curta de uma imagem para quem não pode vê-la.
+**Texto alternativo:** descrição curta de uma imagem para quem não pode vê-la.
 
 **YAML:** o formato do arquivo `livro.yaml`. Cada linha tem um nome, dois-pontos e um valor.

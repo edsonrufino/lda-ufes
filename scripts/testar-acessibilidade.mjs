@@ -18,7 +18,7 @@ const require = createRequire(import.meta.url);
 const axeFonte = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
 const PORTA = 4329;
 const BASE = `http://localhost:${PORTA}`;
-const PAGINAS = ["/", "/capitulo-1/", "/pagina/", "/guia-de-componentes/", "/pesquisa/?q=exemplo", "/nao-existe/"];
+const PAGINAS = ["/", "/capitulo-1/", "/pagina/", "/guia-de-recursos/", "/pesquisa/?q=exemplo", "/nao-existe/"];
 const TEMAS = ["light", "dark", "cream", "sem-cores"];
 const TELAS = [
   { nome: "desktop", width: 1440, height: 900 },

@@ -49,12 +49,13 @@ Para escrever o livro, você só mexe na pasta `conteudo`.
 | Pasta ou arquivo | O que guarda | Você mexe? |
 | --- | --- | --- |
 | `conteudo/livro.yaml` | Título, autores, apresentação, capa, rodapé e ficha catalográfica | Sim |
-| `conteudo/capitulos/` | Um arquivo para cada capítulo | Sim |
+| `conteudo/sumario.yaml` | A ordem dos capítulos, que podem ser agrupados em partes | Sim |
+| `conteudo/capitulos/` | Um arquivo para cada capítulo, em Markdown (`.md`) | Sim |
 | `conteudo/imagens/` | Figuras e capa | Sim |
 | `src/` | Aparência e funcionamento do livro | Não |
 | `scripts/` | Teste automático de acessibilidade | Não |
 
-O capítulo `conteudo/capitulos/guia-de-componentes.mdx` mostra todos os recursos em uso. Abra esse arquivo e copie o que precisar.
+O capítulo `conteudo/capitulos/guia-de-recursos.md` mostra todos os recursos em uso. Abra esse arquivo e copie o que precisar.
 
 ## Como publicar o livro
 
@@ -96,7 +97,7 @@ Esta parte é para quem vai mudar o visual ou o funcionamento do modelo.
 
 ### Tecnologias
 
-O modelo usa o [Astro](https://astro.build), que gera um site estático: cada capítulo vira uma página HTML pronta. O visual usa Tailwind CSS. As equações usam KaTeX e são entregues em MathML. Os capítulos são escritos em MDX (Markdown com componentes).
+O modelo usa o [Astro](https://astro.build), que gera um site estático: cada capítulo vira uma página HTML pronta. O visual usa Tailwind CSS. As equações usam KaTeX e são entregues em MathML. Os capítulos são escritos em Markdown, com blocos `:::` para notas, figuras, tabelas e outros recursos (`src/plugins/remark-diretivas.mjs`). Arquivos `.mdx` continuam aceitos para casos excepcionais.
 
 ### Comandos
 

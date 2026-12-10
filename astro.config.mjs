@@ -6,7 +6,9 @@ import tailwindcss from "@tailwindcss/vite";
 import { loadEnv } from "vite";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
+import remarkDirective from "remark-directive";
 import remarkLda from "./src/plugins/remark-lda.mjs";
+import remarkDiretivas, { rehypeLegendaTabela } from "./src/plugins/remark-diretivas.mjs";
 import rehypeIds from "./src/plugins/rehype-ids.mjs";
 
 /**
@@ -27,10 +29,12 @@ export default defineConfig({
   trailingSlash: "ignore",
   build: { format: "directory" },
   markdown: {
-    // Equações em LaTeX ($...$, $$...$$) viram MathML + KaTeX; remark-lda faz as verificações de acessibilidade.
+    // - remark-directive + remark-diretivas: blocos :::nota, :::figura etc. (o "Markdown do LDA")
+    // - remark-math + rehype-katex: equações em LaTeX ($...$, $$...$$) viram MathML + KaTeX
+    // - remark-lda: verificações de acessibilidade do conteúdo
     processor: unified({
-      remarkPlugins: [remarkMath, remarkLda],
-      rehypePlugins: [rehypeIds, [rehypeKatex, { output: "htmlAndMathml", strict: false }]],
+      remarkPlugins: [remarkMath, remarkDirective, remarkDiretivas, remarkLda],
+      rehypePlugins: [rehypeLegendaTabela, rehypeIds, [rehypeKatex, { output: "htmlAndMathml", strict: false }]],
     }),
   },
   integrations: [mdx()],
