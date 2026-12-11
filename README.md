@@ -17,7 +17,8 @@ O LDA é uma iniciativa do Laboratório de Design Instrucional (LDI), da Superin
 | Ver o livro no seu computador | [Como abrir o livro no seu computador](#como-abrir-o-livro-no-seu-computador) |
 | Colocar o livro na internet | [Como publicar o livro](#como-publicar-o-livro) |
 | Saber o que foi feito para a acessibilidade | [Acessibilidade](ACESSIBILIDADE.md) |
-| Mudar o visual ou o funcionamento | [Para quem desenvolve](#para-quem-desenvolve) |
+| Mudar o visual ou o funcionamento | [Como contribuir](CONTRIBUINDO.md) e [Arquitetura](ARQUITETURA.md) |
+| Entender as decisões do projeto | [Planejamento](PLANEJAMENTO.md) |
 
 ## Como abrir o livro no seu computador
 
@@ -152,7 +153,11 @@ Na prévia do GitHub Pages, o `.github/workflows/publicar.yml` preenche `LDA_SIT
 
 ### Documentos do projeto
 
-- [AUTORIA.md](AUTORIA.md): guia para autores.
+- [PLANEJAMENTO.md](PLANEJAMENTO.md): decisões tomadas, por quê, e próximos passos.
+- [ARQUITETURA.md](ARQUITETURA.md): como o modelo funciona por dentro.
+- [CONTRIBUINDO.md](CONTRIBUINDO.md): como propor e revisar mudanças no modelo.
+- [AUTORIA.md](AUTORIA.md): guia para quem monta o livro.
+- [para-autores/como-preparar-seu-texto.md](para-autores/como-preparar-seu-texto.md): guia para quem escreve no Word ou no Google Docs.
 - [ACESSIBILIDADE.md](ACESSIBILIDADE.md): o que foi feito para atender à WCAG 2.2 e ao WAI-ARIA.
 - [PRIORIDADES-DESIGN.md](PRIORIDADES-DESIGN.md): mudanças de visual a decidir.
 - [REVISAO-ACESSIBILIDADE.md](REVISAO-ACESSIBILIDADE.md): revisão da versão anterior, feita em React.
