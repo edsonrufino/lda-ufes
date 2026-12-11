@@ -12,7 +12,8 @@ O LDA é uma iniciativa do Laboratório de Design Instrucional (LDI), da Superin
 
 | Se você quer… | Leia |
 | --- | --- |
-| Escrever um livro | [Guia para autores](AUTORIA.md) |
+| Escrever um capítulo no Word ou no Google Docs | [Como preparar seu texto](para-autores/como-preparar-seu-texto.md) |
+| Montar um livro ou transformar um texto do Word em capítulo | [Guia para autores](AUTORIA.md) |
 | Ver o livro no seu computador | [Como abrir o livro no seu computador](#como-abrir-o-livro-no-seu-computador) |
 | Colocar o livro na internet | [Como publicar o livro](#como-publicar-o-livro) |
 | Saber o que foi feito para a acessibilidade | [Acessibilidade](ACESSIBILIDADE.md) |
@@ -54,7 +55,8 @@ Para escrever o livro, você só mexe na pasta `conteudo`.
 | `conteudo/imagens/` | Figuras e capa | Sim |
 | `conteudo/referencias.bib` | Referências bibliográficas, para as citações | Sim |
 | `src/` | Aparência e funcionamento do livro | Não |
-| `scripts/` | Teste automático de acessibilidade | Não |
+| `para-autores/` | Guia e documento de exemplo para quem escreve no Word ou no Google Docs | Para enviar aos autores |
+| `scripts/` | Importador de textos e teste automático de acessibilidade | Não |
 
 O capítulo `conteudo/capitulos/guia-de-recursos.md` mostra todos os recursos em uso. Abra esse arquivo e copie o que precisar.
 
@@ -98,7 +100,7 @@ Esta parte é para quem vai mudar o visual ou o funcionamento do modelo.
 
 ### Tecnologias
 
-O modelo usa o [Astro](https://astro.build), que gera um site estático: cada capítulo vira uma página HTML pronta. O visual usa Tailwind CSS. As equações usam KaTeX e são entregues em MathML. Os capítulos são escritos em Markdown, com blocos `:::` para notas, figuras, tabelas e outros recursos (`src/plugins/remark-diretivas.mjs`). Arquivos `.mdx` continuam aceitos para casos excepcionais. Figuras, tabelas e equações são numeradas na conversão (`src/plugins/numeracao.mjs`), e as citações usam o rehype-citation com o estilo ABNT da Citation Style Language (`src/citacao/`, licença CC BY-SA 3.0).
+O modelo usa o [Astro](https://astro.build), que gera um site estático: cada capítulo vira uma página HTML pronta. O visual usa Tailwind CSS. As equações usam KaTeX e são entregues em MathML. Os capítulos são escritos em Markdown, com blocos `:::` para notas, figuras, tabelas e outros recursos (`src/plugins/remark-diretivas.mjs`). Arquivos `.mdx` continuam aceitos para casos excepcionais. Figuras, tabelas e equações são numeradas na conversão (`src/plugins/numeracao.mjs`), O importador (`scripts/importar.mjs`) converte `.docx` com o Pandoc e ajusta o resultado com o unified/remark. As citações usam o rehype-citation com o estilo ABNT da Citation Style Language (`src/citacao/`, licença CC BY-SA 3.0).
 
 ### Comandos
 
@@ -108,6 +110,7 @@ O modelo usa o [Astro](https://astro.build), que gera um site estático: cada ca
 | `npm run build` | Gera o site final na pasta `dist` |
 | `npm run check` | Procura erros de tipo no código |
 | `npm run test:a11y` | Gera o site e roda o teste de acessibilidade |
+| `npm run importar -- arquivo.docx` | Transforma um texto do Word (ou Markdown) em capítulo. Precisa do [Pandoc](https://pandoc.org) |
 
 ### Teste de acessibilidade
 
