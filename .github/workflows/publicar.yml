@@ -1,4 +1,9 @@
-name: Publicar no GitHub Pages
+name: Prévia no GitHub Pages
+
+# Publica uma prévia do livro no GitHub Pages a cada envio para a main.
+# Serve para revisar o livro e, no repositório do modelo, como demonstração.
+# A versão oficial do livro vai para o servidor da UFES pelo pacote .zip
+# gerado em cada versão (veja versao.yml).
 
 on:
   push:
