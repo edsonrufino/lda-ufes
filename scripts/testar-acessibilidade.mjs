@@ -226,6 +226,51 @@ async function main() {
       await p.context().close();
     }
 
+    console.log("\n4b. Cabeçalho fixo não cobre a janela (regra 0: no máximo 25% da altura)");
+    {
+      // Casos em que o cabeçalho cresce: texto em 32 px, janela baixa (celular deitado) e zoom de 400% (1280 px ÷ 4 = 320 px).
+      const casos = [
+        { nome: "320×568 com texto em 32 px", tela: { width: 320, height: 568 }, prefs: { "lda:fonte": "32", "lda:linhas": "3", "lda:letras": "0.12" } },
+        { nome: "568×320 (celular deitado) com texto em 32 px", tela: { width: 568, height: 320 }, prefs: { "lda:fonte": "32" } },
+        { nome: "320×256 (zoom de 400%)", tela: { width: 320, height: 256 }, prefs: {} },
+        { nome: "1440×900 (padrão)", tela: { width: 1440, height: 900 }, prefs: {} },
+      ];
+      for (const caso of casos) {
+        const p = await novaPagina(navegador, caso.tela, caso.prefs);
+        for (const caminho of PAGINAS.filter((c) => !c.includes("pesquisa"))) {
+          await p.goto(BASE + caminho);
+          await p.waitForTimeout(150);
+          const r = await p.evaluate(() => {
+            const c = document.querySelector("[data-cabecalho]");
+            if (!c) return null;
+            const caixa = c.getBoundingClientRect();
+            const conteudo = document.querySelector("#conteudo")?.getBoundingClientRect();
+            return {
+              posicao: getComputedStyle(c).position,
+              altura: Math.round(caixa.height),
+              janela: innerHeight,
+              inicioConteudo: conteudo ? Math.round(conteudo.top) : null,
+              fixoVar: getComputedStyle(document.documentElement).getPropertyValue("--lda-cabecalho-fixo").trim(),
+            };
+          });
+          if (!r) continue; // página sem cabeçalho (404)
+          const cabe = r.altura <= r.janela * 0.25;
+          const rotulo = `${caso.nome} · ${caminho}`;
+          ok(r.posicao === (cabe ? "fixed" : "absolute"), `${rotulo}: cabeçalho de ${r.altura}px numa janela de ${r.janela}px fica ${r.posicao} (esperado: ${cabe ? "fixed" : "absolute"})`);
+          ok(r.inicioConteudo === null || r.inicioConteudo >= r.altura - 1, `${rotulo}: o conteúdo começa abaixo do cabeçalho (${r.inicioConteudo}px ≥ ${r.altura}px)`);
+          // Depois de rolar, um cabeçalho solto sai da tela e não cobre mais nada
+          await p.evaluate((h) => scrollTo(0, h), r.altura + 40);
+          await p.waitForTimeout(80);
+          const depois = await p.evaluate(() => {
+            const c = document.querySelector("[data-cabecalho]").getBoundingClientRect();
+            return { fundo: Math.round(c.bottom), rolou: scrollY };
+          });
+          if (!cabe && depois.rolou > 0) ok(depois.fundo <= 0, `${rotulo}: ao rolar, o cabeçalho solto sai da janela`);
+        }
+        await p.context().close();
+      }
+    }
+
     console.log("\n5. Estrutura, títulos de página e busca");
     {
       const p = await novaPagina(navegador, TELAS[0]);

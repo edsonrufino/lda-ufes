@@ -62,6 +62,7 @@ html.sem-cores {
   --lda-espaco-letras: 0em;
   --lda-altura-linha: 1.5;
   --lda-altura-cabecalho: 6.5rem;
+  --lda-cabecalho-fixo: 6.5rem;
 }
 
 @layer base {
@@ -72,8 +73,9 @@ html.sem-cores {
     font-size: var(--lda-tamanho-fonte);
     letter-spacing: var(--lda-espaco-letras);
     line-height: var(--lda-altura-linha);
-    /* Evita que o cabeçalho fixo e os botões flutuantes cubram o item focado (WCAG 2.4.11) */
-    scroll-padding-top: calc(var(--lda-altura-cabecalho) + 1rem);
+    /* Evita que o cabeçalho fixo e os botões flutuantes cubram o item focado (WCAG 2.4.11).
+       Usa só a parte que fica fixa: se o cabeçalho estiver solto (regra 0), ela é 0. */
+    scroll-padding-top: calc(var(--lda-cabecalho-fixo) + 1rem);
     scroll-padding-bottom: 6rem;
     /* Quebra palavras longas em telas estreitas com fonte grande (WCAG 1.4.10) */
     overflow-wrap: break-word;

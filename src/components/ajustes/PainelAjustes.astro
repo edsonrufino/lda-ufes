@@ -21,7 +21,7 @@ const categorias: { id: string; titulo: string; descricao: string; icone: NomeIc
   { id: "leitura", titulo: "Personalizar leitura", descricao: "Opções adicionais para você.", icone: "accessibility_new" },
 ];
 const caixa =
-  "bg-theme-background absolute top-12 right-0 z-30 w-[calc(100vw-2rem)] max-w-[600px] rounded-lg rounded-tr-none p-4 shadow-sm shadow-slate-300 lg:top-14 lg:w-[600px] lg:p-6 max-h-[calc(100dvh-var(--lda-altura-cabecalho))] overflow-y-auto";
+  "bg-theme-background absolute top-12 right-0 z-30 w-[calc(100vw-2rem)] max-w-[600px] rounded-lg rounded-tr-none p-4 shadow-sm shadow-slate-300 lg:top-14 lg:w-[600px] lg:p-6 max-h-[calc(100dvh-max(var(--lda-cabecalho-fixo),4rem))] overflow-y-auto";
 ---
 
 <div class={`relative ${classe}`} data-painel-ajustes>
