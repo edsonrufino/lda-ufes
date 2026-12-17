@@ -67,6 +67,12 @@ A tabela abaixo liga cada item da revisão feita no projeto original (`lda-ufes`
 | B9 | `npm run test:a11y` (axe-core + Playwright, 4 temas × 2 tamanhos de tela, testes de teclado e refluxo). |
 | B10 | Guia para autores em AUTORIA.md e verificações automáticas do conteúdo no build (`[LDA]`, `LDA_ESTRITO=1`). |
 
+## Achados depois da revisão
+
+| Item | O que foi feito |
+| --- | --- |
+| Regra 0 (17/12) | Com texto em 32 px numa tela de 320 × 568 px, o cabeçalho fixo chegava a 1.470 px e cobria a tela inteira (WCAG 1.4.10, 1.4.4 e 2.4.11). Agora ele só fica fixo enquanto ocupa até 25% da altura da janela; acima disso, rola com a página. O teste `4b` confere texto em 32 px, celular deitado, zoom de 400% e a tela padrão. |
+
 ## O que ainda precisa de teste manual
 
 Testes automáticos não substituem pessoas e tecnologias assistivas reais. Antes de cada publicação:
