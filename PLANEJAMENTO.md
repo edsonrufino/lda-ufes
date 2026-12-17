@@ -48,6 +48,9 @@ Um modelo aberto para produzir **livros digitais acessíveis** na SEAD/UFES, em 
 | D9 | 12/2026 | **Testes automáticos** de acessibilidade, links e importador a cada envio e pull request. | Rede de segurança para quem mantém o modelo sem ser especialista. |
 | D10 | 12/2026 | Trabalho em **etapas revisáveis**: uma branch e um pull request por etapa. | Cada mudança pode ser lida, testada e discutida antes de entrar. |
 | D11 | 12/2026 | O **esquema do conteúdo** (`livro.yaml`, `sumario.yaml`, cabeçalho dos capítulos, blocos `:::`) é o contrato do projeto. | Um futuro sistema de gestão de conteúdo (inclusive comercial) poderá alimentar o mesmo modelo sem reescrevê-lo. |
+| D12 | 12/2026 | **Regra 0:** o cabeçalho só fica fixo enquanto ocupa até 25% da altura da janela; acima disso, rola com a página. | Com texto em 32 px numa tela de 320 × 568 px, o cabeçalho chegava a 1.470 px e cobria a tela inteira (WCAG 1.4.10, 1.4.4 e 2.4.11). Vale para qualquer caminho de design. |
+| D13 | 12/2026 | As mudanças visuais foram estudadas em **três caminhos** (A · Leitura serena, B · Mapa à vista, C · Do seu jeito) e revisadas com **personas sintéticas**. A recomendação é um **caminho híbrido, com o A como base**, a ser validado com pessoas reais. | Cada caminho resolve melhor um perfil e cria atrito em outro. Detalhes em [PRIORIDADES-DESIGN.md](PRIORIDADES-DESIGN.md#estudo-de-dezembro-de-2026). A escolha final é da equipe. |
+| D14 | 12/2026 | A personalização da leitura pergunta por **preferência** ("letras maiores", "menos distrações"), nunca por deficiência, e guarda a escolha só no aparelho. | Dado sobre deficiência é dado pessoal sensível na LGPD (art. 5º, II, e art. 11). |
 
 ### Regras para manter EPUB e PDF possíveis
 
@@ -65,7 +68,7 @@ EPUB 3 e PDF são extras, não prioridade. Para não fechar essa porta:
 | --- | --- | --- |
 | 1 | Testar o importador com capítulos reais do Word e do Google Docs e ajustar | — |
 | 2 | Testes de usabilidade com leitores, com e sem deficiência; transformar os achados em *issues* | [Testes de usabilidade](#testes-de-usabilidade) |
-| 3 | Mudanças visuais | [PRIORIDADES-DESIGN.md](PRIORIDADES-DESIGN.md) |
+| 3 | Mudanças visuais: escolher o caminho de design (recomendação: híbrido com base no A, D13) e prototipá-lo | [PRIORIDADES-DESIGN.md](PRIORIDADES-DESIGN.md#estudo-de-dezembro-de-2026) |
 | 4 | Testes manuais com leitores de tela (NVDA, VoiceOver, TalkBack) | [ACESSIBILIDADE.md](ACESSIBILIDADE.md#o-que-ainda-precisa-de-teste-manual) |
 | 5 | Declaração de acessibilidade do livro (página gerada a partir do `livro.yaml`) | — |
 | 6 | Separar o modelo dos livros: cada livro num repositório criado a partir do modelo, com uma forma simples de receber atualizações | — |
@@ -84,7 +87,8 @@ EPUB 3 e PDF são extras, não prioridade. Para não fechar essa porta:
 
 Roteiro mínimo, para ser detalhado pela equipe:
 
-1. **Perfis:** estudantes com e sem deficiência (visual, motora, cognitiva, surdez), usando seus próprios dispositivos e tecnologias assistivas.
-2. **Tarefas:** encontrar um capítulo pelo sumário; voltar ao início; buscar um termo; aumentar a fonte e trocar o tema; ler uma figura e sua descrição; fazer uma atividade.
+1. **Perfis:** estudantes com e sem deficiência (visual, motora, cognitiva, surdez), usando seus próprios dispositivos e tecnologias assistivas. O estudo de design acrescentou dois perfis: **pessoas idosas** e pessoas com **sensibilidade a luz e movimento**. Meta: 5 a 8 pessoas, pelo menos uma por perfil; o núcleo de acessibilidade da UFES pode ajudar a recrutar.
+2. **Tarefas:** T1 encontrar um capítulo pelo sumário; T2 voltar ao início do capítulo; T3 buscar um termo; T4 aumentar a letra e trocar o tema; T5 ler uma figura e sua descrição; T6 fazer uma atividade e ir ao próximo capítulo. São as mesmas tarefas usadas na revisão com personas sintéticas, para comparar os resultados.
 3. **Registro:** a tarefa foi concluída? Onde a pessoa hesitou? O que disse? Sem gravar dados pessoais além do necessário (LGPD).
 4. **Saída:** cada problema vira uma *issue* no GitHub, com a etiqueta `usabilidade` e o critério WCAG, se houver.
+5. **Também testar:** alto contraste do Windows e celulares Android com navegação por gestos, que a revisão com personas não conseguiu simular.
