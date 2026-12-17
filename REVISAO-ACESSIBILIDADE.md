@@ -4,6 +4,8 @@
 **Referências:** WCAG 2.2 (níveis A e AA, com notas AAA quando relevante) e WAI-ARIA 1.2 / ARIA Authoring Practices Guide (APG)
 **Data:** 09/12/2026
 
+> **Documento histórico.** Esta revisão descreve a versão anterior, em React + Vite. Os caminhos de arquivo citados (`src/app`, `styles/app.css` etc.) não existem mais. A situação atual de cada item (C1 a C7, A1 a A14, M1 a M15, B1 a B10) está em [ACESSIBILIDADE.md](ACESSIBILIDADE.md).
+
 ---
 
 ## 1. Escopo e método
