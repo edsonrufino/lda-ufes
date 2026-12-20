@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Candidato 3 · Do seu jeito – Ler e aprender na tela</title>
+<meta name="claude:search" content="Protótipo do Livro Digital Acessível, candidato 3: Do seu jeito">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,700;1,7..72,400&display=swap">
+<link rel="stylesheet" href="comum/lda.css">
+<script src="comum/inicio.js"></script>
+</head>
+<body class="c3" data-candidato="3" data-livro="Ler e aprender na tela">
+<a class="pular" href="#conteudo" data-pular>Pular para o conteúdo</a>
+<header class="cabecalho" data-fixo="topo">
+<div class="cab-linha">
+<a class="cab-titulo" href="#capa">Ler e aprender na tela</a>
+<nav class="cab-nav so-larga" aria-label="Ferramentas do livro">
+<a class="botao-cab" href="#sumario" data-nav-pagina="sumario"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg><span>Sumário</span></a>
+<a class="botao-cab" href="#busca" data-nav-pagina="busca"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>Buscar</span></a>
+<a class="botao-cab" href="#ajustes" data-nav-pagina="ajustes"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg><span>Ajustes</span></a>
+</nav>
+</div>
+<div class="progresso" aria-hidden="true"><span data-progresso></span></div>
+</header>
+<div class="layout">
+
+<main id="conteudo" tabindex="-1">
+<section data-pagina id="capa" data-titulo="Capa" aria-labelledby="capa-h1" hidden>
+<div class="texto capa">
+<p class="cap-rotulo">Livro Digital Acessível · protótipo</p>
+<h1 id="capa-h1" tabindex="-1">Ler e aprender na tela</h1>
+<p class="cap-subtitulo">Um livro de exemplo para testar o Livro Digital Acessível</p>
+<p class="autoria">Equipe LDI / Sead – Ufes</p>
+<div class="continuar" data-continuar hidden>
+<p class="continuar-rotulo">Você parou em</p>
+<a class="botao botao-primario" href="#capa" data-continuar-link><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span data-continuar-texto></span></a>
+</div>
+<p data-comecar><a class="botao botao-primario" href="#cap-1"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Começar a ler</span></a></p>
+<h2>Apresentação</h2>
+<p>Este livro curto existe para testar a interface. Os capítulos falam de educação a distância e de leitura em tela, mas o texto foi escrito só para o protótipo.</p>
+<h2 id="capa-sumario">Sumário</h2>
+<nav aria-labelledby="capa-sumario"><ol class="sumario-capa"><li><a href="#cap-1">Capítulo 1: Aprender a distância</a><ol><li><a href="#cap-1-s1">Quando a aula é um texto</a></li><li><a href="#cap-1-s2">O ciclo da aprendizagem</a></li><li><a href="#cap-1-s3">Atividade do capítulo</a></li></ol></li><li><a href="#cap-2">Capítulo 2: Ler na tela</a><ol><li><a href="#cap-2-s1">Tamanho e espaçamento do texto</a></li><li><a href="#cap-2-s2">Contraste e temas</a></li><li><a href="#cap-2-s3">Ouvir o texto</a></li></ol></li><li><a href="#cap-3">Capítulo 3: Avaliar e dar retorno</a><ol><li><a href="#cap-3-s1">Perguntas que ajudam</a></li><li><a href="#cap-3-s2">Retorno para quem escreve</a></li></ol></li></ol></nav>
+<p class="sobre-prototipo"><a href="index.html">Sobre estes protótipos e o que testar</a></p>
+</div>
+</section>
+<section data-pagina id="cap-1" class="pagina-capitulo" data-titulo="Capítulo 1: Aprender a distância" aria-labelledby="cap-1-h1" hidden>
+<div class="texto">
+<p class="cap-rotulo">Capítulo 1</p>
+<h1 id="cap-1-h1" tabindex="-1" data-ler>Aprender a distância</h1>
+<p class="cap-subtitulo" id="cap-1-sub" data-ler>O que muda quando a aula chega como texto</p>
+<div class="tocador" role="group" aria-label="Ouvir este capítulo" data-tocador="cap-1">
+<div class="tocador-linha">
+<button type="button" class="botao botao-primario" data-tts="alternar"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg><span>Ouvir</span></button>
+<button type="button" class="botao" data-tts="parar" hidden><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg><span>Parar</span></button>
+<label class="tocador-campo">Velocidade
+<select data-tts="velocidade"><option value="0.75">Devagar</option><option value="1" selected>Normal</option>
+<option value="1.25">Rápida</option><option value="1.5">Mais rápida</option></select></label>
+<label class="tocador-campo">Voz <select data-tts="voz"><option value="">Voz padrão do aparelho</option></select></label>
+</div>
+<p class="tocador-estado" data-tts="estado">A leitura em voz alta só começa quando você apertar Ouvir. A palavra lida aparece realçada no texto.</p>
+</div>
+<section class="secao" aria-labelledby="cap-1-s1" data-secao-titulo="Quando a aula é um texto">
+<h2 id="cap-1-s1" tabindex="-1" data-ler>Quando a aula é um texto</h2>
+<p id="cap-1-b1" data-ler>Na educação a distância, boa parte da aula chega por escrito. O texto faz o papel da explicação oral: apresenta o assunto, dá exemplos e propõe atividades. Por isso, a forma como ele é apresentado na tela pesa tanto quanto o que ele diz.</p>
+<p id="cap-1-b2" data-ler>Grande parte do estudo é <button type="button" class="termo" popovertarget="g-assincrono">assíncrono</button>. Cada pessoa lê no próprio ritmo, em horários diferentes, muitas vezes no celular. Um texto que só funciona em uma tela grande, ou com um único tamanho de letra, deixa gente para trás.</p>
+<p id="cap-1-b3" data-ler>Quem usa <button type="button" class="termo" popovertarget="g-tecnologia-assistiva">tecnologia assistiva</button> depende ainda mais da estrutura do texto. Um <button type="button" class="termo" popovertarget="g-leitor-de-tela">leitor de tela</button> anuncia títulos, listas e links; se eles não estiverem marcados no código, a pessoa ouve um bloco contínuo, sem pontos de apoio.</p>
+<div class="nota" role="note"><p class="nota-titulo" id="cap-1-b4" data-ler>Para lembrar</p><p id="cap-1-b5" data-ler>Um livro acessível não é um livro diferente para cada pessoa. É um único livro que cada pessoa ajusta ao seu jeito de ler.</p></div>
+</section>
+<section class="secao" aria-labelledby="cap-1-s2" data-secao-titulo="O ciclo da aprendizagem">
+<h2 id="cap-1-s2" tabindex="-1" data-ler>O ciclo da aprendizagem</h2>
+<p id="cap-1-b6" data-ler>Muitos materiais de educação a distância se organizam em ciclos. Primeiro vem uma experiência, como um caso ou um problema. Depois, a reflexão sobre o que aconteceu. Em seguida, os conceitos que explicam a situação. Por fim, a experimentação, quando a pessoa aplica o que aprendeu em outra situação.</p>
+<figure id="fig-1-1" class="figura" tabindex="-1"><div class="figura-fundo"><img src="comum/ciclo-aprendizagem.svg" alt="Diagrama circular com quatro etapas ligadas por setas: experiência, reflexão, conceituação e experimentação." width="600" height="420"></div><figcaption id="cap-1-b7" data-ler>Figura 1.1 – Ciclo de aprendizagem experiencial.</figcaption><details class="descricao"><summary>Descrição da imagem</summary><p>A etapa Experiência leva à Reflexão, que leva à Conceituação, que leva à Experimentação, que volta à Experiência.</p></details></figure>
+<p id="cap-1-b8" data-ler>A Figura 1.1 mostra que o ciclo não termina: cada experimentação gera uma nova experiência. Um capítulo bem organizado deixa claro em que etapa a pessoa está, com títulos que dizem o que vem a seguir.</p>
+<h3 id="cap-1-b9" tabindex="-1" data-ler>Aprendizagem e letramento digital</h3>
+<p id="cap-1-b10" data-ler>Para percorrer esse ciclo a distância, a pessoa precisa de <button type="button" class="termo" popovertarget="g-letramento-digital">letramento digital</button>: saber encontrar o capítulo, buscar um termo, voltar a um trecho e ajustar a tela. Cada recurso do livro que exige esforço para ser encontrado tira atenção da aprendizagem.</p>
+</section>
+<section class="secao" aria-labelledby="cap-1-s3" data-secao-titulo="Atividade do capítulo">
+<h2 id="cap-1-s3" tabindex="-1" data-ler>Atividade do capítulo</h2>
+<div class="atividade" role="group" aria-labelledby="cap-1-b11"><p class="atividade-titulo" id="cap-1-b11" data-ler>Atividade 1.1</p><p id="cap-1-b12" data-ler>Pense na última vez em que você estudou por um texto na tela. O que facilitou e o que atrapalhou a leitura? Anote três pontos e compare com as ideias do próximo capítulo.</p></div>
+</section>
+<nav class="fim-capitulo" aria-label="Fim do capítulo">
+<a class="botao botao-primario" href="#cap-2" rel="next"><span>Próximo capítulo: Ler na tela</span><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
+<a class="link-topo" href="#cap-1">Ir para o início deste capítulo</a>
+</nav>
+</div>
+</section><section data-pagina id="cap-2" class="pagina-capitulo" data-titulo="Capítulo 2: Ler na tela" aria-labelledby="cap-2-h1" hidden>
+<div class="texto">
+<p class="cap-rotulo">Capítulo 2</p>
+<h1 id="cap-2-h1" tabindex="-1" data-ler>Ler na tela</h1>
+<p class="cap-subtitulo" id="cap-2-sub" data-ler>Tamanho, espaçamento, contraste e voz</p>
+<div class="tocador" role="group" aria-label="Ouvir este capítulo" data-tocador="cap-2">
+<div class="tocador-linha">
+<button type="button" class="botao botao-primario" data-tts="alternar"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg><span>Ouvir</span></button>
+<button type="button" class="botao" data-tts="parar" hidden><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg><span>Parar</span></button>
+<label class="tocador-campo">Velocidade
+<select data-tts="velocidade"><option value="0.75">Devagar</option><option value="1" selected>Normal</option>
+<option value="1.25">Rápida</option><option value="1.5">Mais rápida</option></select></label>
+<label class="tocador-campo">Voz <select data-tts="voz"><option value="">Voz padrão do aparelho</option></select></label>
+</div>
+<p class="tocador-estado" data-tts="estado">A leitura em voz alta só começa quando você apertar Ouvir. A palavra lida aparece realçada no texto.</p>
+</div>
+<section class="secao" aria-labelledby="cap-2-s1" data-secao-titulo="Tamanho e espaçamento do texto">
+<h2 id="cap-2-s1" tabindex="-1" data-ler>Tamanho e espaçamento do texto</h2>
+<p id="cap-2-b1" data-ler>Letras pequenas e linhas apertadas cansam qualquer leitor, e cansam muito mais quem tem dislexia ou baixa visão. Por isso, o livro já começa com <strong>entrelinha ampla</strong>, espaço visível entre os parágrafos e linhas de no máximo cerca de setenta caracteres.</p>
+<p id="cap-2-b2" data-ler>Cada pessoa pode aumentar o texto até o dobro do tamanho e ampliar o espaço entre linhas, letras e palavras. Nada da interface deve se sobrepor ou ser cortado quando isso acontece.</p>
+<ul><li id="cap-2-b3" data-ler>Entrelinha de pelo menos 1,5 vez o tamanho da letra.</li><li id="cap-2-b4" data-ler>Espaço entre parágrafos maior que o espaço entre as linhas.</li><li id="cap-2-b5" data-ler>Linhas curtas o bastante para o olho voltar ao início da próxima.</li><li id="cap-2-b6" data-ler>Texto alinhado à esquerda, sem buracos entre as palavras.</li></ul>
+<p id="cap-2-b7" data-ler>O texto justificado deixa as duas margens retas, mas pode abrir espaços irregulares entre as palavras. A <button type="button" class="termo" popovertarget="g-hifenizacao">hifenização</button> reduz esses espaços. Por isso, neste protótipo, o texto justificado só aparece com hifenização, como uma opção em Mais ajustes.</p>
+</section>
+<section class="secao" aria-labelledby="cap-2-s2" data-secao-titulo="Contraste e temas">
+<h2 id="cap-2-s2" tabindex="-1" data-ler>Contraste e temas</h2>
+<p id="cap-2-b8" data-ler>O <button type="button" class="termo" popovertarget="g-contraste">contraste</button> entre letra e fundo decide se o texto pode ser lido com conforto. Um tema escuro ajuda algumas pessoas, mas um escuro com letras muito brilhantes ofusca. Os temas deste protótipo usam letras claras, mas não brancas, sobre um fundo profundo.</p>
+<p id="cap-2-b9" data-ler>As imagens têm um desafio próprio: um diagrama desenhado para fundo branco some num fundo escuro. A saída adotada aqui é definir o fundo de cada imagem já na criação, como no ciclo do Capítulo 1, que tem fundo branco próprio e continua legível em qualquer tema.</p>
+</section>
+<section class="secao" aria-labelledby="cap-2-s3" data-secao-titulo="Ouvir o texto">
+<h2 id="cap-2-s3" tabindex="-1" data-ler>Ouvir o texto</h2>
+<p id="cap-2-b10" data-ler>Algumas pessoas entendem melhor quando ouvem e leem ao mesmo tempo. No início de cada capítulo há um tocador: a leitura em voz alta só começa quando a pessoa aperta o botão, e cada palavra lida aparece realçada no texto.</p>
+<p id="cap-2-b11" data-ler>A voz usada é a que já vem instalada no navegador ou no sistema. Por isso o recurso não tem custo, mas a qualidade da voz muda de um aparelho para outro.</p>
+<div class="nota" role="note"><p class="nota-titulo" id="cap-2-b12" data-ler>Leitor de tela e leitura em voz alta</p><p id="cap-2-b13" data-ler>Quem usa leitor de tela já tem a própria voz. O tocador não começa sozinho e não anuncia nada, para não falar ao mesmo tempo que o leitor de tela.</p></div>
+</section>
+<nav class="fim-capitulo" aria-label="Fim do capítulo">
+<a class="botao" href="#cap-1" rel="prev"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>Capítulo anterior: Aprender a distância</span></a>
+<a class="botao botao-primario" href="#cap-3" rel="next"><span>Próximo capítulo: Avaliar e dar retorno</span><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
+<a class="link-topo" href="#cap-2">Ir para o início deste capítulo</a>
+</nav>
+</div>
+</section><section data-pagina id="cap-3" class="pagina-capitulo" data-titulo="Capítulo 3: Avaliar e dar retorno" aria-labelledby="cap-3-h1" hidden>
+<div class="texto">
+<p class="cap-rotulo">Capítulo 3</p>
+<h1 id="cap-3-h1" tabindex="-1" data-ler>Avaliar e dar retorno</h1>
+<p class="cap-subtitulo" id="cap-3-sub" data-ler>Como saber se a leitura funcionou</p>
+<div class="tocador" role="group" aria-label="Ouvir este capítulo" data-tocador="cap-3">
+<div class="tocador-linha">
+<button type="button" class="botao botao-primario" data-tts="alternar"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg><span>Ouvir</span></button>
+<button type="button" class="botao" data-tts="parar" hidden><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg><span>Parar</span></button>
+<label class="tocador-campo">Velocidade
+<select data-tts="velocidade"><option value="0.75">Devagar</option><option value="1" selected>Normal</option>
+<option value="1.25">Rápida</option><option value="1.5">Mais rápida</option></select></label>
+<label class="tocador-campo">Voz <select data-tts="voz"><option value="">Voz padrão do aparelho</option></select></label>
+</div>
+<p class="tocador-estado" data-tts="estado">A leitura em voz alta só começa quando você apertar Ouvir. A palavra lida aparece realçada no texto.</p>
+</div>
+<section class="secao" aria-labelledby="cap-3-s1" data-secao-titulo="Perguntas que ajudam">
+<h2 id="cap-3-s1" tabindex="-1" data-ler>Perguntas que ajudam</h2>
+<p id="cap-3-b1" data-ler>Ao fim de cada capítulo, perguntas curtas ajudam a pessoa a conferir o que entendeu. Elas funcionam melhor quando apontam para o trecho do texto que responde a cada uma.</p>
+<p id="cap-3-b2" data-ler>A busca do livro também ajuda nessa revisão: ela leva direto ao trecho, destaca o termo procurado e permite voltar para onde a pessoa estava lendo. Se a palavra for digitada com erro, a busca sugere a forma mais próxima, sem tratar o erro como falha.</p>
+</section>
+<section class="secao" aria-labelledby="cap-3-s2" data-secao-titulo="Retorno para quem escreve">
+<h2 id="cap-3-s2" tabindex="-1" data-ler>Retorno para quem escreve</h2>
+<p id="cap-3-b3" data-ler>Testes com pessoas mostram o que nenhuma diretriz prevê. Nos testes do livro digital, participantes pediram leitura em voz alta, busca que tolere erros de digitação e um jeito simples de voltar aos ajustes originais.</p>
+<p id="cap-3-b4" data-ler>Esses pedidos voltam para o modelo do livro e beneficiam todos os livros feitos com ele. É assim que a acessibilidade melhora: com evidências, uma versão de cada vez.</p>
+<div class="atividade" role="group" aria-labelledby="cap-3-b5"><p class="atividade-titulo" id="cap-3-b5" data-ler>Atividade 3.1</p><p id="cap-3-b6" data-ler>Use a busca para encontrar a palavra aprendizagem escrita com s no lugar do z. Veja o que a busca sugere e, depois, volte para este ponto do texto.</p></div>
+</section>
+<nav class="fim-capitulo" aria-label="Fim do capítulo">
+<a class="botao" href="#cap-2" rel="prev"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>Capítulo anterior: Ler na tela</span></a>
+<a class="botao" href="#capa"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Voltar à capa</span></a>
+<a class="link-topo" href="#cap-3">Ir para o início deste capítulo</a>
+</nav>
+</div>
+</section>
+<section data-pagina id="busca" data-titulo="Buscar no livro" aria-labelledby="busca-h1" hidden>
+<div class="texto">
+<h1 id="busca-h1" tabindex="-1">Buscar no livro</h1>
+<form class="busca-form" role="search" aria-label="Busca no livro" data-form-busca>
+<label for="busca-campo">O que você procura?</label>
+<div class="busca-linha"><input id="busca-campo" type="search" name="q" autocomplete="off" spellcheck="false">
+<button type="submit" class="botao botao-primario"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>Buscar</span></button></div>
+<p class="dica">Pode digitar sem acento. Se a palavra estiver escrita de outro jeito, o livro procura a forma mais parecida.</p>
+</form>
+<p class="busca-estado" role="status" data-busca-estado></p>
+<div class="busca-sugestoes" data-busca-sugestoes></div>
+<ol class="busca-resultados" data-busca-resultados></ol>
+<p data-voltar-leitura hidden><a class="botao" href="#capa"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span>Voltar para onde eu estava</span></a></p>
+</div>
+</section>
+<section data-pagina id="boas-vindas" data-titulo="Boas-vindas" aria-labelledby="bv-h1" hidden>
+<div class="texto">
+<h1 id="bv-h1" tabindex="-1">Boas-vindas! Como você prefere ler?</h1>
+<p>Escolha do seu jeito. A prévia mostra um trecho do livro com a sua escolha, e tudo pode ser mudado depois em
+<strong>Ajustes</strong>.</p>
+<div class="ajustes-com-previa">
+<div class="previa " role="group" aria-labelledby="bv-previa-t"><p class="previa-titulo" id="bv-previa-t">Prévia com um trecho do livro</p><div class="previa-texto" data-previa></div></div>
+<div class="ajustes"><fieldset class="grupo"><legend>Tamanho do texto</legend><div class="opcoes"><label><input type="radio" name="bv-tamanho" value="100" data-ajuste="tamanho"><span>100% (padrão)</span></label><label><input type="radio" name="bv-tamanho" value="115" data-ajuste="tamanho"><span>115%</span></label><label><input type="radio" name="bv-tamanho" value="130" data-ajuste="tamanho"><span>130%</span></label><label><input type="radio" name="bv-tamanho" value="150" data-ajuste="tamanho"><span>150%</span></label><label><input type="radio" name="bv-tamanho" value="175" data-ajuste="tamanho"><span>175%</span></label><label><input type="radio" name="bv-tamanho" value="200" data-ajuste="tamanho"><span>200%</span></label></div></fieldset><fieldset class="grupo"><legend>Fonte</legend><div class="opcoes"><label class="op-fonte-atkinson"><input type="radio" name="bv-fonte" value="atkinson" data-ajuste="fonte"><span>Atkinson Hyperlegible (padrão)</span></label><label class="op-fonte-arial"><input type="radio" name="bv-fonte" value="arial" data-ajuste="fonte"><span>Arial</span></label><label class="op-fonte-literata"><input type="radio" name="bv-fonte" value="literata" data-ajuste="fonte"><span>Literata</span></label></div></fieldset><fieldset class="grupo"><legend>Espaço entre as linhas</legend><div class="opcoes"><label><input type="radio" name="bv-entrelinha" value="padrao" data-ajuste="entrelinha"><span>Padrão</span></label><label><input type="radio" name="bv-entrelinha" value="ampla" data-ajuste="entrelinha"><span>Amplo</span></label></div></fieldset><fieldset class="grupo"><legend>Cores</legend><div class="opcoes"><label><input type="radio" name="bv-tema" value="auto" data-ajuste="tema"><span>Igual ao aparelho (padrão)</span></label><label><input type="radio" name="bv-tema" value="claro" data-ajuste="tema"><span>Claro</span></label><label><input type="radio" name="bv-tema" value="escuro" data-ajuste="tema"><span>Escuro</span></label><label><input type="radio" name="bv-tema" value="contraste" data-ajuste="tema"><span>Alto contraste</span></label></div></fieldset><p class="dica">Os ajustes ficam salvos neste aparelho e valem para todo o livro.</p></div>
+</div>
+<h2>Gosta de ouvir enquanto lê?</h2>
+<p>Cada capítulo começa com um tocador. A leitura só começa quando você apertar <strong>Ouvir</strong>, e a palavra lida
+aparece realçada. No celular, o botão Ouvir também fica na barra de baixo.</p>
+<h2>Nada cobre o texto</h2>
+<p>Sumário, busca e ajustes abrem como páginas. Em cada uma há um botão para voltar exatamente ao ponto em que você estava.</p>
+<p><a class="botao botao-primario" href="#capa" data-concluir-bv><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Começar a ler</span></a></p>
+</div>
+</section>
+<section data-pagina id="sumario" data-titulo="Sumário" aria-labelledby="sumario-h1" hidden>
+<div class="texto">
+<h1 id="sumario-h1" tabindex="-1">Sumário</h1>
+<p data-voltar-leitura hidden><a class="botao" href="#capa"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span>Voltar para a leitura</span></a></p>
+<nav aria-labelledby="sumario-h1"><ol class="sumario"><li><a href="#capa" data-sum="capa">Capa e apresentação</a></li><li class="sum-cap" data-cap="cap-1"><div class="sum-linha"><a href="#cap-1" data-sum="cap-1">1. Aprender a distância</a><button type="button" class="sum-expandir" aria-expanded="false" aria-controls="p-cap-1"><span>Seções<span class="vh"> do capítulo 1</span></span><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div><ol id="p-cap-1" class="sum-secoes" hidden><li><a href="#cap-1-s1" data-sum="cap-1-s1">Quando a aula é um texto</a></li><li><a href="#cap-1-s2" data-sum="cap-1-s2">O ciclo da aprendizagem</a></li><li><a href="#cap-1-s3" data-sum="cap-1-s3">Atividade do capítulo</a></li></ol></li><li class="sum-cap" data-cap="cap-2"><div class="sum-linha"><a href="#cap-2" data-sum="cap-2">2. Ler na tela</a><button type="button" class="sum-expandir" aria-expanded="false" aria-controls="p-cap-2"><span>Seções<span class="vh"> do capítulo 2</span></span><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div><ol id="p-cap-2" class="sum-secoes" hidden><li><a href="#cap-2-s1" data-sum="cap-2-s1">Tamanho e espaçamento do texto</a></li><li><a href="#cap-2-s2" data-sum="cap-2-s2">Contraste e temas</a></li><li><a href="#cap-2-s3" data-sum="cap-2-s3">Ouvir o texto</a></li></ol></li><li class="sum-cap" data-cap="cap-3"><div class="sum-linha"><a href="#cap-3" data-sum="cap-3">3. Avaliar e dar retorno</a><button type="button" class="sum-expandir" aria-expanded="false" aria-controls="p-cap-3"><span>Seções<span class="vh"> do capítulo 3</span></span><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div><ol id="p-cap-3" class="sum-secoes" hidden><li><a href="#cap-3-s1" data-sum="cap-3-s1">Perguntas que ajudam</a></li><li><a href="#cap-3-s2" data-sum="cap-3-s2">Retorno para quem escreve</a></li></ol></li></ol></nav>
+</div>
+</section>
+<section data-pagina id="ajustes" data-titulo="Ajustes" aria-labelledby="ajustes-h1" hidden>
+<div class="texto texto-largo">
+<h1 id="ajustes-h1" tabindex="-1">Ajustes</h1>
+<p data-voltar-leitura hidden><a class="botao botao-primario" href="#capa"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span>Voltar para a leitura</span></a></p>
+<div class="ajustes-com-previa">
+<div class="previa " role="group" aria-labelledby="aj-previa-t"><p class="previa-titulo" id="aj-previa-t">Prévia com um trecho do livro</p><div class="previa-texto" data-previa></div></div>
+<div class="ajustes"><fieldset class="grupo"><legend>Tamanho do texto</legend><div class="opcoes"><label><input type="radio" name="aj-tamanho" value="100" data-ajuste="tamanho"><span>100% (padrão)</span></label><label><input type="radio" name="aj-tamanho" value="115" data-ajuste="tamanho"><span>115%</span></label><label><input type="radio" name="aj-tamanho" value="130" data-ajuste="tamanho"><span>130%</span></label><label><input type="radio" name="aj-tamanho" value="150" data-ajuste="tamanho"><span>150%</span></label><label><input type="radio" name="aj-tamanho" value="175" data-ajuste="tamanho"><span>175%</span></label><label><input type="radio" name="aj-tamanho" value="200" data-ajuste="tamanho"><span>200%</span></label></div></fieldset><fieldset class="grupo"><legend>Fonte</legend><div class="opcoes"><label class="op-fonte-atkinson"><input type="radio" name="aj-fonte" value="atkinson" data-ajuste="fonte"><span>Atkinson Hyperlegible (padrão)</span></label><label class="op-fonte-arial"><input type="radio" name="aj-fonte" value="arial" data-ajuste="fonte"><span>Arial</span></label><label class="op-fonte-literata"><input type="radio" name="aj-fonte" value="literata" data-ajuste="fonte"><span>Literata</span></label></div></fieldset><fieldset class="grupo"><legend>Espaço entre as linhas</legend><div class="opcoes"><label><input type="radio" name="aj-entrelinha" value="padrao" data-ajuste="entrelinha"><span>Padrão</span></label><label><input type="radio" name="aj-entrelinha" value="ampla" data-ajuste="entrelinha"><span>Amplo</span></label></div></fieldset><fieldset class="grupo"><legend>Espaço entre letras e palavras</legend><div class="opcoes"><label><input type="radio" name="aj-espacamento" value="padrao" data-ajuste="espacamento"><span>Padrão</span></label><label><input type="radio" name="aj-espacamento" value="amplo" data-ajuste="espacamento"><span>Amplo</span></label></div></fieldset><fieldset class="grupo"><legend>Cores</legend><div class="opcoes"><label><input type="radio" name="aj-tema" value="auto" data-ajuste="tema"><span>Igual ao aparelho (padrão)</span></label><label><input type="radio" name="aj-tema" value="claro" data-ajuste="tema"><span>Claro</span></label><label><input type="radio" name="aj-tema" value="escuro" data-ajuste="tema"><span>Escuro</span></label><label><input type="radio" name="aj-tema" value="contraste" data-ajuste="tema"><span>Alto contraste</span></label></div></fieldset><details class="mais-ajustes"><summary>Mais ajustes</summary><fieldset class="grupo"><legend>Alinhamento do texto</legend><div class="opcoes"><label><input type="radio" name="aj-alinhamento" value="esquerda" data-ajuste="alinhamento"><span>À esquerda (padrão)</span></label><label><input type="radio" name="aj-alinhamento" value="justificado" data-ajuste="alinhamento"><span>Justificado, com hifenização</span></label></div></fieldset><p class="dica">O texto justificado deixa as duas margens retas. A hifenização evita buracos entre as palavras. Ainda está em teste.</p></details><div class="ajustes-acoes"><button type="button" class="botao" data-padrao><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span>Voltar ao padrão</span></button><button type="button" class="botao" data-rever-bv><span>Rever as boas-vindas</span></button></div><p class="ajustes-aviso" role="status" data-aviso-ajustes></p><p class="dica">Os ajustes ficam salvos neste aparelho e valem para todo o livro.</p></div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<div class="navegador-busca" role="region" aria-label="Termo buscado no texto" data-navegador data-fixo="base" hidden>
+<p class="nav-busca-estado" role="status" data-nav-estado></p>
+<div class="nav-busca-botoes">
+<button type="button" class="botao" data-nav="anterior"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>Anterior</span></button>
+<button type="button" class="botao" data-nav="proxima"><span>Próxima</span><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+<a class="botao" href="#busca" data-nav="todos"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>Ver todos os resultados</span></a>
+<button type="button" class="botao" data-nav="voltar"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span>Voltar para onde eu estava</span></button>
+<button type="button" class="botao" data-nav="limpar"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Tirar destaque</span></button>
+</div>
+</div>
+<nav class="barra-base so-estreita" aria-label="Ferramentas do livro" data-fixo="base">
+<a href="#sumario" data-nav-pagina="sumario"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg><span>Sumário</span></a>
+<a href="#busca" data-nav-pagina="busca"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>Buscar</span></a>
+<button type="button" data-ouvir-barra aria-disabled="true"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg><span data-ouvir-rotulo>Ouvir</span></button>
+<a href="#ajustes" data-nav-pagina="ajustes"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg><span>Ajustes</span></a>
+</nav>
+
+<div popover id="g-assincrono" class="glossario" role="dialog" aria-labelledby="g-assincrono-t">
+<h2 id="g-assincrono-t" class="glossario-termo">assíncrono</h2>
+<p>Atividade que cada pessoa faz no próprio tempo, sem precisar estar on-line ao mesmo tempo que a turma. Um fórum é assíncrono; uma aula ao vivo, não.</p>
+<div class="glossario-acoes">
+<button type="button" class="botao" data-libras="assíncrono" aria-expanded="false" aria-controls="g-assincrono-libras"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11.5V4.5a1.5 1.5 0 0 1 3 0V12"/><path d="M14 11.5V6a1.5 1.5 0 0 1 3 0v7.5a6.5 6.5 0 0 1-11.6 4L3.5 14a1.6 1.6 0 0 1 2.4-2l2.1 2"/></svg><span>Ver em Libras (VLibras)</span></button>
+<button type="button" class="botao" popovertarget="g-assincrono" popovertargetaction="hide"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Fechar</span></button>
+</div>
+<div class="libras-simulado" id="g-assincrono-libras" hidden>
+<div class="libras-avatar" aria-hidden="true"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11.5V4.5a1.5 1.5 0 0 1 3 0V12"/><path d="M14 11.5V6a1.5 1.5 0 0 1 3 0v7.5a6.5 6.5 0 0 1-11.6 4L3.5 14a1.6 1.6 0 0 1 2.4-2l2.1 2"/></svg></div>
+<p>Aqui o VLibras traduziria para Libras só o termo <strong>assíncrono</strong>, e não o livro inteiro.
+O protótipo não carrega o VLibras: esta caixa só mostra onde ele apareceria.</p>
+</div>
+</div>
+<div popover id="g-tecnologia-assistiva" class="glossario" role="dialog" aria-labelledby="g-tecnologia-assistiva-t">
+<h2 id="g-tecnologia-assistiva-t" class="glossario-termo">tecnologia assistiva</h2>
+<p>Recurso, aparelho ou programa que amplia o que uma pessoa com deficiência consegue fazer. Leitores de tela e ampliadores são exemplos.</p>
+<div class="glossario-acoes">
+<button type="button" class="botao" data-libras="tecnologia assistiva" aria-expanded="false" aria-controls="g-tecnologia-assistiva-libras"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11.5V4.5a1.5 1.5 0 0 1 3 0V12"/><path d="M14 11.5V6a1.5 1.5 0 0 1 3 0v7.5a6.5 6.5 0 0 1-11.6 4L3.5 14a1.6 1.6 0 0 1 2.4-2l2.1 2"/></svg><span>Ver em Libras (VLibras)</span></button>
+<button type="button" class="botao" popovertarget="g-tecnologia-assistiva" popovertargetaction="hide"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Fechar</span></button>
+</div>
+<div class="libras-simulado" id="g-tecnologia-assistiva-libras" hidden>
+<div class="libras-avatar" aria-hidden="true"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11.5V4.5a1.5 1.5 0 0 1 3 0V12"/><path d="M14 11.5V6a1.5 1.5 0 0 1 3 0v7.5a6.5 6.5 0 0 1-11.6 4L3.5 14a1.6 1.6 0 0 1 2.4-2l2.1 2"/></svg></div>
+<p>Aqui o VLibras traduziria para Libras só o termo <strong>tecnologia assistiva</strong>, e não o livro inteiro.
+O protótipo não carrega o VLibras: esta caixa só mostra onde ele apareceria.</p>
+</div>
+</div>
+<div popover id="g-leitor-de-tela" class="glossario" role="dialog" aria-labelledby="g-leitor-de-tela-t">
+<h2 id="g-leitor-de-tela-t" class="glossario-termo">leitor de tela</h2>
+<p>Programa que lê em voz alta o que aparece na tela e permite navegar pelo teclado ou por gestos. NVDA, VoiceOver e TalkBack são leitores de tela.</p>
+<div class="glossario-acoes">
+<button type="button" class="botao" data-libras="leitor de tela" aria-expanded="false" aria-controls="g-leitor-de-tela-libras"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11.5V4.5a1.5 1.5 0 0 1 3 0V12"/><path d="M14 11.5V6a1.5 1.5 0 0 1 3 0v7.5a6.5 6.5 0 0 1-11.6 4L3.5 14a1.6 1.6 0 0 1 2.4-2l2.1 2"/></svg><span>Ver em Libras (VLibras)</span></button>
+<button type="button" class="botao" popovertarget="g-leitor-de-tela" popovertargetaction="hide"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Fechar</span></button>
+</div>
+<div class="libras-simulado" id="g-leitor-de-tela-libras" hidden>
+<div class="libras-avatar" aria-hidden="true"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11.5V4.5a1.5 1.5 0 0 1 3 0V12"/><path d="M14 11.5V6a1.5 1.5 0 0 1 3 0v7.5a6.5 6.5 0 0 1-11.6 4L3.5 14a1.6 1.6 0 0 1 2.4-2l2.1 2"/></svg></div>
+<p>Aqui o VLibras traduziria para Libras só o termo <strong>leitor de tela</strong>, e não o livro inteiro.
+O protótipo não carrega o VLibras: esta caixa só mostra onde ele apareceria.</p>
+</div>
+</div>
+<div popover id="g-letramento-digital" class="glossario" role="dialog" aria-labelledby="g-letramento-digital-t">
+<h2 id="g-letramento-digital-t" class="glossario-termo">letramento digital</h2>
+<p>Capacidade de encontrar, entender e usar informações em meios digitais, e não só de saber usar o aparelho.</p>
+<div class="glossario-acoes">
+<button type="button" class="botao" data-libras="letramento digital" aria-expanded="false" aria-controls="g-letramento-digital-libras"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11.5V4.5a1.5 1.5 0 0 1 3 0V12"/><path d="M14 11.5V6a1.5 1.5 0 0 1 3 0v7.5a6.5 6.5 0 0 1-11.6 4L3.5 14a1.6 1.6 0 0 1 2.4-2l2.1 2"/></svg><span>Ver em Libras (VLibras)</span></button>
+<button type="button" class="botao" popovertarget="g-letramento-digital" popovertargetaction="hide"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Fechar</span></button>
+</div>
+<div class="libras-simulado" id="g-letramento-digital-libras" hidden>
+<div class="libras-avatar" aria-hidden="true"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11.5V4.5a1.5 1.5 0 0 1 3 0V12"/><path d="M14 11.5V6a1.5 1.5 0 0 1 3 0v7.5a6.5 6.5 0 0 1-11.6 4L3.5 14a1.6 1.6 0 0 1 2.4-2l2.1 2"/></svg></div>
+<p>Aqui o VLibras traduziria para Libras só o termo <strong>letramento digital</strong>, e não o livro inteiro.
+O protótipo não carrega o VLibras: esta caixa só mostra onde ele apareceria.</p>
+</div>
+</div>
+<div popover id="g-contraste" class="glossario" role="dialog" aria-labelledby="g-contraste-t">
+<h2 id="g-contraste-t" class="glossario-termo">contraste</h2>
+<p>Diferença de claridade entre o texto e o fundo. Quanto maior o contraste, mais fácil distinguir as letras.</p>
+<div class="glossario-acoes">
+<button type="button" class="botao" data-libras="contraste" aria-expanded="false" aria-controls="g-contraste-libras"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11.5V4.5a1.5 1.5 0 0 1 3 0V12"/><path d="M14 11.5V6a1.5 1.5 0 0 1 3 0v7.5a6.5 6.5 0 0 1-11.6 4L3.5 14a1.6 1.6 0 0 1 2.4-2l2.1 2"/></svg><span>Ver em Libras (VLibras)</span></button>
+<button type="button" class="botao" popovertarget="g-contraste" popovertargetaction="hide"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Fechar</span></button>
+</div>
+<div class="libras-simulado" id="g-contraste-libras" hidden>
+<div class="libras-avatar" aria-hidden="true"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11.5V4.5a1.5 1.5 0 0 1 3 0V12"/><path d="M14 11.5V6a1.5 1.5 0 0 1 3 0v7.5a6.5 6.5 0 0 1-11.6 4L3.5 14a1.6 1.6 0 0 1 2.4-2l2.1 2"/></svg></div>
+<p>Aqui o VLibras traduziria para Libras só o termo <strong>contraste</strong>, e não o livro inteiro.
+O protótipo não carrega o VLibras: esta caixa só mostra onde ele apareceria.</p>
+</div>
+</div>
+<div popover id="g-hifenizacao" class="glossario" role="dialog" aria-labelledby="g-hifenizacao-t">
+<h2 id="g-hifenizacao-t" class="glossario-termo">hifenização</h2>
+<p>Divisão de uma palavra no fim da linha, com hífen, para que as linhas fiquem com tamanho parecido.</p>
+<div class="glossario-acoes">
+<button type="button" class="botao" data-libras="hifenização" aria-expanded="false" aria-controls="g-hifenizacao-libras"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11.5V4.5a1.5 1.5 0 0 1 3 0V12"/><path d="M14 11.5V6a1.5 1.5 0 0 1 3 0v7.5a6.5 6.5 0 0 1-11.6 4L3.5 14a1.6 1.6 0 0 1 2.4-2l2.1 2"/></svg><span>Ver em Libras (VLibras)</span></button>
+<button type="button" class="botao" popovertarget="g-hifenizacao" popovertargetaction="hide"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Fechar</span></button>
+</div>
+<div class="libras-simulado" id="g-hifenizacao-libras" hidden>
+<div class="libras-avatar" aria-hidden="true"><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11.5V4.5a1.5 1.5 0 0 1 3 0V12"/><path d="M14 11.5V6a1.5 1.5 0 0 1 3 0v7.5a6.5 6.5 0 0 1-11.6 4L3.5 14a1.6 1.6 0 0 1 2.4-2l2.1 2"/></svg></div>
+<p>Aqui o VLibras traduziria para Libras só o termo <strong>hifenização</strong>, e não o livro inteiro.
+O protótipo não carrega o VLibras: esta caixa só mostra onde ele apareceria.</p>
+</div>
+</div>
+<script src="comum/lda.js"></script>
+</body>
+</html>

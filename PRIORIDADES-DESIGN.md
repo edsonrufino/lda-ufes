@@ -8,7 +8,7 @@ As 16 melhorias foram estudadas num projeto de design, com protótipos navegáve
 
 **Já feito no código:** a **regra 0** (D12 no [planejamento](PLANEJAMENTO.md#registro-de-decisões)): o cabeçalho só fica fixo enquanto ocupa até 25% da altura da janela. Ela resolve o pior problema medido e vale para qualquer caminho.
 
-**Decisões iguais em qualquer caminho** (itens 1, 2, 3, 6, 10, 12, 13, 15 e 16, mais um item novo): tema e movimento seguem o sistema; todo controle com borda no alto contraste do Windows; nenhuma medição de uso sem aceite; busca com título e rótulo visíveis; botões dos ajustes dizem "Mínimo" e "Máximo" nos extremos; hifenização só em colunas largas; botão "Fechar" escrito, de 48 px; página 404 com três saídas; impressão sem cabeçalho e botões; e, como item novo, "Capítulo anterior" e "Próximo capítulo" escritos por extenso também no celular.
+**Decisões iguais em qualquer caminho** (itens 1, 2, 3, 6, 10, 12, 13, 15 e 16, mais um item novo): tema e movimento seguem o sistema; todo controle com borda no alto contraste do Windows; nenhuma medição de uso sem aceite; busca com título e rótulo visíveis; botões dos ajustes dizem "Mínimo" e "Máximo" nos extremos; hifenização só em colunas largas (substituído por D21); botão "Fechar" escrito, de 48 px; página 404 com três saídas; impressão sem cabeçalho e botões; e, como item novo, "Capítulo anterior" e "Próximo capítulo" escritos por extenso também no celular.
 
 **Itens com três respostas** (4, 5, 7, 8, 9, 11 e 14), uma por caminho:
 
@@ -22,9 +22,58 @@ As 16 melhorias foram estudadas num projeto de design, com protótipos navegáve
 
 **Recomendação (D13):** um caminho híbrido, com o A como base. Do B entram a trilha de navegação, "Seção X de Y", "Ir para o início do capítulo" e nenhum botão só com ícone; o sumário fixo vira opção. Do C entram as preferências do sistema explicadas em texto, as escolhas por necessidade dentro de Ajustes, "Botões maiores" e o alto contraste próprio; a tela de boas-vindas vira, no máximo, um convite que não bloqueia a leitura.
 
-**Limites:** as personas não existem e foram avaliadas por quem desenhou os protótipos; leitor de tela, lupa e comando de voz foram simulados. A diferença entre 46 e 43 é pequena: o resultado serve para escolher o que testar com pessoas reais, não para decidir sozinho. Não havia registros de testes anteriores com pessoas para calibrar as personas.
+**Limites:** as personas não existem e foram avaliadas por quem desenhou os protótipos; leitor de tela, lupa e comando de voz foram simulados. A diferença entre 46 e 43 é pequena: o resultado serve para escolher o que testar com pessoas reais, não para decidir sozinho. **Correção:** o estudo afirmou que não havia testes anteriores com pessoas. Havia: os testes de usabilidade de julho de 2026, com 8 participantes (dislexia e deficiência auditiva, uma pessoa também com baixa visão), além da lista preliminar de melhorias e da matriz de conflitos entre perfis feita pelas turmas. Esse material não entrou no estudo de dezembro. A consolidação abaixo corrige isso e substitui a recomendação D13.
 
 **Onde está o material:** o projeto de design (protótipos, registro de decisões com as referências de cada uma, personas e resultados) e a apresentação de slides estão no Claude, na conta da coordenação, com acesso restrito. Peça acesso à coordenação do LDI.
+
+## Consolidação de dezembro de 2026
+
+Feita depois de reunir quatro fontes: a **lista preliminar de melhorias** (julho de 2026, Google Drive da coordenação), a **matriz de conflitos entre perfis** (8 perfis, preenchida pelas turmas), os **testes de usabilidade de julho de 2026** (8 participantes) e a **WCAG 2.2**. Critério para chamar uma melhoria de consolidada: aparece em pelo menos duas fontes e nenhum perfil marcou conflito, ou o conflito tem solução conhecida. As decisões da coordenação de 20/12/2026 estão no [registro de decisões](PLANEJAMENTO.md#registro-de-decisões), de D15 a D27.
+
+**Cuidados com as fontes.** A matriz foi preenchida por estudantes avaliando outros perfis, não por usuários: ela mapeia conflitos, não prova que algo funciona. Os testes tiveram só dois perfis. Para cegueira, deficiência intelectual, TEA, deficiência física e pessoas idosas, a evidência vem da WCAG e das avaliações das turmas. Os problemas de cegueira da planilha "Propostas de solução" foram reconstruídos, não tirados das entregas, e não contam como evidência.
+
+### Consolidado: entra no modelo
+
+| Melhoria | Evidência | Decisão |
+| --- | --- | --- |
+| Texto no padrão da WCAG 2.2 sem ninguém ajustar: 18 px, entrelinha 1,6, parágrafos espaçados, até ~66 caracteres por linha, alinhado à esquerda, contraste de 7:1 | Lista; SUG-03; WCAG 1.4.8 e 1.4.12 | D15 |
+| Ajustes com prévia de texto real, "Voltar ao padrão" com desfazer e painel que nunca fica preso | AJU-01 (4 pessoas), AJU-02, AJU-06, POS-07 | D15 |
+| Busca visível, com rótulo, que tolera acentos e erros, leva ao trecho, destaca o termo e volta para onde a pessoa estava | BUS-01 (3), BUS-02 (4), BUS-03, SUG-11 | Comum aos candidatos |
+| Seção atual marcada no sumário; sumário abre um capítulo por vez | NAV-04, SUG-06, SUG-12 | D18 |
+| Boas-vindas que rolam, com "Fechar" no alto à direita e aviso de que os ajustes ficam salvos | ONB-01, ONB-03, SUG-10 | Comum aos candidatos |
+| Continuar de onde parou | Lista; matriz sem conflito | D23 |
+| Leitura em voz alta com realce da palavra | REC-01 (3 pessoas com dislexia) | D16 |
+| Escuro profundo, sem letras brancas brilhantes | TEM-01, SUG-15 | Comum aos candidatos |
+| Imagens legíveis em qualquer tema e que crescem com o texto | TEM-03 a 05, CON-05 | D24 |
+| Caixas de destaque com cores suaves | CON-01 | Comum aos candidatos |
+| Sumário completo na capa | Lista | Comum aos candidatos |
+
+### Decidido com condição
+
+| Melhoria | Condição | Decisão |
+| --- | --- | --- |
+| Texto justificado | Só com hifenização, como opção em Mais ajustes, para testar. A WCAG 1.4.8 pede texto não justificado como padrão. | D21 |
+| Libras | VLibras só para termos do glossário, não para o livro todo. Libras humana fica fora por enquanto. | D20 |
+| Troca de fonte | No máximo três fontes. Conferir com participantes a confusão entre "q" e "a" relatada na Atkinson (FON-01). | D17 |
+| Pular para o conteúdo | Visível só com o foco do teclado. A rever nos testes. | D25 |
+
+### Retirado
+
+- **Botão que juntava animações e cores.** Misturava duas necessidades e o "sem cores" gerava telas ruins. Não há controle de animação enquanto não houver animação que incomode; a linha de progresso no topo fica, porque não incomodou participantes com TEA ou TDAH (D22).
+
+### Segunda camada (depois do modelo estável)
+
+Simplificação de texto por IA, notas e marcações, busca por voz, dicionário e modo de leitura por páginas (D26).
+
+### Protótipos candidatos
+
+Três protótipos navegáveis aplicam a consolidação e só diferem no **jeito de chegar às ferramentas**. Estão em [`estudos/prototipos-2026-12/`](estudos/prototipos-2026-12/LEIAME.md) e abrem direto no Chrome (D27):
+
+| Candidato | Ideia |
+| --- | --- |
+| 1 · Leitura em foco | O texto ocupa a tela. Sumário e ajustes abrem em painéis por cima e fecham sozinhos. |
+| 2 · Mapa com tour | No computador, o sumário pode ficar ao lado do texto e os ajustes empurram o texto em vez de cobri-lo. As boas-vindas abrem o sumário e mostram como fechá-lo. |
+| 3 · Do seu jeito | Nada cobre o texto: sumário, busca e ajustes são páginas. No celular, uma barra embaixo reúne Sumário, Buscar, Ouvir e Ajustes. |
 
 ## Lista original
 

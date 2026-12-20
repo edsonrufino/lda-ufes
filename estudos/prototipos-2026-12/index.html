@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Livro Digital Acessível – três protótipos candidatos</title>
+<meta name="claude:search" content="Protótipos navegáveis do Livro Digital Acessível: três candidatos para teste com pessoas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,700;1,7..72,400&display=swap">
+<link rel="stylesheet" href="comum/lda.css">
+<script src="comum/inicio.js"></script>
+</head>
+<body class="hub" data-candidato="hub">
+<main id="conteudo" class="texto texto-largo">
+<p class="cap-rotulo">Livro Digital Acessível · LDI / Sead – Ufes · dezembro de 2026</p>
+<h1>Três protótipos candidatos</h1>
+<p>Os três protótipos têm o mesmo livro de exemplo, as mesmas regras de texto e os mesmos recursos. O que muda é
+<strong>como a pessoa chega às ferramentas</strong>: sumário, busca e ajustes. É isso que os testes com pessoas devem
+comparar.</p>
+<h2>Abrir um protótipo</h2>
+<ul class="cartoes"><li class="cartao">
+<h3><a href="candidato-1.html">Candidato 1: Leitura em foco</a></h3>
+<p class="cartao-base">Parte do caminho A do estudo anterior.</p>
+<p>O texto ocupa a tela. Sumário e ajustes abrem em painéis por cima do texto e fecham sozinhos.</p>
+</li><li class="cartao">
+<h3><a href="candidato-2.html">Candidato 2: Mapa com tour</a></h3>
+<p class="cartao-base">Parte do caminho B do estudo anterior.</p>
+<p>No computador, o sumário pode ficar ao lado do texto e os ajustes empurram o texto em vez de cobri-lo. As boas-vindas mostram como fechar o sumário.</p>
+</li><li class="cartao">
+<h3><a href="candidato-3.html">Candidato 3: Do seu jeito</a></h3>
+<p class="cartao-base">Parte do caminho C do estudo anterior.</p>
+<p>Nada cobre o texto: sumário, busca e ajustes são páginas. No celular, uma barra embaixo reúne Sumário, Buscar, Ouvir e Ajustes.</p>
+</li></ul>
+
+<h2>O que os três têm em comum</h2>
+<ul>
+<li><strong>Texto no padrão da WCAG 2.2, sem ninguém precisar ajustar:</strong> letra de 18 px, espaço entre linhas de
+1,6, espaço maior entre parágrafos, até cerca de 66 caracteres por linha no computador, alinhado à esquerda e
+contraste de pelo menos 7:1. No celular, a linha usa a largura da tela.</li>
+<li><strong>Ajustes:</strong> tamanho de 100% a 200%, três fontes (Atkinson Hyperlegible, Arial e Literata), espaço
+entre linhas e entre letras e palavras, cores (igual ao aparelho, claro, escuro profundo e alto contraste) e
+<strong>Voltar ao padrão</strong>, com opção de desfazer. Em <strong>Mais ajustes</strong>, texto justificado com
+hifenização, para teste. Não há mais o botão que juntava animações e cores.</li>
+<li><strong>A interface se reorganiza com o texto:</strong> com letra grande, o computador passa a usar o arranjo do
+celular, sem rolagem lateral.</li>
+<li><strong>Regra 0:</strong> barras fixas só ficam fixas enquanto ocupam até 25% da altura da tela. A linha fina de
+progresso abaixo do topo continua.</li>
+<li><strong>Ouvir:</strong> um tocador no início de cada capítulo. Só começa quando a pessoa aperta, realça a frase e a
+palavra lida, tem velocidade e escolha de voz, e não anuncia nada para não competir com leitores de tela.</li>
+<li><strong>Busca que acolhe erros:</strong> ignora acentos, sugere a palavra mais parecida, leva ao trecho, destaca
+o termo, passa de uma ocorrência para outra e volta para onde a pessoa estava.</li>
+<li><strong>Continuar de onde parou:</strong> a capa mostra o ponto em que a pessoa parou de ler.</li>
+<li><strong>Glossário com Libras:</strong> os termos sublinhados abrem a definição e a opção de ver só aquele termo no
+VLibras (simulado).</li>
+<li><strong>Imagens com fundo próprio:</strong> a figura tem fundo branco definido na criação, continua legível em
+qualquer tema e cresce junto com o texto.</li>
+<li><strong>Sumário completo na capa.</strong> Fora dela, o sumário começa fechado e abre um capítulo por vez.</li>
+<li><strong>Pular para o conteúdo:</strong> só aparece quando recebe o foco pelo teclado.</li>
+</ul>
+
+<h2>Tarefas sugeridas para o teste</h2>
+<ol>
+<li>Deixe o texto confortável para você ler. Depois, volte ao padrão.</li>
+<li>Vá ao Capítulo 2, seção "Contraste e temas".</li>
+<li>Ouça o começo do Capítulo 2 e pause a leitura.</li>
+<li>Busque a palavra "aprendisagem", escrita assim mesmo. Veja os trechos e volte para onde estava.</li>
+<li>Descubra o que quer dizer "assíncrono" e onde estaria a opção em Libras.</li>
+<li>Feche o protótipo, abra de novo e continue de onde parou.</li>
+</ol>
+
+<h2>Limites destes protótipos</h2>
+<ul>
+<li>O VLibras não é carregado: a caixa só mostra onde ele apareceria.</li>
+<li>A voz da leitura é a do navegador ou do sistema. No Chrome, as vozes "Google" on-line não informam qual palavra
+está sendo lida: nesse caso só a frase é realçada. Vozes instaladas no aparelho (por exemplo, Microsoft Maria no
+Windows ou Luciana no Mac) realçam a palavra.</li>
+<li>A hifenização depende do navegador ter o dicionário de português. Confira no Chrome antes do teste.</li>
+<li>O texto do livro é de exemplo. Os protótipos não substituem testes no livro real com leitores de tela.</li>
+<li>Cada protótipo guarda ajustes e posição de leitura neste navegador. Antes de cada participante, use o botão abaixo.</li>
+</ul>
+<p><button type="button" class="botao" data-limpar-tudo><svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span>Apagar ajustes e posição dos três protótipos</span></button></p>
+<p role="status" data-limpar-aviso></p>
+</main>
+<script src="comum/lda.js"></script>
+</body>
+</html>
