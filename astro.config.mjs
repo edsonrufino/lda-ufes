@@ -25,6 +25,7 @@ Object.assign(process.env, { ...loadEnv("production", process.cwd(), "LDA_"), ..
 
 // Citações [@chave] no padrão ABNT, a partir de conteudo/referencias.bib (se existir).
 const BIBLIOGRAFIA = "conteudo/referencias.bib";
+/** @type {NonNullable<NonNullable<Parameters<typeof unified>[0]>["rehypePlugins"]>} */
 const citacoes = existsSync(BIBLIOGRAFIA)
   ? [
       [
