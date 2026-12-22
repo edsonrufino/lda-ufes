@@ -40,3 +40,12 @@ jobs:
         env:
           # Avisos [LDA] do conteúdo (imagem sem alt, título pulando nível...) viram erro.
           LDA_ESTRITO: "1"
+
+      # Confere se o importador ainda converte o documento de exemplo dos autores.
+      - name: Testar o importador
+        run: |
+          sudo apt-get update && sudo apt-get install -y pandoc
+          npm run importar -- para-autores/exemplo-de-capitulo.docx --sem-sumario
+          grep -q ":::figura" conteudo/capitulos/titulo-do-capitulo.md
+          grep -q ":::tabela" conteudo/capitulos/titulo-do-capitulo.md
+          grep -q ":::atividade" conteudo/capitulos/titulo-do-capitulo.md

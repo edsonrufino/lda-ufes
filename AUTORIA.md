@@ -1,6 +1,8 @@
 # Guia para autores
 
-Este guia mostra como escrever um livro com o modelo LDA. Você não precisa saber programar.
+Este guia mostra como montar um livro com o modelo LDA. Ele é para quem cuida dos arquivos do livro: a equipe de produção ou o autor que quer escrever direto no modelo. Você não precisa saber programar.
+
+**O autor escreve no Word ou no Google Docs?** Envie a ele o guia [Como preparar seu texto](para-autores/como-preparar-seu-texto.md) e o [documento de exemplo](para-autores/exemplo-de-capitulo.docx). Quando o texto chegar, transforme-o em capítulo com o importador (veja [Se o texto veio do Word ou do Google Docs](#se-o-texto-veio-do-word-ou-do-google-docs)).
 
 Antes de começar, abra o livro no seu computador. Os passos estão no [README](README.md#como-abrir-o-livro-no-seu-computador). Assim, você vê cada mudança no navegador assim que salva o arquivo.
 
@@ -108,6 +110,49 @@ Cuidados:
 
 - **Um capítulo que não estiver no `sumario.yaml` não aparece no livro.** O terminal avisa.
 - **Se o `sumario.yaml` citar um arquivo que não existe,** o livro não é gerado, e o terminal mostra os nomes disponíveis.
+
+### Se o texto veio do Word ou do Google Docs
+
+O importador transforma o arquivo do autor em capítulo. Ele cria o arquivo `.md`, copia as imagens, monta as figuras e tabelas com legenda, converte as equações e lista o que você ainda precisa resolver.
+
+**Antes da primeira vez,** instale o [Pandoc](https://pandoc.org/installing.html), o programa que lê arquivos do Word. Basta baixar o instalador e seguir os passos. Para conferir, digite `pandoc --version` no terminal.
+
+**Para importar:**
+
+1. Guarde o arquivo do autor em qualquer pasta. Do Google Docs, baixe em *Arquivo → Fazer download → Microsoft Word (.docx)*.
+2. No terminal, na pasta do livro, digite (troque pelo caminho do arquivo):
+
+   ```bash
+   npm run importar -- caminho/do/capitulo.docx
+   ```
+
+3. O terminal mostra o capítulo criado e uma lista numerada de **pendências**. Exemplo: "Imagem sem texto alternativo" ou "O título pula do nível 2 para o 4".
+4. Abra o capítulo em `conteudo/capitulos`, resolva cada pendência e confira o resultado no navegador.
+
+O importador reconhece:
+
+| No arquivo do autor | No capítulo |
+| --- | --- |
+| Estilos Título 1, 2 e 3 | Título do capítulo, `##` e `###` |
+| Imagem com texto alternativo e legenda "Figura 1 – ..." seguida de "Fonte: ..." | `:::figura[Legenda. Fonte: ...]` |
+| Tabela com legenda "Tabela 1 – ..." acima | `:::tabela[Legenda]` |
+| Equação do editor de equações | Equação em LaTeX (`$$ ... $$`) |
+| Nota de rodapé | Nota de rodapé (`[^1]`) |
+| Marcadores `[ATIVIDADE: Título]` ... `[FIM DA ATIVIDADE]` | `:::atividade[Título]` |
+| `[NOTA]`, `[ATENÇÃO]`, `[SAIBA MAIS]` ... `[FIM DA ...]` | `:::nota`, `:::atencao`, `:::informacao` |
+| `[CITAÇÃO: Autor, ano]` ... `[FIM DA CITAÇÃO]` | `:::citacao{fonte="Autor, ano"}` |
+
+Opções:
+
+- `--nome leis-de-newton`: escolhe o nome do arquivo. Sem ela, o nome vem do título.
+- `--substituir`: troca um capítulo que já existe. Use com cuidado: as correções feitas nele se perdem.
+- `--sem-sumario`: não acrescenta o capítulo ao `sumario.yaml`.
+
+O importador também aceita Markdown (`.md`), como o que o Google Docs exporta em *Arquivo → Fazer download → Markdown*.
+
+> **Importante:** depois da importação, o `.md` passa a ser o texto oficial. Peça ao autor que mande as próximas correções por comentário ou lista, e faça-as no `.md`. Se o autor mandar um `.docx` novo, importar de novo apaga tudo o que você já corrigiu.
+
+O importador não cria referências cruzadas (`@fig-...`) nem citações do `.bib` (`[@chave]`). Acrescente esses recursos à mão, se quiser (seções [10](#10-como-citar-figuras-tabelas-e-equações-no-texto) e [11](#11-como-citar-autores-e-montar-as-referências)).
 
 ## 4. Como organizar o texto com títulos
 
