@@ -15,9 +15,11 @@ Antes de começar, abra o livro no seu computador. Os passos estão no [README](
 7. [Como colocar links](#7-como-colocar-links)
 8. [Como escrever equações](#8-como-escrever-equações)
 9. [Como usar caixas, citações, tabelas e atividades](#9-como-usar-caixas-citações-tabelas-e-atividades)
-10. [Como entender os avisos](#10-como-entender-os-avisos)
-11. [Antes de publicar](#11-antes-de-publicar)
-12. [Glossário](#12-glossário)
+10. [Como citar figuras, tabelas e equações no texto](#10-como-citar-figuras-tabelas-e-equações-no-texto)
+11. [Como citar autores e montar as referências](#11-como-citar-autores-e-montar-as-referências)
+12. [Como entender os avisos](#12-como-entender-os-avisos)
+13. [Antes de publicar](#13-antes-de-publicar)
+14. [Glossário](#14-glossário)
 
 ## 1. Onde você escreve
 
@@ -149,6 +151,8 @@ Para que uma expressão não seja quebrada no fim da linha, como "NBR 9050", use
    ```
 
 O texto entre colchetes logo depois de `:::figura` é a **legenda**. Todos os leitores veem a legenda.
+
+**Não escreva "Figura 1" na legenda.** O livro numera as figuras sozinho, na ordem em que aparecem: Figura 2.1, Figura 2.2… no capítulo 2. Se um capítulo mudar de lugar, os números mudam junto.
 
 O texto entre os colchetes da imagem, depois de `!`, é o **texto alternativo**.
 
@@ -282,7 +286,7 @@ Ensinar não é transferir conhecimento, mas criar as possibilidades para a sua 
 :::
 ```
 
-- O texto entre colchetes é o título da tabela. Todos os leitores veem esse título.
+- O texto entre colchetes é o título da tabela. Todos os leitores veem esse título. Não escreva "Tabela 1": o número é automático.
 - A primeira linha é o cabeçalho das colunas.
 - Use tabela só para dados. Não use tabela para posicionar textos ou imagens na página.
 
@@ -294,7 +298,65 @@ Explique, com suas palavras, a diferença entre massa e peso.
 :::
 ```
 
-## 10. Como entender os avisos
+## 10. Como citar figuras, tabelas e equações no texto
+
+Dê um nome à figura, tabela ou equação, entre chaves e depois de `#`, na linha que abre o bloco:
+
+```md
+:::figura[Ciclo de aprendizagem.]{#fig-ciclo}
+![Diagrama circular com as quatro etapas do ciclo.](ciclo.svg)
+:::
+```
+
+No texto, escreva o nome depois de `@`:
+
+```md
+A @fig-ciclo mostra as quatro etapas.
+```
+
+No livro, `@fig-ciclo` vira um link com o número certo: "A **Figura 2.1** mostra as quatro etapas". O número se atualiza sozinho se a figura mudar de lugar, até mesmo se ela estiver em outro capítulo.
+
+| O que citar | Comece o nome com | Exemplo |
+| --- | --- | --- |
+| Figura | `fig-` | `{#fig-ciclo}` e `@fig-ciclo` |
+| Tabela | `tab-` | `{#tab-planetas}` e `@tab-planetas` |
+| Equação | `eq-` | `{#eq-bhaskara}` e `@eq-bhaskara` |
+
+Regras para o nome: letras minúsculas sem acento, números e hífens. Cada nome só pode ser usado uma vez no livro inteiro.
+
+## 11. Como citar autores e montar as referências
+
+As referências ficam num só arquivo, `conteudo/referencias.bib`, no formato BibTeX. A maioria dos gerenciadores de referências exporta nesse formato: Zotero, Mendeley e Google Acadêmico.
+
+Cada referência tem uma **chave**, a primeira palavra depois da chave de abertura:
+
+```bibtex
+@book{freire1996,
+  author    = {Freire, Paulo},
+  title     = {Pedagogia da autonomia},
+  publisher = {Paz e Terra},
+  address   = {São Paulo},
+  year      = {1996}
+}
+```
+
+No texto, cite com a chave entre colchetes, depois de `@`:
+
+| Você escreve | Resultado |
+| --- | --- |
+| `[@freire1996]` | (Freire, 1996) |
+| `[@freire1996, p. 47]` | (Freire, 1996, p. 47) |
+| `[@freire1996; @kolb1984]` | (Freire, 1996; Kolb, 1984) |
+
+O livro monta sozinho a seção **Referências**, no padrão ABNT, no fim de cada capítulo que faz citações. Ela traz só as obras citadas naquele capítulo. Cada citação no texto é um link para a sua referência.
+
+Cuidados:
+
+- **Não escreva a lista de referências à mão** nos capítulos que usam citações. Ela seria repetida.
+- **Não use `@` nos comentários do arquivo `.bib`** (linhas que começam com `%`). O `@` marca o início de uma referência.
+- **Uma chave que não existe** no `.bib` aparece como texto e gera aviso.
+
+## 12. Como entender os avisos
 
 Enquanto você escreve, o modelo confere alguns cuidados de acessibilidade. Quando encontra um problema, ele mostra um aviso no terminal. O aviso diz o arquivo e a linha:
 
@@ -311,13 +373,15 @@ No exemplo, `:42` quer dizer linha 42. A maioria dos editores mostra o número d
 | Imagem sem texto alternativo | Escreva o texto alternativo. Veja a [seção 6](#6-como-colocar-imagens). |
 | Bloco desconhecido | Confira o nome depois de `:::`. Os nomes estão na [seção 9](#9-como-usar-caixas-citações-tabelas-e-atividades). |
 | Figura sem imagem, tabela sem tabela | Coloque a imagem ou a tabela entre as linhas `:::` do bloco. |
+| Referência não encontrada | Confira se o nome depois de `@` é igual ao que está entre chaves no bloco. Veja a [seção 10](#10-como-citar-figuras-tabelas-e-equações-no-texto). |
+| Identificador usado em mais de um lugar | Dê um nome diferente a cada figura, tabela e equação. |
 | Link com texto genérico | Troque "clique aqui" pelo nome do destino. Veja a [seção 7](#7-como-colocar-links). |
 | O título pulou de nível | Use `###` depois de `##`. Veja a [seção 4](#4-como-organizar-o-texto-com-títulos). |
 | Título de nível 1 no conteúdo | Troque `#` por `##`. |
 
 Os avisos não impedem a geração do livro. Para impedir a publicação enquanto houver avisos, quem publica pode ativar o modo estrito (`LDA_ESTRITO=1`). Veja o [README](README.md#variáveis-de-ambiente).
 
-## 11. Antes de publicar
+## 13. Antes de publicar
 
 Confira cada item:
 
@@ -327,6 +391,8 @@ Confira cada item:
 - [ ] Os links dizem para onde levam.
 - [ ] As equações estão em LaTeX, e não em imagem.
 - [ ] As tabelas têm título e cabeçalho.
+- [ ] As legendas não trazem "Figura 1" ou "Tabela 1" escritos à mão.
+- [ ] Todas as obras citadas estão no `referencias.bib`.
 - [ ] Nenhuma informação depende só da cor. Evite, por exemplo, "a resposta certa está em vermelho".
 - [ ] Os vídeos têm legenda, e os áudios têm transcrição.
 - [ ] O terminal não mostra nenhum aviso `[LDA]`.
@@ -346,7 +412,9 @@ O seu livro também fica mais acessível quando o texto é fácil de entender. A
 - **Use listas** para passos e itens.
 - **Peça a alguém do público** para ler o texto antes de publicar.
 
-## 12. Glossário
+## 14. Glossário
+
+**BibTeX:** formato de arquivo para guardar referências bibliográficas. Gerenciadores como o Zotero exportam nesse formato.
 
 **Cabeçalho do capítulo:** o bloco entre as linhas `---` no início de cada capítulo. Guarda o título, a ordem e outros dados.
 

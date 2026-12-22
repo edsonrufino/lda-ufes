@@ -19,6 +19,7 @@
     "astro": "^7.5.0",
     "github-slugger": "^2.0.0",
     "katex": "^0.19.1",
+    "rehype-citation": "^2.3.2",
     "rehype-katex": "^7.0.1",
     "remark-directive": "^4.0.0",
     "remark-math": "^6.0.0",
