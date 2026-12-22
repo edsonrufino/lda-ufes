@@ -62,37 +62,49 @@ O capítulo `conteudo/capitulos/guia-de-recursos.md` mostra todos os recursos em
 
 ## Como publicar o livro
 
-Publicar é colocar o livro na internet. Você tem duas opções.
+Publicar é colocar o livro na internet. O modelo prevê dois caminhos, que podem ser usados juntos.
 
-### Opção 1: GitHub Pages (recomendada)
+| Caminho | Para quê | Quando acontece |
+| --- | --- | --- |
+| **Prévia no GitHub Pages** | Revisar o livro enquanto ele é feito. No repositório do modelo, serve de demonstração. | A cada envio para a `main` |
+| **Pacote para o servidor da UFES** | Versão oficial, que a STI publica | A cada versão (*release*) criada no GitHub |
 
-O GitHub publica o livro de graça, de forma automática, cada vez que você envia mudanças.
+### Prévia no GitHub Pages
 
-1. Crie uma conta no [GitHub](https://github.com), se ainda não tiver.
-2. Coloque o projeto num repositório seu. Um repositório é a pasta do projeto guardada no GitHub.
-3. No repositório, abra **Settings**, depois **Pages**.
-4. Em **Source**, escolha **GitHub Actions**.
+1. No repositório, abra **Settings**, depois **Pages**.
+2. Em **Source**, escolha **GitHub Actions**.
 
-Pronto. Em poucos minutos, o endereço do livro aparece nessa mesma tela.
+Pronto. Em poucos minutos, o endereço da prévia aparece nessa mesma tela.
 
-### Opção 2: outro servidor
+### Pacote para o servidor (versão oficial)
 
-Use esta opção se o livro vai ficar no site da sua instituição.
+**Uma vez por livro: informe o endereço final.** O livro é gerado para um endereço certo; em outra pasta, os links não funcionam.
 
-1. No terminal, digite:
+1. Combine com a STI o endereço do livro. Exemplo: `https://livros.sead.ufes.br/fisica-basica/`.
+2. No repositório, abra **Settings → Secrets and variables → Actions → Variables** e crie duas variáveis:
+   - `LDA_SITE`: o site, sem a pasta. Exemplo: `https://livros.sead.ufes.br`
+   - `LDA_BASE`: a pasta do livro, com barra no começo e no fim. Exemplo: `/fisica-basica/`. Se o livro ficar na raiz do site, use `/`.
 
-   ```bash
-   npm run build
-   ```
+**A cada versão do livro:**
 
-2. O livro pronto fica na pasta `dist`. Copie todo o conteúdo dela para o servidor.
+1. No repositório, clique em **Releases** (na coluna da direita) e depois em **Draft a new release**.
+2. Em **Choose a tag**, escreva o número da versão, por exemplo `v1.0`, e clique em **Create new tag**.
+3. Dê um título (por exemplo, "1ª edição") e descreva o que mudou.
+4. Clique em **Publish release**.
+5. Espere alguns minutos. O GitHub gera o livro, roda o teste de acessibilidade e anexa à versão um arquivo como `fisica-basica-v1.0.zip`.
+6. Envie o link da versão para a STI. Ela descompacta o `.zip` na pasta combinada. O arquivo `LEIA-ME-PUBLICACAO.txt`, dentro do pacote, diz o endereço e a versão.
 
-Se o livro não ficar na raiz do site (por exemplo, `https://site.ufes.br/meu-livro/`), informe o endereço antes do passo 1:
+**Se o teste de acessibilidade falhar, o pacote não é gerado.** Na aba **Actions**, abra a execução marcada em vermelho para ver o problema. Corrija, envie a correção e gere o pacote de novo: em **Actions → Gerar pacote para publicação → Run workflow**, informe a mesma versão.
 
-1. Copie o arquivo `.env.example` e dê à cópia o nome `.env`.
-2. Preencha os dois campos:
-   - `LDA_SITE`: o endereço do site. Exemplo: `https://site.ufes.br`
-   - `LDA_BASE`: a pasta do livro, com barra no começo e no fim. Exemplo: `/meu-livro/`
+Cada versão fica guardada no GitHub. Assim, qualquer pessoa sabe exatamente o que foi publicado e quando.
+
+### Sem o GitHub
+
+Também é possível gerar o livro no seu computador:
+
+1. Copie o arquivo `.env.example`, dê à cópia o nome `.env` e preencha `LDA_SITE` e `LDA_BASE`.
+2. No terminal, digite `npm run build`.
+3. O livro pronto fica na pasta `dist`. Copie todo o conteúdo dela para o servidor.
 
 ## Para quem desenvolve
 
@@ -136,7 +148,7 @@ O teste automático não encontra todos os problemas. Antes de publicar, teste t
 | `LDA_BASE` | Pasta do livro no site | `/meu-livro/` |
 | `LDA_ESTRITO` | Com `1`, os avisos de acessibilidade do conteúdo interrompem a geração do site | `1` |
 
-No GitHub Pages, o arquivo `.github/workflows/publicar.yml` preenche `LDA_SITE` e `LDA_BASE` sozinho.
+Na prévia do GitHub Pages, o `.github/workflows/publicar.yml` preenche `LDA_SITE` e `LDA_BASE` sozinho. No pacote de cada versão, o `.github/workflows/versao.yml` usa as variáveis do repositório com esses nomes.
 
 ### Documentos do projeto
 

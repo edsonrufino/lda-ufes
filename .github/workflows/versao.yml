@@ -1,0 +1,83 @@
+name: Gerar pacote para publicação
+
+# Quando você publica uma versão (release) no GitHub, este fluxo:
+#   1. gera o livro com o endereço final do servidor;
+#   2. roda o teste de acessibilidade (o pacote só sai se passar);
+#   3. anexa à versão um .zip pronto para a STI copiar no servidor.
+#
+# Antes da primeira versão, cadastre em Settings → Secrets and variables → Actions → Variables:
+#   LDA_SITE  endereço do site, sem barra no fim   (ex.: https://livros.sead.ufes.br)
+#   LDA_BASE  pasta do livro, com barras            (ex.: /fisica-basica/  ou  /)
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      versao:
+        description: "Nome da versão (tag) que receberá o pacote, ex.: v1.0"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  pacote:
+    runs-on: ubuntu-latest
+    env:
+      LDA_SITE: ${{ vars.LDA_SITE }}
+      LDA_BASE: ${{ vars.LDA_BASE }}
+      LDA_ESTRITO: "1"
+      VERSAO: ${{ github.event.release.tag_name || inputs.versao }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.VERSAO }}
+
+      - name: Conferir o endereço de publicação
+        run: |
+          if [ -z "$LDA_SITE" ] || [ -z "$LDA_BASE" ]; then
+            echo "::error::Cadastre as variáveis LDA_SITE e LDA_BASE em Settings → Secrets and variables → Actions → Variables."
+            exit 1
+          fi
+          case "$LDA_BASE" in
+            /*/|/) ;;
+            *) echo "::error::LDA_BASE precisa começar e terminar com barra, por exemplo /meu-livro/"; exit 1 ;;
+          esac
+          echo "O livro será publicado em ${LDA_SITE%/}${LDA_BASE}"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Instalar o navegador dos testes
+        run: npx playwright install --with-deps chromium
+
+      - name: Gerar o livro e testar a acessibilidade
+        run: npm run test:a11y
+
+      - name: Montar o pacote
+        run: |
+          NOME="${GITHUB_REPOSITORY#*/}-${VERSAO}"
+          cat > dist/LEIA-ME-PUBLICACAO.txt <<TXT
+          Livro: ${GITHUB_REPOSITORY}
+          Versão: ${VERSAO}
+          Gerado em: $(date -u +"%Y-%m-%d %H:%M UTC")
+          Commit: ${GITHUB_SHA}
+
+          Copie todo o conteúdo deste pacote para a pasta abaixo do servidor:
+            ${LDA_SITE%/}${LDA_BASE}
+
+          O livro foi gerado para esse endereço. Em outra pasta, os links não funcionam:
+          nesse caso, gere o pacote de novo com outro LDA_BASE.
+          TXT
+          (cd dist && zip -qr "../${NOME}.zip" .)
+          echo "PACOTE=${NOME}.zip" >> "$GITHUB_ENV"
+
+      - name: Anexar o pacote à versão
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$VERSAO" "$PACOTE" --clobber

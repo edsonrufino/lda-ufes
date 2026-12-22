@@ -17,7 +17,10 @@ import { chromium } from "playwright";
 const require = createRequire(import.meta.url);
 const axeFonte = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
 const PORTA = 4329;
-const BASE = `http://localhost:${PORTA}`;
+// Pasta do livro (LDA_BASE). O site é gerado para essa pasta, então o teste também o abre nela.
+const PASTA_BASE = (process.env.LDA_BASE || "/").replace(/^\/?/, "/").replace(/\/?$/, "/");
+const SERVIDOR = `http://localhost:${PORTA}`;
+const BASE = SERVIDOR + PASTA_BASE.slice(0, -1);
 const PAGINAS = ["/", "/capitulo-1/", "/pagina/", "/guia-de-recursos/", "/pesquisa/?q=exemplo", "/nao-existe/"];
 const TEMAS = ["light", "dark", "cream", "sem-cores"];
 const TELAS = [
@@ -64,7 +67,9 @@ const TIPOS = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", "
 function servir() {
   const raiz = join(process.cwd(), "dist");
   return createServer((req, res) => {
-    let caminho = normalize(decodeURIComponent(new URL(req.url, BASE).pathname)).replace(/^(\.\.[/\\])+/, "");
+    let caminho = decodeURIComponent(new URL(req.url, SERVIDOR).pathname);
+    caminho = caminho.startsWith(PASTA_BASE) ? "/" + caminho.slice(PASTA_BASE.length) : "/__fora_do_livro__";
+    caminho = normalize(caminho).replace(/^(\.\.[/\\])+/, "");
     let arquivo = join(raiz, caminho);
     if (existsSync(arquivo) && statSync(arquivo).isDirectory()) arquivo = join(arquivo, "index.html");
     const achou = existsSync(arquivo);
@@ -83,7 +88,7 @@ function paginasGeradas(pasta = join(process.cwd(), "dist")) {
 /** Confere links internos e âncoras lendo o HTML gerado (sem navegador). */
 function testarLinks() {
   const raiz = join(process.cwd(), "dist");
-  const base = (process.env.LDA_BASE || "/").replace(/\/?$/, "/");
+  const base = PASTA_BASE;
   const html = new Map();
   for (const arquivo of paginasGeradas()) {
     const rota = "/" + relative(raiz, arquivo).split(sep).join("/").replace(/index\.html$/, "");
