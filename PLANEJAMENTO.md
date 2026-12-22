@@ -48,6 +48,26 @@ Um modelo aberto para produzir **livros digitais acessíveis** na SEAD/UFES, em 
 | D9 | 12/2026 | **Testes automáticos** de acessibilidade, links e importador a cada envio e pull request. | Rede de segurança para quem mantém o modelo sem ser especialista. |
 | D10 | 12/2026 | Trabalho em **etapas revisáveis**: uma branch e um pull request por etapa. | Cada mudança pode ser lida, testada e discutida antes de entrar. |
 | D11 | 12/2026 | O **esquema do conteúdo** (`livro.yaml`, `sumario.yaml`, cabeçalho dos capítulos, blocos `:::`) é o contrato do projeto. | Um futuro sistema de gestão de conteúdo (inclusive comercial) poderá alimentar o mesmo modelo sem reescrevê-lo. |
+| D12 | 12/2026 | **Regra 0:** o cabeçalho só fica fixo enquanto ocupa até 25% da altura da janela; acima disso, rola com a página. | Com texto em 32 px numa tela de 320 × 568 px, o cabeçalho chegava a 1.470 px e cobria a tela inteira (WCAG 1.4.10, 1.4.4 e 2.4.11). Vale para qualquer caminho de design. |
+| D13 | 12/2026 | (Substituída por D27.) As mudanças visuais foram estudadas em **três caminhos** (A · Leitura serena, B · Mapa à vista, C · Do seu jeito) e revisadas com **personas sintéticas**. A recomendação é um **caminho híbrido, com o A como base**, a ser validado com pessoas reais. | Cada caminho resolve melhor um perfil e cria atrito em outro. Detalhes em [PRIORIDADES-DESIGN.md](PRIORIDADES-DESIGN.md#estudo-de-dezembro-de-2026). A escolha final é da equipe. |
+| D14 | 12/2026 | A personalização da leitura pergunta por **preferência** ("letras maiores", "menos distrações"), nunca por deficiência, e guarda a escolha só no aparelho. | Dado sobre deficiência é dado pessoal sensível na LGPD (art. 5º, II, e art. 11). |
+| D15 | 12/2026 | O **padrão do texto atende à WCAG 2.2 sem que ninguém precise ajustar**: letra de 18 px, entrelinha 1,6, espaço entre parágrafos maior que entre linhas, até cerca de 66 caracteres por linha no computador, alinhado à esquerda, contraste de pelo menos 7:1, alvos de 44 px. Os ajustes ampliam a partir daí, até 200%, sem cortar nem sobrepor nada. | WCAG 1.4.8 (AAA) adotado como padrão; 1.4.4, 1.4.10 e 1.4.12 (AA) em todos os ajustes. Pedido nos testes (SUG-03). |
+| D16 | 12/2026 | **Leitura em voz alta** por um tocador no início do capítulo. Só começa quando a pessoa aperta; realça a frase e a palavra lida; usa a voz do navegador ou do sistema. | Pedido por 3 participantes com dislexia (REC-01). Não pode competir com leitores de tela, por isso nunca começa sozinha nem anuncia nada. |
+| D17 | 12/2026 | **No máximo três fontes**: Atkinson Hyperlegible Next (padrão), Arial e Literata. | Muitas opções atrapalham a escolha. Conferir nos testes a confusão entre "q" e "a" na Atkinson (FON-01). |
+| D18 | 12/2026 | Fora da capa, o **sumário começa fechado** e abre um capítulo por vez. Só aparece aberto se as boas-vindas mostrarem como fechá-lo. A capa tem o sumário completo. | SUG-06, NAV-04 e a lista preliminar de melhorias. |
+| D19 | 12/2026 | **Sem controle de comprimento de linha**: o padrão muda com o dispositivo (em média 66 caracteres no computador, no tablet e no celular deitado; largura da tela no celular em pé). | A melhor medida para o celular já é a largura da tela; um controle a mais não ajuda. |
+| D20 | 12/2026 | **VLibras só para termos** que a pessoa queira entender (glossário), não para o livro todo. | Libras humana não é viável agora; tradução automática do livro inteiro não tem qualidade. |
+| D21 | 12/2026 | **Texto justificado com hifenização** como opção em Mais ajustes, para teste. O padrão continua alinhado à esquerda. | Pedido nos testes (SUG-16) e incômodo de pessoas com TEA com a margem irregular. A hifenização evita os buracos entre palavras. |
+| D22 | 12/2026 | Sai o **botão que juntava animações e cores**. Não haverá controle de animação enquanto não houver animação que incomode. A linha de progresso no topo fica. | O recurso misturava necessidades diferentes e o "sem cores" gerava telas ruins. A linha não incomodou participantes com TEA ou TDAH. |
+| D23 | 12/2026 | **Continuar de onde parou** entra já. Notas e marcações ficam para a segunda camada. | Lista preliminar e REC-02. Retomar a leitura é simples e não conflita com nenhum perfil. |
+| D24 | 12/2026 | **Imagens têm fundo definido na criação** (por exemplo, branco) e não mudam com o tema. Crescem junto com o texto. | Adaptar imagens ao tema escuro sem fundo próprio é instável (TEM-03 a 05, CON-05). |
+| D25 | 12/2026 | **Pular para o conteúdo** aparece só quando recebe o foco do teclado. A rever nos testes. | Quem navega pelo teclado o vê; para os demais, não ocupa espaço. |
+| D26 | 12/2026 | **Segunda camada:** simplificação de texto por IA (provavelmente por trecho selecionado, a avaliar), notas e marcações, busca por voz, dicionário e modo de leitura por páginas. | Precisam de testes próprios e de mais desenvolvimento. A simplificação por IA exige revisar qualidade, custo e privacidade. |
+| D27 | 12/2026 | Três **protótipos candidatos navegáveis** aplicam D15 a D25 e só diferem no jeito de chegar às ferramentas. Substituem a recomendação de D13 como base dos próximos testes. | D13 foi feita sem os testes de julho de 2026. Detalhes em [PRIORIDADES-DESIGN.md](PRIORIDADES-DESIGN.md#consolidação-de-dezembro-de-2026). |
+| D28 | 22/12/2026 | O **candidato 1 (Leitura em foco)** é a base do próximo protótipo: ferramentas integradas à página e foco na leitura. Os candidatos 2 e 3 ficam para comparação. | Decisão da coordenação depois de navegar pelos três. Ainda precisa ser confirmada nos testes com pessoas. |
+| D29 | 22/12/2026 | O **sumário nunca abre sozinho**. As boas-vindas o apresentam como opção, com o botão "Ver o sumário". Substitui a parte de D18 que admitia o sumário aberto. | Não há motivo para mostrá-lo antes de a pessoa pedir; ele tira espaço da leitura. |
+| D30 | 22/12/2026 | O livro se adapta a **celular e tablet, em pé e deitados**. O arranjo depende da largura, da altura e do tamanho da letra. Ao girar o aparelho, o trecho lido continua na tela. A regra 0 (D12) passa a valer para a **soma** das barras fixas; se o navegador da busca não couber, ele vai para o texto, logo depois do trecho encontrado. | WCAG 1.3.4, 1.4.8, 1.4.10, 1.4.12 e 2.4.11. As medições mostraram linhas de 96 caracteres, barra da busca fora da tela em celulares e rolagem lateral com letra a 200%. |
+| D31 | 22/12/2026 | Os protótipos para teste serão publicados no **Cloudflare Pages**, com pedido aos buscadores para não os listar. A publicação oficial dos livros continua com a STI (D8). | Endereço aberto para testar em aparelhos reais, sem misturar com os livros publicados. |
 
 ### Regras para manter EPUB e PDF possíveis
 
@@ -65,7 +85,7 @@ EPUB 3 e PDF são extras, não prioridade. Para não fechar essa porta:
 | --- | --- | --- |
 | 1 | Testar o importador com capítulos reais do Word e do Google Docs e ajustar | — |
 | 2 | Testes de usabilidade com leitores, com e sem deficiência; transformar os achados em *issues* | [Testes de usabilidade](#testes-de-usabilidade) |
-| 3 | Mudanças visuais | [PRIORIDADES-DESIGN.md](PRIORIDADES-DESIGN.md) |
+| 3 | Mudanças visuais: testar com pessoas o protótipo baseado no candidato 1 (D28); depois, levar ao modelo | [PRIORIDADES-DESIGN.md](PRIORIDADES-DESIGN.md#consolidação-de-dezembro-de-2026) |
 | 4 | Testes manuais com leitores de tela (NVDA, VoiceOver, TalkBack) | [ACESSIBILIDADE.md](ACESSIBILIDADE.md#o-que-ainda-precisa-de-teste-manual) |
 | 5 | Declaração de acessibilidade do livro (página gerada a partir do `livro.yaml`) | — |
 | 6 | Separar o modelo dos livros: cada livro num repositório criado a partir do modelo, com uma forma simples de receber atualizações | — |
@@ -82,9 +102,10 @@ EPUB 3 e PDF são extras, não prioridade. Para não fechar essa porta:
 
 ### Testes de usabilidade
 
-Roteiro mínimo, para ser detalhado pela equipe:
+Já houve uma rodada em julho de 2026, com 8 participantes (dislexia e deficiência auditiva, uma pessoa também com baixa visão). Os achados estão na planilha de tabulação dos testes e foram consolidados em [PRIORIDADES-DESIGN.md](PRIORIDADES-DESIGN.md#consolidação-de-dezembro-de-2026). Próxima rodada, com os protótipos candidatos:
 
-1. **Perfis:** estudantes com e sem deficiência (visual, motora, cognitiva, surdez), usando seus próprios dispositivos e tecnologias assistivas.
-2. **Tarefas:** encontrar um capítulo pelo sumário; voltar ao início; buscar um termo; aumentar a fonte e trocar o tema; ler uma figura e sua descrição; fazer uma atividade.
+1. **Perfis:** estudantes com e sem deficiência (visual, motora, cognitiva, surdez), usando seus próprios dispositivos e tecnologias assistivas. O estudo de design acrescentou dois perfis: **pessoas idosas** e pessoas com **sensibilidade a luz e movimento**. Meta: 5 a 8 pessoas, pelo menos uma por perfil; o núcleo de acessibilidade da UFES pode ajudar a recrutar.
+2. **Tarefas:** T1 encontrar um capítulo pelo sumário; T2 voltar ao início do capítulo; T3 buscar um termo; T4 aumentar a letra e trocar o tema; T5 ler uma figura e sua descrição; T6 fazer uma atividade e ir ao próximo capítulo. São as mesmas tarefas usadas na revisão com personas sintéticas, para comparar os resultados. Com os protótipos candidatos, acrescentar: ouvir um trecho e pausar; buscar uma palavra escrita errado e voltar para onde estava; ver um termo do glossário e a opção em Libras; fechar e retomar a leitura; voltar os ajustes ao padrão.
 3. **Registro:** a tarefa foi concluída? Onde a pessoa hesitou? O que disse? Sem gravar dados pessoais além do necessário (LGPD).
 4. **Saída:** cada problema vira uma *issue* no GitHub, com a etiqueta `usabilidade` e o critério WCAG, se houver.
+5. **Também testar:** alto contraste do Windows e celulares Android com navegação por gestos, que a revisão com personas não conseguiu simular.

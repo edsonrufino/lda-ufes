@@ -91,7 +91,7 @@ Resolve #12
 git push -u origin foco-visivel-no-sumario
 ```
 
-No GitHub, abra um *pull request* para a `main`. Na descrição:
+No GitHub, abra um *pull request* para a `main`. Se a sua mudança depende de outra que ainda não entrou, abra o *pull request* para a branch dela; depois do merge da primeira, o GitHub passa o seu a apontar para a `main`. Na descrição:
 
 - o que muda e qual *issue* resolve;
 - como a pessoa que revisa pode conferir (páginas, passos);

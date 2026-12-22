@@ -79,6 +79,7 @@ A **numeração** precisa conhecer o livro inteiro (para `@fig-` apontar para ou
 - `src/layouts/Base.astro`: título da aba, idioma, link "Pular para o conteúdo", metadados (incluindo JSON-LD de livro com propriedades de acessibilidade) e o script que aplica tema e tamanho de fonte **antes** da primeira pintura.
 - `src/scripts/preferencias.ts`: ajustes de leitura (tema, fonte, espaçamento, animações), guardados no navegador.
 - `src/scripts/navegacao.ts`: ao seguir um link para uma seção, leva o foco ao título de destino.
+- `src/components/layout/Cabecalho.astro`: cabeçalho com a **regra 0**. Ele mede a própria altura e só fica fixo enquanto ocupa até 25% da altura da janela; acima disso, ganha o atributo `data-solto` e rola com a página. Duas variáveis CSS saem daí: `--lda-altura-cabecalho` (espaço reservado no topo, sempre a altura real) e `--lda-cabecalho-fixo` (quanto da janela ele cobre: a altura, ou 0 quando solto). Use a segunda para tudo que precisa ficar visível abaixo dele: `scroll-padding-top`, elementos `sticky` e alturas máximas de painéis.
 
 Os componentes interativos (painel de ajustes, sumário móvel, tutorial) usam HTML nativo sempre que possível (`<dialog>`, `<button>`, `<input type="radio">`). Antes de trocar um deles por uma versão "feita à mão", confira se o comportamento de teclado e leitor de tela continua igual.
 
@@ -87,7 +88,7 @@ Os componentes interativos (painel de ajustes, sumário móvel, tutorial) usam H
 | O quê | Onde | Quando roda |
 | --- | --- | --- |
 | Tipos do código | `npm run check` | Em cada envio e pull request |
-| Acessibilidade: axe-core (WCAG 2.0 a 2.2, A e AA) em 6 páginas × 4 temas × 2 telas; teclado, foco, Esc, reflow em 320 px, busca; links e âncoras | `scripts/testar-acessibilidade.mjs` (`npm run test:a11y`) | Em cada envio e pull request, e antes de gerar o pacote de uma versão |
+| Acessibilidade: axe-core (WCAG 2.0 a 2.2, A e AA) em 6 páginas × 4 temas × 2 telas; teclado, foco, Esc, reflow em 320 px, cabeçalho fixo (regra 0), busca; links e âncoras | `scripts/testar-acessibilidade.mjs` (`npm run test:a11y`) | Em cada envio e pull request, e antes de gerar o pacote de uma versão |
 | Avisos do conteúdo em modo estrito | `LDA_ESTRITO=1` | Junto com o teste de acessibilidade |
 | Importador | documento `para-autores/exemplo-de-capitulo.docx` | Em cada envio e pull request |
 
