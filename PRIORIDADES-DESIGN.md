@@ -28,7 +28,7 @@ As 16 melhorias foram estudadas num projeto de design, com protótipos navegáve
 
 ## Consolidação de dezembro de 2026
 
-Feita depois de reunir quatro fontes: a **lista preliminar de melhorias** (julho de 2026, Google Drive da coordenação), a **matriz de conflitos entre perfis** (8 perfis, preenchida pelas turmas), os **testes de usabilidade de julho de 2026** (8 participantes) e a **WCAG 2.2**. Critério para chamar uma melhoria de consolidada: aparece em pelo menos duas fontes e nenhum perfil marcou conflito, ou o conflito tem solução conhecida. As decisões da coordenação de 20/12/2026 estão no [registro de decisões](PLANEJAMENTO.md#registro-de-decisões), de D15 a D27.
+Feita depois de reunir quatro fontes: a **lista preliminar de melhorias** (julho de 2026, Google Drive da coordenação), a **matriz de conflitos entre perfis** (8 perfis, preenchida pelas turmas), os **testes de usabilidade de julho de 2026** (8 participantes) e a **WCAG 2.2**. Critério para chamar uma melhoria de consolidada: aparece em pelo menos duas fontes e nenhum perfil marcou conflito, ou o conflito tem solução conhecida. As decisões da coordenação de 20 e 22/12/2026 estão no [registro de decisões](PLANEJAMENTO.md#registro-de-decisões), de D15 a D31.
 
 **Cuidados com as fontes.** A matriz foi preenchida por estudantes avaliando outros perfis, não por usuários: ela mapeia conflitos, não prova que algo funciona. Os testes tiveram só dois perfis. Para cegueira, deficiência intelectual, TEA, deficiência física e pessoas idosas, a evidência vem da WCAG e das avaliações das turmas. Os problemas de cegueira da planilha "Propostas de solução" foram reconstruídos, não tirados das entregas, e não contam como evidência.
 
@@ -66,6 +66,8 @@ Feita depois de reunir quatro fontes: a **lista preliminar de melhorias** (julho
 Simplificação de texto por IA, notas e marcações, busca por voz, dicionário e modo de leitura por páginas (D26).
 
 ### Protótipos candidatos
+
+**Atualização de 22/12/2026:** o candidato 1 foi escolhido como base (D28). O sumário nunca abre sozinho (D29), e o protótipo foi adaptado a celular e tablet, em pé e deitados (D30).
 
 Três protótipos navegáveis aplicam a consolidação e só diferem no **jeito de chegar às ferramentas**. Estão em [`estudos/prototipos-2026-12/`](estudos/prototipos-2026-12/LEIAME.md) e abrem direto no Chrome (D27):
 

@@ -9,6 +9,21 @@ Três protótipos navegáveis do Livro Digital Acessível, para testes com pesso
 | `candidato-2.html` | Mapa com tour: sumário ao lado do texto no computador, ajustes que empurram o texto, boas-vindas que mostram como fechar o sumário |
 | `candidato-3.html` | Do seu jeito: sumário, busca e ajustes como páginas; no celular, barra com Sumário, Buscar, Ouvir e Ajustes |
 
+**Situação em 22/12/2026:** o candidato 1 é a base do desenvolvimento. Os outros dois ficam para comparação.
+
+## Publicar no Cloudflare Pages
+
+A pasta é um site estático pronto: não há nada para compilar. No projeto do Cloudflare Pages ligado a este repositório, use:
+
+| Campo | Valor |
+| --- | --- |
+| Production branch | a branch que tem esta pasta |
+| Framework preset | None |
+| Build command | deixe em branco |
+| Build output directory | `estudos/prototipos-2026-12` |
+
+O arquivo `_headers` pede aos buscadores para não listar o site. Isso não impede o acesso de quem tem o endereço.
+
 ## Como abrir
 
 Abra `index.html` no Chrome, direto do computador (duplo clique) ou por um servidor local:

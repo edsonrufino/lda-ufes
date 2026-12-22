@@ -55,7 +55,7 @@ Um modelo aberto para produzir **livros digitais acessíveis** na SEAD/UFES, em 
 | D16 | 12/2026 | **Leitura em voz alta** por um tocador no início do capítulo. Só começa quando a pessoa aperta; realça a frase e a palavra lida; usa a voz do navegador ou do sistema. | Pedido por 3 participantes com dislexia (REC-01). Não pode competir com leitores de tela, por isso nunca começa sozinha nem anuncia nada. |
 | D17 | 12/2026 | **No máximo três fontes**: Atkinson Hyperlegible Next (padrão), Arial e Literata. | Muitas opções atrapalham a escolha. Conferir nos testes a confusão entre "q" e "a" na Atkinson (FON-01). |
 | D18 | 12/2026 | Fora da capa, o **sumário começa fechado** e abre um capítulo por vez. Só aparece aberto se as boas-vindas mostrarem como fechá-lo. A capa tem o sumário completo. | SUG-06, NAV-04 e a lista preliminar de melhorias. |
-| D19 | 12/2026 | **Sem controle de comprimento de linha**: o padrão muda com o dispositivo (até ~66 caracteres no computador, largura da tela no celular). | A melhor medida para o celular já é a largura da tela; um controle a mais não ajuda. |
+| D19 | 12/2026 | **Sem controle de comprimento de linha**: o padrão muda com o dispositivo (em média 66 caracteres no computador, no tablet e no celular deitado; largura da tela no celular em pé). | A melhor medida para o celular já é a largura da tela; um controle a mais não ajuda. |
 | D20 | 12/2026 | **VLibras só para termos** que a pessoa queira entender (glossário), não para o livro todo. | Libras humana não é viável agora; tradução automática do livro inteiro não tem qualidade. |
 | D21 | 12/2026 | **Texto justificado com hifenização** como opção em Mais ajustes, para teste. O padrão continua alinhado à esquerda. | Pedido nos testes (SUG-16) e incômodo de pessoas com TEA com a margem irregular. A hifenização evita os buracos entre palavras. |
 | D22 | 12/2026 | Sai o **botão que juntava animações e cores**. Não haverá controle de animação enquanto não houver animação que incomode. A linha de progresso no topo fica. | O recurso misturava necessidades diferentes e o "sem cores" gerava telas ruins. A linha não incomodou participantes com TEA ou TDAH. |
@@ -64,6 +64,10 @@ Um modelo aberto para produzir **livros digitais acessíveis** na SEAD/UFES, em 
 | D25 | 12/2026 | **Pular para o conteúdo** aparece só quando recebe o foco do teclado. A rever nos testes. | Quem navega pelo teclado o vê; para os demais, não ocupa espaço. |
 | D26 | 12/2026 | **Segunda camada:** simplificação de texto por IA (provavelmente por trecho selecionado, a avaliar), notas e marcações, busca por voz, dicionário e modo de leitura por páginas. | Precisam de testes próprios e de mais desenvolvimento. A simplificação por IA exige revisar qualidade, custo e privacidade. |
 | D27 | 12/2026 | Três **protótipos candidatos navegáveis** aplicam D15 a D25 e só diferem no jeito de chegar às ferramentas. Substituem a recomendação de D13 como base dos próximos testes. | D13 foi feita sem os testes de julho de 2026. Detalhes em [PRIORIDADES-DESIGN.md](PRIORIDADES-DESIGN.md#consolidação-de-dezembro-de-2026). |
+| D28 | 22/12/2026 | O **candidato 1 (Leitura em foco)** é a base do próximo protótipo: ferramentas integradas à página e foco na leitura. Os candidatos 2 e 3 ficam para comparação. | Decisão da coordenação depois de navegar pelos três. Ainda precisa ser confirmada nos testes com pessoas. |
+| D29 | 22/12/2026 | O **sumário nunca abre sozinho**. As boas-vindas o apresentam como opção, com o botão "Ver o sumário". Substitui a parte de D18 que admitia o sumário aberto. | Não há motivo para mostrá-lo antes de a pessoa pedir; ele tira espaço da leitura. |
+| D30 | 22/12/2026 | O livro se adapta a **celular e tablet, em pé e deitados**. O arranjo depende da largura, da altura e do tamanho da letra. Ao girar o aparelho, o trecho lido continua na tela. A regra 0 (D12) passa a valer para a **soma** das barras fixas; se o navegador da busca não couber, ele vai para o texto, logo depois do trecho encontrado. | WCAG 1.3.4, 1.4.8, 1.4.10, 1.4.12 e 2.4.11. As medições mostraram linhas de 96 caracteres, barra da busca fora da tela em celulares e rolagem lateral com letra a 200%. |
+| D31 | 22/12/2026 | Os protótipos para teste serão publicados no **Cloudflare Pages**, com pedido aos buscadores para não os listar. A publicação oficial dos livros continua com a STI (D8). | Endereço aberto para testar em aparelhos reais, sem misturar com os livros publicados. |
 
 ### Regras para manter EPUB e PDF possíveis
 
@@ -81,7 +85,7 @@ EPUB 3 e PDF são extras, não prioridade. Para não fechar essa porta:
 | --- | --- | --- |
 | 1 | Testar o importador com capítulos reais do Word e do Google Docs e ajustar | — |
 | 2 | Testes de usabilidade com leitores, com e sem deficiência; transformar os achados em *issues* | [Testes de usabilidade](#testes-de-usabilidade) |
-| 3 | Mudanças visuais: testar os três protótipos candidatos com pessoas e escolher um (D27); depois, levar ao modelo | [PRIORIDADES-DESIGN.md](PRIORIDADES-DESIGN.md#consolidação-de-dezembro-de-2026) |
+| 3 | Mudanças visuais: testar com pessoas o protótipo baseado no candidato 1 (D28); depois, levar ao modelo | [PRIORIDADES-DESIGN.md](PRIORIDADES-DESIGN.md#consolidação-de-dezembro-de-2026) |
 | 4 | Testes manuais com leitores de tela (NVDA, VoiceOver, TalkBack) | [ACESSIBILIDADE.md](ACESSIBILIDADE.md#o-que-ainda-precisa-de-teste-manual) |
 | 5 | Declaração de acessibilidade do livro (página gerada a partir do `livro.yaml`) | — |
 | 6 | Separar o modelo dos livros: cada livro num repositório criado a partir do modelo, com uma forma simples de receber atualizações | — |

@@ -85,29 +85,82 @@
   // Assim, com texto grande, o computador também se reorganiza (reflow, WCAG 1.4.10).
   function medirLargura() {
     const tam = ESCALA[raiz.getAttribute('data-tamanho')] || 1;
-    raiz.setAttribute('data-largura', innerWidth / (16 * tam) >= 64 ? 'larga' : 'estreita');
+    const larg = innerWidth / (16 * tam);
+    raiz.setAttribute('data-largura', larg >= 64 ? 'larga' : 'estreita');
+    raiz.setAttribute('data-porte', larg < 40 ? 'pequeno' : larg < 64 ? 'medio' : 'grande');
+    // Celular deitado: pouca altura, então as barras ficam mais baixas.
+    raiz.setAttribute('data-altura', innerHeight < 480 ? 'baixa' : 'normal');
   }
 
   // ---------------------------------------------------------------- regra 0
-  // Barra fixa só fica fixa enquanto ocupa até 25% da altura da janela.
+  // Barras fixas só ficam fixas enquanto, somadas, ocupam até 25% da altura da janela.
+  // Prioridade: barra de baixo, navegador da busca (quando aberto) e, por último, o cabeçalho.
   function regra0() {
+    const ordem = ['.barra-base', '[data-navegador]', '.cabecalho'];
+    const nav = $('[data-navegador]');
+    let usado = 0;
     let topo = 0;
-    $$('[data-fixo]').forEach((el) => {
+    ordem.forEach((sel) => {
+      const el = $(sel);
+      if (!el) return;
       el.classList.remove('solto');
+      if (el === nav && nav.parentElement !== corpo) devolverNavegador();
       if (el.hidden || getComputedStyle(el).display === 'none') return;
       const h = el.getBoundingClientRect().height;
-      if (h > innerHeight * 0.25) { el.classList.add('solto'); return; }
-      if (el.dataset.fixo === 'topo') topo = h;
+      if (usado + h > innerHeight * 0.25) {
+        el.classList.add('solto');
+        if (el === nav) navegadorNoTexto();
+        return;
+      }
+      usado += h;
+      if (sel === '.cabecalho') topo = h;
     });
     raiz.style.setProperty('--altura-topo', topo + 'px');
     raiz.style.setProperty('--altura-base', alturaBarraBase() + 'px');
+    const navFixo = nav && !nav.hidden && !nav.classList.contains('solto') ? nav.offsetHeight : 0;
+    raiz.style.setProperty('--altura-nav', navFixo + 'px');
+  }
+  // Quando o navegador da busca não cabe como barra, ele vai para o texto, logo depois do trecho encontrado.
+  const marcaNavegador = document.createComment('navegador da busca');
+  function mover(acao) {
+    const nav = $('[data-navegador]');
+    const foco = nav.contains(document.activeElement) ? document.activeElement : null;
+    acao(nav);
+    if (foco) foco.focus({ preventScroll: true });
+  }
+  function navegadorNoTexto() {
+    const at = busca.achados[busca.atual];
+    if (!at) return;
+    const depois = at.item.bloco.closest('ul, ol, figure, .nota, .atividade') || at.item.bloco;
+    mover((nav) => {
+      if (!marcaNavegador.parentNode) nav.before(marcaNavegador);
+      depois.after(nav);
+    });
+  }
+  function devolverNavegador() {
+    if (marcaNavegador.parentNode) mover((nav) => marcaNavegador.replaceWith(nav));
   }
   function alturaBarraBase() {
     const b = $('.barra-base');
     if (!b || b.classList.contains('solto') || getComputedStyle(b).display === 'none') return 0;
     return b.offsetHeight;
   }
-  addEventListener('resize', () => { medirLargura(); regra0(); });
+  // Ao girar o aparelho ou mudar a janela, o trecho que estava no alto continua no alto.
+  let ancora = null;
+  function guardarAncora() {
+    const b = blocoNoTopo();
+    ancora = b ? { b, topo: Math.max(b.getBoundingClientRect().top, 0), larg: innerWidth } : null;
+  }
+  addEventListener('resize', () => {
+    const a = ancora;
+    medirLargura();
+    regra0();
+    if (a && a.larg !== innerWidth && !a.b.closest('[hidden]')) {
+      scrollBy(0, a.b.getBoundingClientRect().top - Math.max(a.topo, alturaTopo() + 8));
+      a.larg = innerWidth;
+    }
+  });
+  const alturaTopo = () => parseFloat(raiz.style.getPropertyValue('--altura-topo')) || 0;
 
   // Quando o texto muda de tamanho ou de largura, o trecho que a pessoa lia continua no mesmo lugar da tela.
   // Se o foco está num controle fora de janela (painel ou página de ajustes), é ele que fica no lugar.
@@ -188,6 +241,7 @@
     }
     regra0();
     atualizarProgresso();
+    guardarAncora();
   }
   addEventListener('hashchange', () => irPara(location.hash));
   // Clicar num link para a âncora em que já estamos também precisa levar até ela.
@@ -269,6 +323,7 @@
       quadro = 0;
       atualizarProgresso();
       guardarPosicao();
+      guardarAncora();
       marcarSumario();
     });
   }, { passive: true });
@@ -419,6 +474,7 @@
   }
   if (dlgBv) {
     dlgBv.addEventListener('click', (e) => {
+      if (e.target.closest('[data-bv-sumario]')) { dlgBv.close(); abrirDialogo('dlg-sumario'); return; }
       const b = e.target.closest('[data-bv]');
       if (!b) return;
       const total = Number(dlgBv.dataset.total);
@@ -792,34 +848,44 @@
     const at = busca.achados[busca.atual];
     realcar('busca-atual', at ? [faixa(at.item.info, at.ini, at.fim)] : null);
   }
-  function irParaOcorrencia(k) {
+  function irParaOcorrencia(k, manterFoco) {
     const n = busca.achados.length;
+    const botao = manterFoco ? document.activeElement : null;
     busca.atual = ((k % n) + n) % n;
     const at = busca.achados[busca.atual];
+    const nav = $('[data-navegador]');
     $$('.alvo-busca').forEach((el) => el.classList.remove('alvo-busca'));
     at.item.bloco.classList.add('alvo-busca');
     // Do resultado para o texto, o botão Voltar do navegador leva de volta aos resultados.
     if (location.hash !== '#' + at.item.bloco.id) {
       history[paginaAtual && paginaAtual.id === 'busca' ? 'pushState' : 'replaceState'](null, '', '#' + at.item.bloco.id);
     }
-    irPara('#' + at.item.bloco.id, { focar: false });
-    const nav = $('[data-navegador]');
     nav.hidden = false;
-    $('[data-nav-estado]').textContent = 'Ocorrência ' + (busca.atual + 1) + ' de ' + n + ' de “' + busca.termo + '”';
     $('[data-nav="voltar"]').hidden = !ondeEstava;
+    const longe = document.createElement('span');
+    longe.className = 'vh';
+    longe.textContent = 'Ocorrência ';
+    const onde = document.createElement('span');
+    onde.className = 'vh';
+    onde.textContent = ', em ' + (at.item.secao || at.item.pagina.dataset.titulo);
+    $('[data-nav-estado]').replaceChildren(longe, (busca.atual + 1) + ' de ' + n + ': “' + busca.termo + '”', onde);
+    irPara('#' + at.item.bloco.id, { focar: false });
     realcarBusca();
-    regra0();
+    // Deixa o termo entre as barras, com folga.
     const r = faixa(at.item.info, at.ini, at.fim).getBoundingClientRect();
-    const base = innerHeight - (nav.classList.contains('solto') ? 0 : nav.offsetHeight) - alturaBarraBase();
-    if (r.bottom > base - 20 || r.top < (parseFloat(getComputedStyle(raiz).getPropertyValue('--altura-topo')) || 0)) {
-      scrollBy(0, r.top - innerHeight * 0.35);
+    const fundo = innerHeight - (parseFloat(raiz.style.getPropertyValue('--altura-nav')) || 0) - alturaBarraBase();
+    if (r.bottom > fundo - 20 || r.top < alturaTopo() + 8) {
+      scrollBy(0, r.top - (alturaTopo() + (fundo - alturaTopo()) * 0.3));
     }
-    at.item.bloco.focus({ preventScroll: true });
+    // Quem usa Anterior e Próxima continua no botão; quem vem dos resultados vai para o trecho.
+    if (botao && botao.isConnected) botao.focus({ preventScroll: true });
+    else at.item.bloco.focus({ preventScroll: true });
   }
   function limparBusca() {
     busca = { termo: '', achados: [], atual: -1 };
     realcarBusca();
     $$('.alvo-busca').forEach((el) => el.classList.remove('alvo-busca'));
+    devolverNavegador();
     $('[data-navegador]').hidden = true;
     regra0();
   }
@@ -836,8 +902,8 @@
     const b = e.target.closest('[data-nav]');
     if (!b) return;
     const acao = b.dataset.nav;
-    if (acao === 'proxima') irParaOcorrencia(busca.atual + 1);
-    if (acao === 'anterior') irParaOcorrencia(busca.atual - 1);
+    if (acao === 'proxima') irParaOcorrencia(busca.atual + 1, true);
+    if (acao === 'anterior') irParaOcorrencia(busca.atual - 1, true);
     if (acao === 'limpar') {
       const bloco = busca.achados[busca.atual] && busca.achados[busca.atual].item.bloco;
       limparBusca();
@@ -849,12 +915,12 @@
       history.pushState(null, '', destino);
       irPara(destino);
     }
-    if (acao === 'todos') $('[data-navegador]').hidden = true;
   });
   // A barra da busca some quando a pessoa sai do livro para outra página do protótipo.
   addEventListener('hashchange', () => {
     const nav = $('[data-navegador]');
     if (nav && !nav.hidden && paginaAtual && !paginaAtual.classList.contains('pagina-capitulo')) {
+      devolverNavegador();
       nav.hidden = true;
       regra0();
     }

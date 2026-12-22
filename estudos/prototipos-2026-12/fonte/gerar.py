@@ -287,10 +287,9 @@ def navegador_busca_html():
 <p class="nav-busca-estado" role="status" data-nav-estado></p>
 <div class="nav-busca-botoes">
 <button type="button" class="botao" data-nav="anterior">{IC["anterior"]}<span>Anterior</span></button>
-<button type="button" class="botao" data-nav="proxima"><span>Próxima</span>{IC["proximo"]}</button>
-<a class="botao" href="#busca" data-nav="todos">{IC["busca"]}<span>Ver todos os resultados</span></a>
-<button type="button" class="botao" data-nav="voltar">{IC["voltar"]}<span>Voltar para onde eu estava</span></button>
-<button type="button" class="botao" data-nav="limpar">{IC["fechar"]}<span>Tirar destaque</span></button>
+<button type="button" class="botao" data-nav="proxima">{IC["proximo"]}<span>Próxima</span></button>
+<button type="button" class="botao" data-nav="voltar">{IC["voltar"]}<span>Voltar<span class="vh"> para onde eu estava</span></span></button>
+<button type="button" class="botao" data-nav="limpar">{IC["fechar"]}<span>Fechar<span class="vh"> e tirar o destaque</span></span></button>
 </div>
 </div>"""
 
@@ -334,6 +333,10 @@ def c1():
 
 def boas_vindas_dialogo(passos_extra):
     total = 3 if passos_extra else 2
+    # Candidato 1: o sumário nunca abre sozinho; o tour só o oferece.
+    sumario_opcao = "" if passos_extra else (
+        "<p>O livro abre direto no texto. O sumário fica fechado até você pedir: se quiser, veja agora.</p>"
+        f'<p><button type="button" class="botao" data-bv-sumario>{IC["sumario"]}<span>Ver o sumário</span></button></p>')
     passo3 = ""
     if passos_extra:
         passo3 = f"""<div data-passo="3" hidden>
@@ -362,6 +365,7 @@ do texto e fecha sozinho quando você escolhe um capítulo.</p>
 <li>{IC["ajustes"]}<span><strong>Ajustes</strong>: tamanho, fonte, espaços e cores. Tem o botão Voltar ao padrão.</span></li>
 <li>{IC["ouvir"]}<span><strong>Ouvir</strong>: no início de cada capítulo. Só começa quando você apertar.</span></li>
 </ul>
+{sumario_opcao}
 <p>Quando você voltar, o livro oferece continuar de onde parou. Para ver estas boas-vindas de novo, use
 <strong>Ajustes</strong> e depois <strong>Rever as boas-vindas</strong>.</p>
 </div>
@@ -483,6 +487,7 @@ def pagina_candidato(n):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <title>{esc(titulo)}</title>
 <meta name="claude:search" content="Protótipo do Livro Digital Acessível, candidato {n}: {esc(info['nome'])}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -526,6 +531,7 @@ def hub():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <title>Livro Digital Acessível – três protótipos candidatos</title>
 <meta name="claude:search" content="Protótipos navegáveis do Livro Digital Acessível: três candidatos para teste com pessoas">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -541,20 +547,22 @@ def hub():
 <p>Os três protótipos têm o mesmo livro de exemplo, as mesmas regras de texto e os mesmos recursos. O que muda é
 <strong>como a pessoa chega às ferramentas</strong>: sumário, busca e ajustes. É isso que os testes com pessoas devem
 comparar.</p>
+<p><strong>Situação em 22/12/2026:</strong> o candidato 1 foi escolhido como base e é o que segue em desenvolvimento.
+Os outros dois ficam aqui para comparação.</p>
 <h2>Abrir um protótipo</h2>
 <ul class="cartoes">{"".join(cards)}</ul>
 
 <h2>O que os três têm em comum</h2>
 <ul>
 <li><strong>Texto no padrão da WCAG 2.2, sem ninguém precisar ajustar:</strong> letra de 18 px, espaço entre linhas de
-1,6, espaço maior entre parágrafos, até cerca de 66 caracteres por linha no computador, alinhado à esquerda e
-contraste de pelo menos 7:1. No celular, a linha usa a largura da tela.</li>
+1,6, espaço maior entre parágrafos, em média 66 caracteres por linha (nunca mais de 80), alinhado à esquerda e
+contraste de pelo menos 7:1. No celular em pé, a linha usa a largura da tela.</li>
 <li><strong>Ajustes:</strong> tamanho de 100% a 200%, três fontes (Atkinson Hyperlegible, Arial e Literata), espaço
 entre linhas e entre letras e palavras, cores (igual ao aparelho, claro, escuro profundo e alto contraste) e
 <strong>Voltar ao padrão</strong>, com opção de desfazer. Em <strong>Mais ajustes</strong>, texto justificado com
 hifenização, para teste. Não há mais o botão que juntava animações e cores.</li>
-<li><strong>A interface se reorganiza com o texto:</strong> com letra grande, o computador passa a usar o arranjo do
-celular, sem rolagem lateral.</li>
+<li><strong>Celular, tablet e computador, em pé ou deitado:</strong> o arranjo muda com a largura, a altura e o tamanho
+da letra, sem rolagem lateral. Ao girar o aparelho, o trecho que a pessoa lia continua na tela.</li>
 <li><strong>Regra 0:</strong> barras fixas só ficam fixas enquanto ocupam até 25% da altura da tela. A linha fina de
 progresso abaixo do topo continua.</li>
 <li><strong>Ouvir:</strong> um tocador no início de cada capítulo. Só começa quando a pessoa aperta, realça a frase e a
