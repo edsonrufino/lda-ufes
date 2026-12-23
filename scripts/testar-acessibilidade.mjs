@@ -261,6 +261,81 @@ async function testarLeituraEGlossario(navegador) {
   return r;
 }
 
+/** VLibras de mentira: mesmo protocolo do oficial (abre pelo VLibrasWidget.open, traduz cliques no <body>). */
+const VLIBRAS_FALSO = `(() => {
+  const w = window.VLibrasWidget = Object.assign({ path: "" }, window.VLibrasWidget);
+  window.__traduzidos = [];
+  let raiz;
+  w.open = () => {
+    if (!raiz) {
+      raiz = document.createElement("div");
+      raiz.id = "vlibras-app-root";
+      raiz.attachShadow({ mode: "open" }).innerHTML = '<button aria-label="Fechar">x</button>';
+      document.body.append(raiz);
+      document.body.addEventListener("click", (e) => {
+        if (e.__vlibrasSyntheticClick || raiz.dataset.active !== "true" || raiz.contains(e.target)) return;
+        e.preventDefault(); e.stopPropagation();
+        window.__traduzidos.push(getSelection().toString().trim() || e.target.innerText);
+      }, true);
+      setTimeout(() => { window.vlibras = { config: { baseUrl: "x" }, stop() {}, translateAndPlay: (t) => window.__traduzidos.push(t) }; }, 100);
+    }
+    raiz.dataset.active = "true";
+  };
+})();`;
+
+async function testarLibras(navegador) {
+  const r = relatorio("6b. Glossário em Libras (VLibras)");
+  const p = await novaPagina(navegador, TELAS[0]);
+  let noAr = false;
+  let pedidos = 0;
+  await p.route(/vlibras\.gov\.br/, (rota) => {
+    pedidos++;
+    return noAr ? rota.fulfill({ contentType: "text/javascript", body: VLIBRAS_FALSO }) : rota.abort();
+  });
+  await ir(p, "/guia-de-recursos/");
+  const termo = p.locator(".termo").first();
+  const nome = (await termo.textContent()).trim();
+  const abrir = async () => {
+    await termo.focus();
+    await p.keyboard.press("Enter");
+    await p.locator(".glossario:popover-open [data-libras]").focus();
+    await p.keyboard.press("Enter");
+  };
+  await termo.click();
+  r.ok(pedidos === 0, "nada é pedido ao VLibras antes de apertar o botão");
+  await p.keyboard.press("Escape");
+  await abrir();
+  const aviso = p.locator(".glossario:popover-open [data-libras-aviso]");
+  await aviso.getByText("Não foi possível").waitFor({ timeout: 3000 }).catch(() => {});
+  r.ok((await aviso.textContent()).includes("Não foi possível"), "sem conexão, o erro aparece na caixa do termo");
+  await axe(p, "glossário com erro do VLibras", r);
+  await p.keyboard.press("Escape");
+
+  noAr = true;
+  await abrir();
+  await p.waitForFunction(() => window.__traduzidos?.length, null, { timeout: 5000 }).catch(() => {});
+  r.ok((await p.evaluate(() => window.__traduzidos?.join("|"))) === nome, `só o termo vai para a tradução: "${nome}"`);
+  r.ok(await p.evaluate(() => document.activeElement.id === "vlibras-app-root"), "o foco vai para o painel do VLibras");
+  await p.locator("main h1").click();
+  await p.locator(".cabecalho [data-abrir='dlg-sumario']").click();
+  r.ok(await p.locator("#dlg-sumario").isVisible(), "com o painel aberto, os botões do livro continuam funcionando");
+  await p.keyboard.press("Escape");
+  r.ok((await p.evaluate(() => window.__traduzidos.length)) === 1, "clicar no texto não traduz");
+  await p.locator("main h1").selectText();
+  await p.locator("main h1").dispatchEvent("click");
+  r.ok((await p.evaluate(() => window.__traduzidos.length)) === 2, "um trecho selecionado é traduzido");
+  await p.evaluate(() => {
+    getSelection().removeAllRanges();
+    document.querySelector("#vlibras-app-root").shadowRoot.querySelector("button").focus();
+  });
+  await p.keyboard.press("Escape");
+  await p.waitForTimeout(100);
+  r.ok(await p.evaluate(() => document.querySelector("#vlibras-app-root").dataset.active === "false"), "Esc fecha o painel");
+  r.ok(await termo.evaluate((el) => el === document.activeElement), "ao fechar, o foco volta para a palavra");
+  await p.context().close();
+  return r;
+}
+
 async function testarTelas(navegador) {
   const casos = [
     { nome: "320×568 ampliado", tela: { width: 320, height: 568 }, ajustes: AMPLIADO },
@@ -388,7 +463,7 @@ async function main() {
   try {
     // CHROMIUM_PATH: use um Chromium já instalado em vez do baixado por "npx playwright install"
     const navegador = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
-    const partes = [testarAxe, testarAjustes, testarSumario, testarBoasVindas, testarBusca, testarLeituraEGlossario, testarTelas, testarEstrutura];
+    const partes = [testarAxe, testarAjustes, testarSumario, testarBoasVindas, testarBusca, testarLeituraEGlossario, testarLibras, testarTelas, testarEstrutura];
     const resultados = await Promise.all(
       partes.map((parte) =>
         parte(navegador).catch((e) => {

@@ -84,4 +84,5 @@ Testes automáticos não substituem pessoas e tecnologias assistivas reais. Ante
 3. **Ampliação de 400%** e lupa do sistema.
 4. **Controle por voz** (Voice Control, Voice Access): nomes visíveis batem com os nomes acessíveis.
 5. **Voz e hifenização:** a voz em português e a quebra de palavras mudam de um aparelho para outro.
-6. **Conteúdo real:** a qualidade do texto alternativo e das descrições só pode ser avaliada por pessoas.
+6. **VLibras:** a qualidade da tradução dos termos, com pessoas surdas; o painel no celular e com leitor de tela. O painel é do governo federal e não segue os ajustes de letra e cores do livro.
+7. **Conteúdo real:** a qualidade do texto alternativo e das descrições só pode ser avaliada por pessoas.

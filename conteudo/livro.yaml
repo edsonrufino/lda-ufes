@@ -38,8 +38,10 @@ licenca:
   nome: GNU General Public License v3
   url: https://www.gnu.org/licenses/gpl-3.0.html
 
-# Resumo dos recursos de acessibilidade, em linguagem simples.
 acessibilidade:
+  # Mostra o botão "Ver em Libras" (VLibras) nas palavras do glossário. Para tirar, escreva false.
+  vlibras: true
+  # Resumo dos recursos de acessibilidade, em linguagem simples.
   resumo: >
     Este livro pode ser lido com leitor de tela e navegado pelo teclado. Todas as imagens
     têm texto alternativo, e gráficos e diagramas têm descrição detalhada. As equações

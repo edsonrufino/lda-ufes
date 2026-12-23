@@ -199,6 +199,8 @@ Para que uma expressão não seja quebrada no fim da linha, como "NBR 9050", use
 
 Se a palavra não estiver no glossário, ela fica como texto comum e aparece um aviso. Marque cada termo só na primeira vez que ele surgir no capítulo.
 
+A caixa da explicação tem o botão **Ver em Libras**. Ele abre o VLibras, serviço do governo federal, e traduz o termo. A tradução é automática: confira o resultado com uma pessoa que saiba Libras, principalmente em termos técnicos. Para tirar o botão do livro, escreva `vlibras: false` em `acessibilidade`, no arquivo `conteudo/livro.yaml`.
+
 ## 6. Como colocar imagens
 
 1. Copie a imagem para a pasta `conteudo/imagens`.

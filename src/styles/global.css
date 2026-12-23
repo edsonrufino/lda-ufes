@@ -379,6 +379,10 @@ html[data-porte="pequeno"] :is(.janela, .gaveta) { padding-inline: 1rem; }
 }
 .glossario::backdrop { background: rgb(0 0 0 / 0.25); }
 .glossario-termo { margin: 0 0 0.4em; font-size: 1.3rem; }
+.glossario-acoes { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.glossario [role="status"]:empty { margin: 0; }
+/* A entrada do VLibras é o botão "Ver em Libras"; o botão flutuante dele cobriria o texto */
+#vlibras-access-wrapper { display: none; }
 
 /* ------------------------------------------------------------ busca */
 .busca-form label { display: block; font-weight: 700; margin-bottom: 0.3rem; }

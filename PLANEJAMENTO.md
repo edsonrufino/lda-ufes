@@ -69,7 +69,8 @@ Um modelo aberto para produzir **livros digitais acessíveis** na SEAD/UFES, em 
 | D30 | 22/12/2026 | O livro se adapta a **celular e tablet, em pé e deitados**. O arranjo depende da largura, da altura e do tamanho da letra. Ao girar o aparelho, o trecho lido continua na tela. A regra 0 (D12) passa a valer para a **soma** das barras fixas; se o navegador da busca não couber, ele vai para o texto, logo depois do trecho encontrado. | WCAG 1.3.4, 1.4.8, 1.4.10, 1.4.12 e 2.4.11. As medições mostraram linhas de 96 caracteres, barra da busca fora da tela em celulares e rolagem lateral com letra a 200%. |
 | D31 | 22/12/2026 | Os protótipos para teste serão publicados no **Cloudflare Pages**, com pedido aos buscadores para não os listar. A publicação oficial dos livros continua com a STI (D8). | Endereço aberto para testar em aparelhos reais, sem misturar com os livros publicados. |
 | D32 | 23/12/2026 | O design do **candidato 1 é levado ao modelo** numa cópia das etapas (branch `modelo-v2`), sem consolidar os pull requests anteriores. O CSS passa a ser simples, sem Tailwind. | A coordenação testou o protótipo e quer publicar o modelo ajustado. Usar o CSS já testado evita diferenças entre protótipo e livro. |
-| D33 | 23/12/2026 | **Glossário** em `conteudo/glossario.yaml`, marcado no texto com `:termo[...]`. O VLibras (D20) fica para depois. | É o que o protótipo mostrava. A integração com o VLibras depende de um serviço externo e precisa de teste próprio. |
+| D33 | 23/12/2026 | **Glossário** em `conteudo/glossario.yaml`, marcado no texto com `:termo[...]`. | É o que o protótipo mostrava. |
+| D34 | 23/12/2026 | **VLibras oficial no glossário** (aplica D20): botão "Ver em Libras" em cada termo. Só carrega depois do clique; com o painel aberto, traduz apenas o termo pedido ou o trecho selecionado. Pode ser desligado no `livro.yaml`. | O comportamento padrão do VLibras traduz qualquer clique e bloqueia links e botões da página. São cerca de 20 MB, por isso não carrega sozinho. |
 
 ### Regras para manter EPUB e PDF possíveis
 
@@ -87,7 +88,7 @@ EPUB 3 e PDF são extras, não prioridade. Para não fechar essa porta:
 | --- | --- | --- |
 | 1 | Testar o importador com capítulos reais do Word e do Google Docs e ajustar | — |
 | 2 | Testes de usabilidade com leitores, com e sem deficiência; transformar os achados em *issues* | [Testes de usabilidade](#testes-de-usabilidade) |
-| 3 | Testar com pessoas o modelo com o design novo (D32) e ajustar; integrar o VLibras aos termos do glossário (D20) | [PRIORIDADES-DESIGN.md](PRIORIDADES-DESIGN.md#consolidação-de-dezembro-de-2026) |
+| 3 | Testar com pessoas o modelo com o design novo (D32) e ajustar; avaliar com pessoas surdas a tradução dos termos (D34) | [PRIORIDADES-DESIGN.md](PRIORIDADES-DESIGN.md#consolidação-de-dezembro-de-2026) |
 | 4 | Testes manuais com leitores de tela (NVDA, VoiceOver, TalkBack) | [ACESSIBILIDADE.md](ACESSIBILIDADE.md#o-que-ainda-precisa-de-teste-manual) |
 | 5 | Declaração de acessibilidade do livro (página gerada a partir do `livro.yaml`) | — |
 | 6 | Separar o modelo dos livros: cada livro num repositório criado a partir do modelo, com uma forma simples de receber atualizações | — |

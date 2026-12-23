@@ -126,8 +126,10 @@ const livro = defineCollection({
       .object({
         /** Texto que descreve, em linguagem simples, os recursos de acessibilidade do livro. */
         resumo: z.string().optional(),
+        /** Mostra "Ver em Libras" (VLibras) nas palavras do glossário. */
+        vlibras: z.boolean({ error: "Em acessibilidade.vlibras, escreva true ou false." }).default(true),
       })
-      .default({}),
+      .prefault({}),
 
     fichaCatalografica: z
       .object({

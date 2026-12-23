@@ -2,6 +2,9 @@
 /** Caixas de explicação dos termos (:termo[...]). Popover nativo: fecha com Esc ou ao clicar fora. */
 import Icone from "../ui/Icone.astro";
 import { lerGlossario } from "../../lib/glossario.mjs";
+import { obterLivro } from "../../lib/livro";
+
+const { vlibras } = (await obterLivro()).acessibilidade;
 ---
 
 {
@@ -9,9 +12,29 @@ import { lerGlossario } from "../../lib/glossario.mjs";
     <div popover id={v.id} class="glossario" role="dialog" aria-labelledby={`${v.id}-t`}>
       <h2 id={`${v.id}-t`} class="glossario-termo">{v.termo}</h2>
       <p>{v.definicao}</p>
-      <button type="button" class="botao" popovertarget={v.id} popovertargetaction="hide">
-        <Icone nome="fechar" /><span>Fechar</span>
-      </button>
+      <div class="glossario-acoes">
+        {vlibras && (
+          <button type="button" class="botao so-com-js" data-libras={v.termo} aria-describedby={`${v.id}-l`}>
+            <Icone nome="libras" /><span>Ver em Libras</span>
+          </button>
+        )}
+        <button type="button" class="botao" popovertarget={v.id} popovertargetaction="hide">
+          <Icone nome="fechar" /><span>Fechar</span>
+        </button>
+      </div>
+      {vlibras && (
+        <>
+          <p class="dica so-com-js" id={`${v.id}-l`}>
+            Abre o VLibras, serviço do governo federal que traduz para Libras com um avatar. Usa a internet: cerca de 20 MB na primeira vez.
+          </p>
+          <p role="status" data-libras-aviso></p>
+        </>
+      )}
     </div>
   ))
 }
+{vlibras && (
+  <script>
+    import "../../scripts/vlibras.js";
+  </script>
+)}
