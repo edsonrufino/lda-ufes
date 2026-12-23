@@ -2,49 +2,34 @@
 import Base from "../layouts/Base.astro";
 import Cabecalho from "../components/layout/Cabecalho.astro";
 import Rodape from "../components/layout/Rodape.astro";
-import BotaoTopo from "../components/layout/BotaoTopo.astro";
+import Icone from "../components/ui/Icone.astro";
 import { url } from "../lib/url";
 ---
 
-<Base titulo="Busca">
-  <Cabecalho titulo="Busque em todo o livro" subtitulo="Livro Digital" busca={false} progresso={false} />
-  <main id="conteudo" tabindex="-1" class="relative mx-auto mt-[calc(var(--lda-altura-cabecalho)+2rem)] min-h-[80dvh] max-w-7xl px-5 py-5 focus:outline-none lg:py-16">
-    <div class="mx-auto flex w-full max-w-4xl flex-col gap-12">
-      <h1 class="sr-only" tabindex="-1">Busca no livro</h1>
-      <form role="search" aria-label="Buscar no livro" method="get" data-form-busca>
-        <label for="campo-busca" class="mb-2 block font-bold">Buscar no livro</label>
-        <input
-          id="campo-busca"
-          name="q"
-          type="search"
-          autocomplete="off"
-          aria-describedby="busca-ajuda"
-          class="focus-visible:outline-secondary min-h-12 w-full rounded-lg border-2 border-slate-500 bg-transparent p-4"
-        />
-        <p id="busca-ajuda" class="mt-2 text-sm">Os resultados aparecem enquanto você digita.</p>
+<Base titulo="Buscar no livro">
+  <Cabecalho buscaAtual />
+  <main id="conteudo" tabindex="-1">
+    <div class="texto">
+      <h1 tabindex="-1">Buscar no livro</h1>
+      <form class="busca-form" role="search" aria-label="Busca no livro" method="get" data-form-busca
+        data-indice={url("indice-busca.json")} data-base={url()}>
+        <label for="busca-campo">O que você procura?</label>
+        <div class="busca-linha">
+          <input id="busca-campo" type="search" name="q" autocomplete="off" spellcheck="false" />
+          <button type="submit" class="botao botao-primario"><Icone nome="busca" /><span>Buscar</span></button>
+        </div>
+        <p class="dica">Pode digitar sem acento. Se a palavra estiver escrita de outro jeito, o livro procura a forma mais parecida.</p>
       </form>
-
-      <div>
-        <p role="status" aria-live="polite" aria-atomic="true" data-status-busca class="text-base md:text-lg"></p>
-        <ol data-resultados class="mt-10 space-y-4 md:mt-14 lg:mt-16 lg:space-y-6"></ol>
-        <noscript><p>A busca precisa de JavaScript ativado. Use o sumário para navegar pelo livro.</p></noscript>
-      </div>
+      <p class="busca-estado" role="status" data-busca-estado></p>
+      <div class="busca-sugestoes" data-busca-sugestoes></div>
+      <ol class="busca-resultados" data-busca-resultados></ol>
+      <noscript><p>A busca precisa de JavaScript. Use o sumário para navegar pelo livro.</p></noscript>
+      <p data-voltar-leitura hidden><a class="botao" href={url()}><Icone nome="voltar" /><span>Voltar para onde eu estava</span></a></p>
     </div>
   </main>
   <Rodape />
-  <BotaoTopo />
-  <template data-modelo-resultado>
-    <li class="flex flex-col gap-2 border-b-2 border-slate-300 pb-8">
-      <h2 class="text-primary text-2xl font-bold"><a data-link class="hover:underline"></a></h2>
-      <p data-trecho class="mt-2 px-6 text-sm md:text-base lg:text-lg"></p>
-    </li>
-  </template>
 </Base>
 
-<script define:vars={{ indice: url("indice-busca.json"), raiz: url() }}>
-  window.__LDA_BUSCA__ = { indice, raiz };
-</script>
 <script>
-  import { iniciarBusca } from "../scripts/busca";
-  iniciarBusca();
+  import "../scripts/busca.js";
 </script>

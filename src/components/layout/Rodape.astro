@@ -4,6 +4,4 @@ const livro = await obterLivro();
 const texto = livro.rodape ?? `${new Date().getFullYear()} ${livro.titulo}.`;
 ---
 
-<footer class="bg-primary text-on-primary superficie-primaria flex justify-center p-4">
-  <p class="text-center text-sm">{texto}</p>
-</footer>
+<footer class="rodape"><p>{texto}</p></footer>

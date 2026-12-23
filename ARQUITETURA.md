@@ -26,10 +26,10 @@ O LDA é um site estático gerado pelo [Astro](https://astro.build). Na geraçã
 | `src/lib/` | Leitura do livro (ordem, partes, seções), imagens, endereços | Quem mantém o modelo |
 | `src/plugins/` | Conversão do Markdown: blocos `:::`, numeração, avisos, âncoras, referências | Quem mantém o modelo |
 | `src/pages/` | As páginas do site: início, capítulo, busca, 404, índice da busca | Quem mantém o modelo |
-| `src/layouts/Base.astro` | A moldura de todas as páginas: `<head>`, metadados, cabeçalho, rodapé, painel de ajustes | Quem mantém o modelo |
-| `src/components/` | Peças da interface, agrupadas por área (`ajustes`, `inicio`, `layout`, `tutorial`, `ui`) | Quem mantém o modelo |
-| `src/scripts/` | JavaScript do navegador: busca, foco em âncoras, preferências | Quem mantém o modelo |
-| `src/styles/` | CSS global (Tailwind v4), temas e estilos do texto (`.prosa`) | Quem mantém o modelo |
+| `src/layouts/Base.astro` | A moldura de todas as páginas: `<head>`, metadados, sumário, ajustes e boas-vindas | Quem mantém o modelo |
+| `src/components/` | Peças da interface, agrupadas por área (`layout`, `leitura`, `inicio`, `ui`) | Quem mantém o modelo |
+| `src/scripts/` | JavaScript do navegador: leitura (ajustes, sumário, voz, posição) e busca | Quem mantém o modelo |
+| `src/styles/` | CSS global, sem framework: temas, tipografia, blocos do texto e componentes | Quem mantém o modelo |
 | `src/citacao/` | Estilo ABNT e idioma das citações (CSL, licença CC BY-SA 3.0) | Raramente |
 | `scripts/` | Importador e teste de acessibilidade (Node.js) | Quem mantém o modelo |
 | `.github/workflows/` | Testes automáticos, prévia no Pages e pacote de cada versão | Quem mantém o modelo |
@@ -66,29 +66,44 @@ A **numeração** precisa conhecer o livro inteiro (para `@fig-` apontar para ou
 ### Como acrescentar um novo tipo de bloco
 
 1. Em `src/plugins/remark-diretivas.mjs`, inclua o nome em `BLOCOS` e escreva a transformação, seguindo os blocos que já existem. Use elementos HTML com significado (`aside`, `section`, `figure`) e, se precisar de ARIA, siga o [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/).
-2. Em `src/styles/global.css`, crie o estilo dentro de `.prosa`, com contraste conferido nos quatro temas.
+2. Em `src/styles/global.css`, crie o estilo, com contraste conferido nos temas claro, escuro e de alto contraste.
 3. Mostre o bloco em `conteudo/capitulos/guia-de-recursos.md` (o teste de acessibilidade abre essa página).
 4. Documente no [AUTORIA.md](AUTORIA.md), seção 9.
 5. Se o autor puder marcá-lo no Word, acrescente o marcador em `MARCADORES` (`scripts/importar.mjs`) e no guia [para autores](para-autores/como-preparar-seu-texto.md).
 
 ## Páginas e interface
 
-- `src/pages/index.astro`: início (banner, apresentação, sumário, ficha catalográfica).
-- `src/pages/[capitulo].astro`: uma página por capítulo, com sumário lateral, navegação anterior/próximo e as seções.
-- `src/pages/pesquisa.astro` + `src/scripts/busca.ts`: busca no navegador, a partir de `indice-busca.json` (gerado por `src/pages/indice-busca.json.ts`).
-- `src/layouts/Base.astro`: título da aba, idioma, link "Pular para o conteúdo", metadados (incluindo JSON-LD de livro com propriedades de acessibilidade) e o script que aplica tema e tamanho de fonte **antes** da primeira pintura.
-- `src/scripts/preferencias.ts`: ajustes de leitura (tema, fonte, espaçamento, animações), guardados no navegador.
-- `src/scripts/navegacao.ts`: ao seguir um link para uma seção, leva o foco ao título de destino.
-- `src/components/layout/Cabecalho.astro`: cabeçalho com a **regra 0**. Ele mede a própria altura e só fica fixo enquanto ocupa até 25% da altura da janela; acima disso, ganha o atributo `data-solto` e rola com a página. Duas variáveis CSS saem daí: `--lda-altura-cabecalho` (espaço reservado no topo, sempre a altura real) e `--lda-cabecalho-fixo` (quanto da janela ele cobre: a altura, ou 0 quando solto). Use a segunda para tudo que precisa ficar visível abaixo dele: `scroll-padding-top`, elementos `sticky` e alturas máximas de painéis.
+- `src/pages/index.astro`: capa, com continuar de onde parou, apresentação, sumário completo e ficha catalográfica.
+- `src/pages/[capitulo].astro`: uma página por capítulo, com o tocador de leitura, o texto, a navegação entre capítulos e o glossário.
+- `src/pages/pesquisa.astro` + `src/scripts/busca.js`: busca no navegador, a partir de `indice-busca.json`. Ignora acentos e sugere a palavra parecida. O resultado abre o capítulo com `?busca=termo`.
+- `src/layouts/Base.astro`: título da aba, idioma, link "Pular para o conteúdo", metadados (incluindo JSON-LD de livro com propriedades de acessibilidade), o sumário, os ajustes, as boas-vindas e o script que aplica os ajustes **antes** da primeira pintura.
+- `src/scripts/leitura.js`: ajustes de leitura, sumário, boas-vindas, leitura em voz alta com realce, continuar de onde parou, termo buscado no texto, foco em âncoras e a regra 0.
+- `src/lib/glossario.mjs`: lê `conteudo/glossario.yaml` para o `:termo[...]` e para as caixas de explicação.
 
-Os componentes interativos (painel de ajustes, sumário móvel, tutorial) usam HTML nativo sempre que possível (`<dialog>`, `<button>`, `<input type="radio">`). Antes de trocar um deles por uma versão "feita à mão", confira se o comportamento de teclado e leitor de tela continua igual.
+### Regra 0 e tamanhos de tela
+
+A barra do alto e o controle do termo buscado só ficam fixos enquanto, somados, ocupam até 25% da altura da janela. Acima disso, ganham a classe `solto` e rolam com a página; o controle da busca vai para o texto, logo depois do trecho encontrado. As variáveis CSS `--altura-topo` e `--altura-nav` guardam quanto da janela está coberto.
+
+O arranjo não depende só de pixels. `leitura.js` mede a largura em "letras" (considerando o tamanho escolhido) e marca o `<html>` com `data-largura`, `data-porte` e `data-altura`. Assim, com letra grande, o computador se reorganiza como um celular.
+
+### O que fica guardado no aparelho
+
+| Chave | Onde | Conteúdo |
+| --- | --- | --- |
+| `lda:ajustes` | `localStorage` | tamanho, fonte, espaçamentos, cores e alinhamento; vale para todos os livros do mesmo endereço |
+| `lda:estado:<pasta>` | `localStorage` | se as boas-vindas já foram vistas, onde a leitura parou, voz e velocidade |
+| `lda:antes:<pasta>` | `sessionStorage` | de onde a pessoa saiu, para "Voltar para onde eu estava" |
+
+Nada disso é enviado a um servidor.
+
+Os componentes interativos usam HTML nativo sempre que possível (`<dialog>`, `popover`, `<button>`, `<input type="radio">`). Antes de trocar um deles por uma versão "feita à mão", confira se o comportamento de teclado e leitor de tela continua igual.
 
 ## Testes
 
 | O quê | Onde | Quando roda |
 | --- | --- | --- |
 | Tipos do código | `npm run check` | Em cada envio e pull request |
-| Acessibilidade: axe-core (WCAG 2.0 a 2.2, A e AA) em 6 páginas × 4 temas × 2 telas; teclado, foco, Esc, reflow em 320 px, cabeçalho fixo (regra 0), busca; links e âncoras | `scripts/testar-acessibilidade.mjs` (`npm run test:a11y`) | Em cada envio e pull request, e antes de gerar o pacote de uma versão |
+| Acessibilidade: axe-core (WCAG 2.0 a 2.2, A e AA) em 7 páginas × 3 temas × 2 telas; teclado e foco; ajustes, sumário, boas-vindas, busca, voz e glossário; 6 tamanhos de tela com letra até 200%; regra 0; uso sem JavaScript; links e âncoras | `scripts/testar-acessibilidade.mjs` (`npm run test:a11y`) | Em cada envio e pull request, e antes de gerar o pacote de uma versão |
 | Avisos do conteúdo em modo estrito | `LDA_ESTRITO=1` | Junto com o teste de acessibilidade |
 | Importador | documento `para-autores/exemplo-de-capitulo.docx` | Em cada envio e pull request |
 
@@ -105,7 +120,7 @@ Os testes automáticos pegam boa parte dos problemas, mas não todos. Leitores d
 | Pacote | Para quê |
 | --- | --- |
 | `astro`, `@astrojs/mdx` | Geração do site e suporte a `.mdx` |
-| `tailwindcss`, `@tailwindcss/vite` | Estilos |
+| `@fontsource/literata` | Uma das três fontes de leitura |
 | `remark-directive`, `remark-math`, `rehype-katex` | Blocos `:::` e equações |
 | `rehype-citation` | Citações e referências (CSL) |
 | `github-slugger` | Âncoras dos títulos |

@@ -4,9 +4,10 @@ import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import Cabecalho from "../components/layout/Cabecalho.astro";
 import Rodape from "../components/layout/Rodape.astro";
-import Sumario from "../components/layout/Sumario.astro";
-import SumarioMovel from "../components/layout/SumarioMovel.astro";
 import NavegacaoCapitulos from "../components/layout/NavegacaoCapitulos.astro";
+import Tocador from "../components/leitura/Tocador.astro";
+import Glossario from "../components/leitura/Glossario.astro";
+import NavegadorBusca from "../components/leitura/NavegadorBusca.astro";
 import { obterSumario, type ItemSumario } from "../lib/livro";
 import { resolverImagem } from "../lib/imagens";
 
@@ -19,41 +20,24 @@ const { item } = Astro.props as { item: ItemSumario };
 const { data } = item.entrada;
 const { Content } = await render(item.entrada);
 const capa = data.capa ? resolverImagem(data.capa) : undefined;
-const rotulo = item.numero !== undefined ? `Capítulo ${item.numero}` : "Página";
 ---
 
-<Base titulo={data.titulo} descricao={data.subtitulo}>
-  <Cabecalho titulo={data.titulo} subtitulo={data.subtitulo ?? rotulo} />
-  <div class="mt-[var(--lda-altura-cabecalho)]">
-    {
-      capa ? (
-        <Image
-          src={capa}
-          alt={data.capaAlt ?? ""}
-          class="h-full max-h-48 w-full object-cover md:max-h-64 lg:max-h-96 xl:max-h-120"
-          widths={[640, 1280, 1920]}
-          sizes="100vw"
-        />
-      ) : (
-        <div class="from-primary to-primary/50 h-48 w-full bg-gradient-to-b md:h-64 lg:h-96 xl:h-120" aria-hidden="true" />
-      )
-    }
-  </div>
-  <div class="relative mx-auto flex max-w-7xl flex-col justify-between gap-8 py-5 lg:flex-row lg:py-16">
-    <main id="conteudo" tabindex="-1" class="min-h-[80dvh] w-full max-w-3xl flex-1 px-5 py-5 focus:outline-none">
-      <article class="prosa">
-        <header class="mb-6">
-          <h1 tabindex="-1" class="text-primary mb-4 text-2xl font-bold md:text-3xl lg:text-4xl">
-            {item.numero !== undefined && <span class="sr-only">{rotulo}: </span>}{data.titulo}
-          </h1>
-          {data.subtitulo && <p class="text-primary text-lg font-semibold md:text-xl lg:text-2xl">{data.subtitulo}</p>}
-        </header>
+<Base titulo={data.titulo} descricao={data.subtitulo} capitulo={item.id}>
+  <Cabecalho progresso />
+  <main id="conteudo" tabindex="-1">
+    {capa && <Image src={capa} alt={data.capaAlt ?? ""} class="capa-imagem" widths={[640, 1280, 1920]} sizes="100vw" />}
+    <article class="texto capitulo">
+      {item.numero !== undefined && <p class="cap-rotulo">Capítulo {item.numero}</p>}
+      <div data-artigo>
+        <h1 tabindex="-1">{data.titulo}</h1>
+        {data.subtitulo && <p class="cap-subtitulo">{data.subtitulo}</p>}
+        <Tocador />
         <Content />
-      </article>
+      </div>
       <NavegacaoCapitulos atual={item.id} />
-    </main>
-    <Sumario atual={item.id} />
-  </div>
+    </article>
+  </main>
+  <NavegadorBusca />
+  <Glossario />
   <Rodape />
-  <SumarioMovel atual={item.id} />
 </Base>

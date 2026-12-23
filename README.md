@@ -2,7 +2,7 @@
 
 O LDA é um modelo para criar livros digitais acessíveis. Você escreve o texto, e o modelo cuida da aparência, da navegação e da acessibilidade.
 
-O livro pronto é um site. Ele funciona no computador e no celular. O leitor pode aumentar a letra, mudar as cores e usar leitor de tela.
+O livro pronto é um site. Ele funciona no computador, no tablet e no celular. O leitor pode aumentar a letra, mudar a fonte e as cores, ouvir o capítulo em voz alta, buscar palavras, continuar de onde parou e usar leitor de tela.
 
 ## Quem fez
 
@@ -55,6 +55,7 @@ Para escrever o livro, você só mexe na pasta `conteudo`.
 | `conteudo/capitulos/` | Um arquivo para cada capítulo, em Markdown (`.md`) | Sim |
 | `conteudo/imagens/` | Figuras e capa | Sim |
 | `conteudo/referencias.bib` | Referências bibliográficas, para as citações | Sim |
+| `conteudo/glossario.yaml` | Palavras explicadas no próprio texto | Sim |
 | `src/` | Aparência e funcionamento do livro | Não |
 | `para-autores/` | Guia e documento de exemplo para quem escreve no Word ou no Google Docs | Para enviar aos autores |
 | `scripts/` | Importador de textos e teste automático de acessibilidade | Não |
@@ -113,7 +114,7 @@ Esta parte é para quem vai mudar o visual ou o funcionamento do modelo.
 
 ### Tecnologias
 
-O modelo usa o [Astro](https://astro.build), que gera um site estático: cada capítulo vira uma página HTML pronta. O visual usa Tailwind CSS. As equações usam KaTeX e são entregues em MathML. Os capítulos são escritos em Markdown, com blocos `:::` para notas, figuras, tabelas e outros recursos (`src/plugins/remark-diretivas.mjs`). Arquivos `.mdx` continuam aceitos para casos excepcionais. Figuras, tabelas e equações são numeradas na conversão (`src/plugins/numeracao.mjs`). O importador (`scripts/importar.mjs`) converte `.docx` com o Pandoc e ajusta o resultado com o unified/remark. As citações usam o rehype-citation com o estilo ABNT da Citation Style Language (`src/citacao/`, licença CC BY-SA 3.0).
+O modelo usa o [Astro](https://astro.build), que gera um site estático: cada capítulo vira uma página HTML pronta. O visual usa CSS simples (`src/styles/global.css`). As equações usam KaTeX e são entregues em MathML. Os capítulos são escritos em Markdown, com blocos `:::` para notas, figuras, tabelas e outros recursos (`src/plugins/remark-diretivas.mjs`). Arquivos `.mdx` continuam aceitos para casos excepcionais. Figuras, tabelas e equações são numeradas na conversão (`src/plugins/numeracao.mjs`). O importador (`scripts/importar.mjs`) converte `.docx` com o Pandoc e ajusta o resultado com o unified/remark. As citações usam o rehype-citation com o estilo ABNT da Citation Style Language (`src/citacao/`, licença CC BY-SA 3.0).
 
 ### Comandos
 
@@ -129,11 +130,11 @@ O modelo usa o [Astro](https://astro.build), que gera um site estático: cada ca
 
 O comando `npm run test:a11y` abre o livro num navegador e verifica:
 
-- todas as páginas com o [axe-core](https://github.com/dequelabs/axe-core), nos quatro temas (claro, escuro, creme e sem cores), no computador e no celular;
-- o painel de ajustes, o sumário do celular, a busca e o tutorial, usando só o teclado;
-- se o texto cabe numa tela de 320 pixels com letra de 32 pixels e espaçamentos no máximo;
-- se o cabeçalho fixo nunca cobre mais de um quarto da janela, com letra grande, celular deitado ou zoom de 400%;
-- se cada página tem título próprio, se não há identificadores repetidos e se a busca aceita caracteres especiais;
+- todas as páginas com o [axe-core](https://github.com/dequelabs/axe-core), nos temas claro, escuro e de alto contraste, no computador e no celular;
+- os ajustes, o sumário, as boas-vindas, a busca, a leitura em voz alta e o glossário, usando também só o teclado;
+- se nada passa da largura da tela e se os botões têm ao menos 44 pixels, em celular, tablet e computador, com letra a 200%;
+- se a barra do alto nunca cobre mais de um quarto da janela, com letra grande, celular deitado ou zoom de 400%;
+- se cada página tem título próprio, se não há identificadores repetidos e se o texto abre sem JavaScript;
 - se todos os links internos levam a uma página e a uma seção que existem.
 
 No GitHub, esse teste roda sozinho a cada envio e a cada pull request (arquivo `.github/workflows/acessibilidade.yml`). Lá, os avisos `[LDA]` do conteúdo também contam como erro. Se algo falhar, o pull request fica marcado em vermelho, e o relatório mostra o problema.
@@ -149,6 +150,7 @@ O teste automático não encontra todos os problemas. Antes de publicar, teste t
 | `LDA_SITE` | Endereço do site | `https://usuario.github.io` |
 | `LDA_BASE` | Pasta do livro no site | `/meu-livro/` |
 | `LDA_ESTRITO` | Com `1`, os avisos de acessibilidade do conteúdo interrompem a geração do site | `1` |
+| `LDA_NOINDEX` | Com `1`, pede aos buscadores para não listar o site. Para protótipos e prévias | `1` |
 
 Na prévia do GitHub Pages, o `.github/workflows/publicar.yml` preenche `LDA_SITE` e `LDA_BASE` sozinho. No pacote de cada versão, o `.github/workflows/versao.yml` usa as variáveis do repositório com esses nomes.
 
@@ -173,7 +175,7 @@ Você pode usar, copiar, modificar e distribuir o LDA de graça. Se distribuir u
 
 Esta versão foi feita a partir do produto criado originalmente pela equipe do LDI/SEAD/UFES.
 
-Ícones: [Material Design Icons](https://github.com/marella/material-design-icons) (licença Apache 2.0). Fonte: [Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/) (licença SIL Open Font).
+Fontes: [Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/) e [Literata](https://github.com/googlefonts/literata) (licença SIL Open Font).
 
 ## Sobre este texto
 

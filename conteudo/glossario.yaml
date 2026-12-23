@@ -1,0 +1,6 @@
+# Palavras explicadas no próprio texto. Para marcar uma palavra num capítulo, escreva
+# :termo[leitor de tela]. Se o texto for diferente do termo: :termo[leitores de tela]{nome="leitor de tela"}
+- termo: leitor de tela
+  definicao: Programa que lê em voz alta, ou mostra em braille, o que aparece na tela. É usado por pessoas cegas ou com baixa visão.
+- termo: texto alternativo
+  definicao: Descrição curta de uma imagem, que o leitor de tela lê no lugar dela.

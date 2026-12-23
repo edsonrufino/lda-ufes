@@ -1,56 +1,42 @@
 ---
-/** Sumário lateral (telas grandes). */
+/**
+ * Sumário em painel lateral (<dialog> nativo: prende o foco e fecha com Esc).
+ * Nunca abre sozinho. Um capítulo mostra as seções por vez.
+ */
 import Icone from "../ui/Icone.astro";
-import { botao } from "../ui/botao";
-import ListaSumario from "./ListaSumario.astro";
-import FormBusca from "./FormBusca.astro";
+import { agruparPorParte, obterSumario } from "../../lib/livro";
+import ItemSumario from "./ItemSumario.astro";
+import { url } from "../../lib/url";
+
 interface Props {
   atual?: string;
 }
 const { atual } = Astro.props;
+const grupos = agruparPorParte(await obterSumario());
 ---
 
-<aside class="sticky top-[calc(var(--lda-cabecalho-fixo)+1.5rem)] hidden w-full max-w-[25rem] flex-col gap-8 self-start lg:flex" aria-label="Sumário e busca">
-  <FormBusca id="busca-sumario" />
-  <nav
-    aria-labelledby="sumario-titulo"
-    data-sumario
-    class="bg-theme-background flex max-h-[calc(100dvh-var(--lda-cabecalho-fixo)-9rem)] w-full flex-col gap-4 overflow-y-auto rounded-2xl border-2 border-slate-300 px-5 py-4 md:px-8 md:py-6"
-  >
-    <div class="flex w-full items-center justify-between gap-4">
-      <h2 id="sumario-titulo" class="text-primary text-2xl font-bold uppercase">Sumário</h2>
-      <button type="button" aria-expanded="true" aria-controls="sumario-lateral" data-minimizar class={botao({ variante: "secondary" })}>
-        <span data-icone-expandido><Icone nome="close_fullscreen" class="size-6" /></span>
-        <span data-icone-minimizado hidden><Icone nome="open_in_full" class="size-6" /></span>
-        <span class="text-sm" data-rotulo>Minimizar</span>
-      </button>
-    </div>
-    <div id="sumario-lateral">
-      <ListaSumario atual={atual} idPrefixo="lateral" />
-    </div>
+<dialog id="dlg-sumario" class="gaveta gaveta-esq" aria-labelledby="dlg-sumario-t">
+  <div class="gaveta-topo">
+    <h2 id="dlg-sumario-t">Sumário</h2>
+    <button type="button" class="botao" data-fechar><Icone nome="fechar" /><span>Fechar</span></button>
+  </div>
+  <nav aria-labelledby="dlg-sumario-t" data-sumario>
+    <ol class="sumario">
+      <li><a href={url()}>Capa e apresentação</a></li>
+      {
+        grupos.map((grupo, g) =>
+          grupo.parte ? (
+            <li>
+              <p class="parte" id={`parte-${g}`}>{grupo.parte}</p>
+              <ol class="sumario" aria-labelledby={`parte-${g}`}>
+                {grupo.itens.map((item) => <ItemSumario item={item} atual={atual} />)}
+              </ol>
+            </li>
+          ) : (
+            grupo.itens.map((item) => <ItemSumario item={item} atual={atual} />)
+          ),
+        )
+      }
+    </ol>
   </nav>
-</aside>
-
-<style>
-  [data-sumario][data-minimizado] :global([data-item-sumario]:not([data-atual])),
-  [data-sumario][data-minimizado] :global([data-secoes]),
-  [data-sumario][data-minimizado] :global([data-rotulo-parte]),
-  [data-sumario][data-minimizado] :global([data-parte]:not(:has([data-atual]))) {
-    display: none;
-  }
-</style>
-
-<script>
-  const nav = document.querySelector<HTMLElement>("[data-sumario]");
-  const botao = nav?.querySelector<HTMLButtonElement>("[data-minimizar]");
-  if (nav && botao) {
-    const definir = (minimizado: boolean) => {
-      nav.toggleAttribute("data-minimizado", minimizado);
-      botao.setAttribute("aria-expanded", String(!minimizado));
-      botao.querySelector<HTMLElement>("[data-icone-expandido]")!.hidden = minimizado;
-      botao.querySelector<HTMLElement>("[data-icone-minimizado]")!.hidden = !minimizado;
-      botao.querySelector<HTMLElement>("[data-rotulo]")!.textContent = minimizado ? "Expandir" : "Minimizar";
-    };
-    botao.addEventListener("click", () => definir(!nav.hasAttribute("data-minimizado")));
-  }
-</script>
+</dialog>

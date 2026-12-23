@@ -43,7 +43,8 @@ acessibilidade:
   resumo: >
     Este livro pode ser lido com leitor de tela e navegado pelo teclado. Todas as imagens
     têm texto alternativo, e gráficos e diagramas têm descrição detalhada. As equações
-    estão em MathML. O leitor pode mudar o tamanho da letra, o espaçamento e as cores.
+    estão em MathML. Cada capítulo pode ser ouvido com a voz do aparelho. O leitor pode mudar o tamanho
+    e a fonte da letra, o espaçamento e as cores.
 
 rodape: "© 2025 Universidade Federal do Espírito Santo. Distribuído sob a licença GPL v3."
 

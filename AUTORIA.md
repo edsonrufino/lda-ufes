@@ -177,12 +177,27 @@ Não use um `#` sozinho no texto. Esse nível é do título do capítulo. Se voc
 | `**texto**` | **negrito** |
 | `_texto_` | _itálico_ |
 | `:destaque[texto]` | negrito na cor do livro |
+| `:termo[palavra]` | palavra com explicação, que o leitor abre no próprio texto |
 | `- item` | lista com marcadores |
 | `1. item` | lista numerada |
 
 Deixe uma linha em branco entre um parágrafo e outro.
 
 Para que uma expressão não seja quebrada no fim da linha, como "NBR 9050", use `:semquebra[NBR 9050]`. Isso vale para telas maiores. No celular, a expressão pode quebrar, para o texto caber na tela.
+
+### Palavras explicadas no texto
+
+1. Escreva a palavra e a explicação em `conteudo/glossario.yaml`:
+
+   ```yaml
+   - termo: leitor de tela
+     definicao: Programa que lê em voz alta, ou mostra em braille, o que aparece na tela.
+   ```
+
+2. No capítulo, marque a palavra com `:termo[leitor de tela]`.
+3. Se o texto for diferente do termo do glossário, diga qual é o termo: `:termo[leitores de tela]{nome="leitor de tela"}`.
+
+Se a palavra não estiver no glossário, ela fica como texto comum e aparece um aviso. Marque cada termo só na primeira vez que ele surgir no capítulo.
 
 ## 6. Como colocar imagens
 

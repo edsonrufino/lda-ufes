@@ -1,64 +1,25 @@
 ---
-/** Ícones Material Design (Apache 2.0). Sempre decorativos: o nome acessível fica no botão/link. */
-import home from "@material-design-icons/svg/filled/home.svg?raw";
-import settingsAccessibility from "@material-design-icons/svg/filled/settings_accessibility.svg?raw";
-import close from "@material-design-icons/svg/filled/close.svg?raw";
-import search from "@material-design-icons/svg/filled/search.svg?raw";
-import arrowBack from "@material-design-icons/svg/filled/arrow_back.svg?raw";
-import arrowForward from "@material-design-icons/svg/filled/arrow_forward.svg?raw";
-import arrowUpward from "@material-design-icons/svg/filled/arrow_upward.svg?raw";
-import add from "@material-design-icons/svg/filled/add.svg?raw";
-import remove from "@material-design-icons/svg/filled/remove.svg?raw";
-import chevronRight from "@material-design-icons/svg/filled/chevron_right.svg?raw";
-import textFormat from "@material-design-icons/svg/filled/text_format.svg?raw";
-import contrast from "@material-design-icons/svg/filled/contrast.svg?raw";
-import accessibilityNew from "@material-design-icons/svg/filled/accessibility_new.svg?raw";
-import playArrow from "@material-design-icons/svg/filled/play_arrow.svg?raw";
-import manageSearch from "@material-design-icons/svg/filled/manage_search.svg?raw";
-import openInFull from "@material-design-icons/svg/filled/open_in_full.svg?raw";
-import closeFullscreen from "@material-design-icons/svg/filled/close_fullscreen.svg?raw";
-import textRotationNone from "@material-design-icons/svg/filled/text_rotation_none.svg?raw";
-import wrapText from "@material-design-icons/svg/filled/wrap_text.svg?raw";
-import textFields from "@material-design-icons/svg/filled/text_fields.svg?raw";
-import check from "@material-design-icons/svg/filled/check.svg?raw";
-import openInNew from "@material-design-icons/svg/filled/open_in_new.svg?raw";
-
-const icones = {
-  "home": home,
-  "settings_accessibility": settingsAccessibility,
-  "close": close,
-  "search": search,
-  "arrow_back": arrowBack,
-  "arrow_forward": arrowForward,
-  "arrow_upward": arrowUpward,
-  "add": add,
-  "remove": remove,
-  "chevron_right": chevronRight,
-  "text_format": textFormat,
-  "contrast": contrast,
-  "accessibility_new": accessibilityNew,
-  "play_arrow": playArrow,
-  "manage_search": manageSearch,
-  "open_in_full": openInFull,
-  "close_fullscreen": closeFullscreen,
-  "text_rotation_none": textRotationNone,
-  "wrap_text": wrapText,
-  "text_fields": textFields,
-  "check": check,
-  "open_in_new": openInNew,
+/** Ícones de traço. São decorativos: o nome do botão vem sempre do texto ao lado. */
+const DESENHOS = {
+  sumario: '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/>',
+  busca: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>',
+  ajustes: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/>',
+  ouvir: '<path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>',
+  pausar: '<path d="M8 5v14M16 5v14"/>',
+  parar: '<rect x="6" y="6" width="12" height="12" rx="1.5"/>',
+  fechar: '<path d="M6 6l12 12M18 6 6 18"/>',
+  anterior: '<path d="M15 5l-7 7 7 7"/>',
+  proximo: '<path d="M9 5l7 7-7 7"/>',
+  baixo: '<path d="M6 9l6 6 6-6"/>',
+  livro: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>',
+  voltar: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
 } as const;
-
-export type NomeIcone = keyof typeof icones;
-
+export type NomeIcone = keyof typeof DESENHOS;
 interface Props {
   nome: NomeIcone;
-  class?: string;
 }
-
-const { nome, class: classe = "size-5" } = Astro.props;
-const svg = (icones[nome] as string)
-  .replace(/ width="\d+" height="\d+"/, "")
-  .replace("<svg ", `<svg aria-hidden="true" focusable="false" fill="currentColor" class="${classe} shrink-0" `);
+const { nome } = Astro.props;
 ---
 
-<Fragment set:html={svg} />
+<svg class="icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none"
+  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={DESENHOS[nome]} />

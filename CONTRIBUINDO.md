@@ -19,7 +19,7 @@ Antes de começar, leia a [Arquitetura](ARQUITETURA.md) e o [Planejamento](PLANE
 3. Abra o livro de exemplo com `npm run dev` (<http://localhost:4321>).
 4. Rode os testes uma vez para conferir que tudo funciona: `npm run check` e `npm run test:a11y`.
 
-Editor recomendado: Visual Studio Code, com as extensões oficiais do Astro e do Tailwind CSS.
+Editor recomendado: Visual Studio Code, com a extensão oficial do Astro.
 
 ## O caminho de uma mudança
 
@@ -66,8 +66,8 @@ E confira à mão o que os testes não pegam:
 - [ ] **Teclado:** dá para chegar a tudo com `Tab`, acionar com `Enter`/`Espaço` e sair com `Esc`? O foco aparece sempre e segue uma ordem lógica?
 - [ ] **Leitor de tela:** o elemento é anunciado com nome, papel e estado certos? Teste com o [NVDA](https://www.nvaccess.org) (Windows) ou o VoiceOver (macOS, iOS).
 - [ ] **Zoom e texto grande:** a página funciona com zoom de 200% e na largura de 320 px, sem rolagem horizontal?
-- [ ] **Temas:** funciona nos quatro temas (claro, escuro, creme, sem cores) e no alto contraste do Windows?
-- [ ] **Movimento:** respeita "reduzir movimento" do sistema e o ajuste de animações do livro?
+- [ ] **Temas:** funciona nos temas claro, escuro e de alto contraste, e no alto contraste do Windows?
+- [ ] **Movimento:** respeita "reduzir movimento" do sistema?
 - [ ] **Documentação:** se a mudança afeta quem escreve, o [AUTORIA.md](AUTORIA.md) foi atualizado? Se afeta o funcionamento, a [ARQUITETURA.md](ARQUITETURA.md)?
 
 ### 5. Faça o commit

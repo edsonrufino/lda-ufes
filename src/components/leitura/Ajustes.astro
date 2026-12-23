@@ -1,0 +1,30 @@
+---
+import Icone from "../ui/Icone.astro";
+import Opcoes from "./Opcoes.astro";
+import Previa from "./Previa.astro";
+---
+
+<dialog id="dlg-ajustes" class="gaveta gaveta-dir" aria-labelledby="dlg-ajustes-t">
+  <div class="gaveta-topo">
+    <h2 id="dlg-ajustes-t">Ajustes</h2>
+    <button type="button" class="botao" data-fechar><Icone nome="fechar" /><span>Fechar</span></button>
+  </div>
+  <Previa contexto="aj" />
+  <Opcoes contexto="aj" chave="tamanho" />
+  <Opcoes contexto="aj" chave="fonte" />
+  <Opcoes contexto="aj" chave="entrelinha" />
+  <Opcoes contexto="aj" chave="espacamento" />
+  <Opcoes contexto="aj" chave="tema" />
+  <details class="mais-ajustes">
+    <summary>Mais ajustes</summary>
+    <Opcoes contexto="aj" chave="alinhamento" />
+    <p class="dica">O texto justificado deixa as duas margens retas. A hifenização evita buracos entre as palavras.</p>
+  </details>
+  <div class="ajustes-acoes">
+    <button type="button" class="botao" data-padrao><Icone nome="voltar" /><span>Voltar ao padrão</span></button>
+    <button type="button" class="botao" data-rever-bv><span>Rever as boas-vindas</span></button>
+  </div>
+  <p class="ajustes-aviso" role="status" data-aviso-ajustes></p>
+  <p class="dica">Os ajustes ficam salvos neste aparelho e valem para todo o livro.</p>
+  <p><button type="button" class="botao botao-primario" data-fechar>Pronto</button></p>
+</dialog>

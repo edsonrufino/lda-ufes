@@ -77,6 +77,14 @@ Três protótipos navegáveis aplicam a consolidação e só diferem no **jeito 
 | 2 · Mapa com tour | No computador, o sumário pode ficar ao lado do texto e os ajustes empurram o texto em vez de cobri-lo. As boas-vindas abrem o sumário e mostram como fechá-lo. |
 | 3 · Do seu jeito | Nada cobre o texto: sumário, busca e ajustes são páginas. No celular, uma barra embaixo reúne Sumário, Buscar, Ouvir e Ajustes. |
 
+## Situação em 23/12/2026
+
+O design do candidato 1 está no modelo (D32). Da lista original abaixo:
+
+- **Atendidos:** 1 (tema do aparelho), 4 e 5 (sem botões flutuantes; alvos de 44 px), 6 e 7 (busca no alto, com título visível), 8 (sem capa, sem bloco vazio), 9 (marca lateral no capítulo atual), 10 (o recurso mudou), 11 (fica a linha, D22), 12 (hifenização como opção, D21), 13 e 14 (nova barra e botões escritos).
+- **Pendentes:** 2 (testar no alto contraste do Windows), 3 (aviso de privacidade, se houver medição de uso), 15 (atalhos na página 404) e 16 (testar a impressão).
+- **Ainda não feito:** VLibras nos termos do glossário (D20).
+
 ## Lista original
 
 ### Alta

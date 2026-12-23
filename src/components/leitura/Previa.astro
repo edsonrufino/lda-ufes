@@ -1,0 +1,14 @@
+---
+/** Mostra um trecho do próprio capítulo com os ajustes escolhidos. */
+interface Props {
+  contexto: string;
+}
+const { contexto } = Astro.props;
+---
+
+<div class="previa" role="group" aria-labelledby={`${contexto}-previa-t`}>
+  <p class="previa-titulo" id={`${contexto}-previa-t`}>Prévia do texto</p>
+  <div class="previa-texto" data-previa>
+    <p>Este trecho mostra como o texto do livro fica com o tamanho, a fonte, o espaçamento e as cores que você escolher.</p>
+  </div>
+</div>

@@ -1,0 +1,17 @@
+---
+/** Caixas de explicação dos termos (:termo[...]). Popover nativo: fecha com Esc ou ao clicar fora. */
+import Icone from "../ui/Icone.astro";
+import { lerGlossario } from "../../lib/glossario.mjs";
+---
+
+{
+  lerGlossario().map((v) => (
+    <div popover id={v.id} class="glossario" role="dialog" aria-labelledby={`${v.id}-t`}>
+      <h2 id={`${v.id}-t`} class="glossario-termo">{v.termo}</h2>
+      <p>{v.definicao}</p>
+      <button type="button" class="botao" popovertarget={v.id} popovertargetaction="hide">
+        <Icone nome="fechar" /><span>Fechar</span>
+      </button>
+    </div>
+  ))
+}

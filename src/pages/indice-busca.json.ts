@@ -1,6 +1,6 @@
 /**
  * Índice de busca gerado no build: uma entrada por seção de cada capítulo.
- * A busca roda no navegador (src/scripts/busca.ts), sem servidor.
+ * A busca roda no navegador (src/scripts/busca.js), sem servidor.
  */
 import type { APIRoute } from "astro";
 import { obterSumario } from "../lib/livro";
