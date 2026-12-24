@@ -1,0 +1,73 @@
+/* FERRAMENTAS DE LEITURA: voz alta, busca e glossário. */
+@layer componentes {
+  /* -------------------- Leitura em voz alta */
+  /* Leitura em voz alta, no início do capítulo. As cores da palavra lida ficam em texto.css e temas.css. */
+  .tocador {
+    margin: 1.5rem 0 1rem; padding: 0.75rem 1rem; font-size: 1rem;
+    background: var(--superficie); border: 2px solid var(--borda-suave); border-radius: var(--raio);
+  }
+  .tocador-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; }
+  .tocador-campo { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.4em; max-width: 100%; }
+  .tocador-estado { margin: 0.5rem 0 0; color: var(--tinta-suave); font-size: 0.95rem; }
+
+  /* -------------------- Busca */
+  .busca-form label { display: block; margin-bottom: 0.3rem; font-weight: 700; }
+  .busca-linha { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .busca-linha input { flex: 1 1 14rem; min-width: 0; }
+  .busca-estado { font-weight: 700; overflow-wrap: anywhere; }
+  .busca-sugestoes { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+  .busca-sugestoes p { flex: 1 1 100%; min-width: 0; margin: 0; overflow-wrap: anywhere; }
+  .busca-resultados { padding: 0; list-style: none; }
+  .busca-resultados li { margin: 0; padding: 0.8rem 0; border-top: 1px solid var(--borda-suave); }
+  .busca-resultados a { display: inline-flex; align-items: center; max-width: 100%; min-height: var(--alvo); font-weight: 700; overflow-wrap: anywhere; }
+  .busca-resultados p { margin: 0.2rem 0 0; overflow-wrap: anywhere; }
+  .busca-resultados mark { padding: 0 0.1em; background: var(--realce-busca); color: var(--tinta-busca); }
+
+  /* Dentro do capítulo: trecho encontrado e controles para ir de um a outro */
+  .alvo-busca { box-shadow: -0.6rem 0 0 var(--primaria); }
+  .navegador-busca {
+    position: sticky; bottom: 0; z-index: 15;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.15rem 1rem;
+    padding: 0.3rem 0.75rem; font-size: 1rem;
+    background: var(--superficie); border-top: 2px solid var(--primaria);
+  }
+  /* Sem espaço para barra (regra 0): fica no texto, logo depois do trecho encontrado */
+  .navegador-busca.solto {
+    position: static; margin: 0 0 var(--entre-paragrafos); padding: 0.75rem;
+    border: 2px solid var(--primaria); border-radius: var(--raio);
+  }
+  .nav-busca-estado { margin: 0; font-weight: 700; }
+  .nav-busca-botoes { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+  /* Celular em pé */
+  html[data-porte="pequeno"] .navegador-busca .botao { flex: 1 1 auto; }
+  html[data-porte="pequeno"] .navegador-busca:not(.solto) .nav-busca-botoes { gap: 0.25rem; width: 100%; }
+  html[data-porte="pequeno"] .navegador-busca:not(.solto) .botao {
+    flex-direction: column; gap: 0; padding: 0.15em 0.1em; font-size: 0.85rem; background: none; border-color: transparent;
+  }
+  /* Celular deitado */
+  html[data-altura="baixa"] .navegador-busca:not(.solto) { flex-wrap: nowrap; padding-block: 0.1rem; }
+  html[data-altura="baixa"] .navegador-busca:not(.solto) .nav-busca-botoes { flex-wrap: nowrap; width: auto; }
+  html[data-altura="baixa"] .navegador-busca:not(.solto) .botao { flex-direction: row; gap: 0.2em; padding: 0 0.5em; }
+
+  /* -------------------- Glossário */
+  .termo {
+    margin: 0; padding: 0; background: none; border: none; cursor: help;
+    font: inherit; letter-spacing: inherit; word-spacing: inherit; color: inherit;
+    text-decoration: underline dotted 0.12em var(--primaria); text-underline-offset: 0.22em;
+  }
+  .termo:hover { text-decoration-style: solid; }
+
+  .glossario {
+    width: min(32rem, calc(100vw - 1.5rem)); max-height: calc(100dvh - 2rem); padding: 1rem 1.25rem; overflow: auto;
+    color: var(--tinta); background: var(--fundo);
+    border: 2px solid var(--primaria); border-radius: var(--raio); box-shadow: var(--sombra);
+  }
+  .glossario::backdrop { background: var(--veu-leve); }
+  .glossario-termo { margin: 0 0 0.4em; font-size: 1.3rem; }
+  .glossario-acoes { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .glossario [role="status"]:empty { margin: 0; }
+
+  /* A entrada do VLibras é o botão "Ver em Libras"; o botão flutuante dele cobriria o texto */
+  #vlibras-access-wrapper { display: none; }
+}

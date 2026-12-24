@@ -177,12 +177,29 @@ Não use um `#` sozinho no texto. Esse nível é do título do capítulo. Se voc
 | `**texto**` | **negrito** |
 | `_texto_` | _itálico_ |
 | `:destaque[texto]` | negrito na cor do livro |
+| `:termo[palavra]` | palavra com explicação, que o leitor abre no próprio texto |
 | `- item` | lista com marcadores |
 | `1. item` | lista numerada |
 
 Deixe uma linha em branco entre um parágrafo e outro.
 
 Para que uma expressão não seja quebrada no fim da linha, como "NBR 9050", use `:semquebra[NBR 9050]`. Isso vale para telas maiores. No celular, a expressão pode quebrar, para o texto caber na tela.
+
+### Palavras explicadas no texto
+
+1. Escreva a palavra e a explicação em `conteudo/glossario.yaml`:
+
+   ```yaml
+   - termo: leitor de tela
+     definicao: Programa que lê em voz alta, ou mostra em braille, o que aparece na tela.
+   ```
+
+2. No capítulo, marque a palavra com `:termo[leitor de tela]`.
+3. Se o texto for diferente do termo do glossário, diga qual é o termo: `:termo[leitores de tela]{nome="leitor de tela"}`.
+
+Se a palavra não estiver no glossário, ela fica como texto comum e aparece um aviso. Marque cada termo só na primeira vez que ele surgir no capítulo.
+
+A caixa da explicação tem o botão **Ver em Libras**. Ele abre o VLibras, serviço do governo federal, e traduz o termo. A tradução é automática: confira o resultado com uma pessoa que saiba Libras, principalmente em termos técnicos. Para tirar o botão do livro, escreva `vlibras: false` em `acessibilidade`, no arquivo `conteudo/livro.yaml`.
 
 ## 6. Como colocar imagens
 
@@ -410,6 +427,8 @@ Enquanto você escreve, o modelo confere alguns cuidados de acessibilidade. Quan
   - conteudo/capitulos/leis-de-newton.md:42  Imagem "foto.jpg" sem texto alternativo. ...
   - conteudo/capitulos/leis-de-newton.md:57  Link com texto genérico ("aqui"). Diga para onde o link leva.
 ```
+
+Se você trabalha direto no GitHub, sem terminal, os avisos ficam em **Actions**: abra a última linha, depois **build** e **Gerar o livro**.
 
 No exemplo, `:42` quer dizer linha 42. A maioria dos editores mostra o número da linha na margem esquerda.
 

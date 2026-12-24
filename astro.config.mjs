@@ -2,7 +2,6 @@
 import { defineConfig } from "astro/config";
 import mdx from "@astrojs/mdx";
 import { unified } from "@astrojs/markdown-remark";
-import tailwindcss from "@tailwindcss/vite";
 import { loadEnv } from "vite";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
@@ -12,6 +11,7 @@ import remarkDiretivas, { rehypeLegendaTabela } from "./src/plugins/remark-diret
 import rehypeIds from "./src/plugins/rehype-ids.mjs";
 import rehypeCitation from "rehype-citation";
 import rehypeReferencias from "./src/plugins/rehype-referencias.mjs";
+import conferirTemas from "./src/plugins/conferir-temas.mjs";
 import { existsSync } from "node:fs";
 
 /**
@@ -61,6 +61,5 @@ export default defineConfig({
       rehypePlugins: [rehypeLegendaTabela, ...citacoes, rehypeIds, [rehypeKatex, { output: "htmlAndMathml", strict: false }]],
     }),
   },
-  integrations: [mdx()],
-  vite: { plugins: [tailwindcss()] },
+  integrations: [mdx(), conferirTemas()],
 });

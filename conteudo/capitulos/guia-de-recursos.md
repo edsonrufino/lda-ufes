@@ -35,11 +35,11 @@ O diagrama mostra um ciclo. A etapa Experiência leva à Reflexão, que leva à 
 
 As figuras são numeradas sozinhas. Para citar uma figura no texto, use o nome dela depois de `@`: a @fig-ciclo resume as etapas descritas por Kolb [@kolb1984, p. 42].
 
-O texto entre colchetes depois de `:::figura` é a legenda. O texto alternativo fica entre os colchetes da imagem e diz o que ela mostra. O parágrafo depois da imagem, opcional, é a descrição detalhada: use para gráficos e diagramas.
+O texto entre colchetes depois de `:::figura` é a legenda. O :termo[texto alternativo] fica entre os colchetes da imagem e diz o que ela mostra. O parágrafo depois da imagem, opcional, é a descrição detalhada: use para gráficos e diagramas.
 
 ## Equações
 
-Escreva equações em LaTeX entre `$` (no meio do texto) ou `$$` (em destaque). Elas são convertidas em MathML, que leitores de tela conseguem ler.
+Escreva equações em LaTeX entre `$` (no meio do texto) ou `$$` (em destaque). Elas são convertidas em MathML, que :termo[leitores de tela]{nome="leitor de tela"} conseguem ler.
 
 No meio do texto: a área do círculo é $A = \pi r^2$.
 

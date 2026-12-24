@@ -1,0 +1,31 @@
+---
+/** Um grupo de opções (radio nativo) dos ajustes de leitura. */
+interface Props {
+  contexto: string;
+  chave: "tamanho" | "fonte" | "entrelinha" | "espacamento" | "tema" | "alinhamento";
+}
+const { contexto, chave } = Astro.props;
+const GRUPOS = {
+  tamanho: ["Tamanho do texto", [["100", "100% (padrão)"], ["115", "115%"], ["130", "130%"], ["150", "150%"], ["175", "175%"], ["200", "200%"]]],
+  fonte: ["Fonte", [["atkinson", "Atkinson Hyperlegible (padrão)"], ["arial", "Arial"], ["literata", "Literata"]]],
+  entrelinha: ["Espaço entre as linhas", [["padrao", "Padrão"], ["ampla", "Amplo"]]],
+  espacamento: ["Espaço entre letras e palavras", [["padrao", "Padrão"], ["amplo", "Amplo"]]],
+  tema: ["Cores", [["auto", "Igual ao aparelho (padrão)"], ["claro", "Claro"], ["escuro", "Escuro"], ["contraste", "Alto contraste"]]],
+  alinhamento: ["Alinhamento do texto", [["esquerda", "À esquerda (padrão)"], ["justificado", "Justificado, com hifenização"]]],
+} as const;
+const [legenda, opcoes] = GRUPOS[chave];
+---
+
+<fieldset class="grupo">
+  <legend>{legenda}</legend>
+  <div class="opcoes">
+    {
+      opcoes.map(([valor, rotulo]) => (
+        <label class={chave === "fonte" ? `op-fonte-${valor}` : undefined}>
+          <input type="radio" name={`${contexto}-${chave}`} value={valor} data-ajuste={chave} />
+          <span>{rotulo}</span>
+        </label>
+      ))
+    }
+  </div>
+</fieldset>

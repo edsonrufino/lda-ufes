@@ -1,0 +1,26 @@
+---
+/** Leitura em voz alta, com a voz do próprio aparelho. Só começa quando a pessoa aperta Ouvir. */
+import Icone from "../ui/Icone.astro";
+---
+
+<div class="tocador so-com-js" role="group" aria-label="Ouvir este capítulo" data-tocador>
+  <div class="tocador-linha">
+    <button type="button" class="botao botao-primario" data-tts="alternar"><Icone nome="ouvir" /><span>Ouvir</span></button>
+    <button type="button" class="botao" data-tts="parar" hidden><Icone nome="parar" /><span>Parar</span></button>
+    <label class="tocador-campo">
+      Velocidade
+      <select data-tts="velocidade">
+        <option value="0.75">Devagar</option>
+        <option value="1" selected>Normal</option>
+        <option value="1.25">Rápida</option>
+        <option value="1.5">Mais rápida</option>
+      </select>
+    </label>
+    <label class="tocador-campo">
+      Voz <select data-tts="voz"><option value="">Voz padrão do aparelho</option></select>
+    </label>
+  </div>
+  <p class="tocador-estado" data-tts="estado">
+    A leitura em voz alta só começa quando você apertar Ouvir. A palavra lida aparece realçada no texto.
+  </p>
+</div>

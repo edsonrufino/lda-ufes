@@ -1,0 +1,57 @@
+/* BLOCOS DO TEXTO (:::nota, :::figura, :termo...), gerados por src/plugins/remark-diretivas.mjs. */
+@layer componentes {
+  /* Abertura do capítulo */
+  .cap-rotulo { color: var(--secundaria); font-weight: 700; letter-spacing: max(0.02em, var(--entre-letras)); }
+  .cap-subtitulo { color: var(--tinta-suave); font-size: 1.2em; }
+
+  /* Nota, caixas e atividade. --marca é a cor da faixa lateral.
+     O tipo da caixa está escrito no título: a cor só reforça (1.4.1) */
+  .lda-nota, .lda-caixa, .lda-atividade {
+    --marca: var(--primaria);
+    background: var(--nota);
+    border: var(--contorno) solid var(--borda);
+    border-left: 6px solid var(--marca-bloco, var(--marca));
+    border-radius: 0 var(--raio) var(--raio) 0;
+  }
+  .lda-nota, .lda-caixa { margin: 1.5em 0; padding: 1em 1.2em 0.2em; }
+  .lda-caixa-atencao { --marca: var(--atencao); }
+  .lda-caixa-sucesso { --marca: var(--sucesso); }
+  .lda-caixa-cuidado, .lda-atividade { --marca: var(--secundaria); background: var(--atividade); }
+  .lda-titulo-bloco { margin: 0 0 0.4em; font-weight: 700; }
+  .lda-atividade { margin: 2em 0; }
+  .lda-atividade-titulo { margin: 0; padding: 0.8em 1.2rem 0; font-size: 1.2em; }
+  .lda-atividade-corpo { padding: 0.8em 1.2rem 0.2em; }
+
+  /* Citação longa */
+  .lda-citacao { margin: 1.5em 0; }
+  .lda-citacao figcaption { color: var(--tinta-suave); font-size: 0.95em; }
+
+  /* Figura, tabela e equação */
+  .lda-legenda { margin-top: 0.6em; font-weight: 700; }
+  .lda-rotulo { font-weight: 700; }
+  .lda-figura { margin: 2em 0; }
+  .lda-figura img { width: 100%; }
+  .lda-descricao summary {
+    display: flex; align-items: center; min-height: var(--alvo);
+    color: var(--primaria); font-weight: 700; cursor: pointer;
+  }
+  .lda-tabela { margin: 2em 0; overflow-x: auto; }
+  .lda-equacao { margin: 1.5em 0; }
+  .lda-equacao .lda-legenda { font-weight: 400; }
+  .lda-equacao-formula { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+
+  /* Dentro do parágrafo */
+  .lda-destaque { color: var(--primaria); }
+  /* :semquebra[NBR 9050]. Em tela pequena a expressão pode quebrar, para caber */
+  html:not([data-porte="pequeno"]) .lda-sem-quebra { white-space: nowrap; }
+
+  /* Lista de referências */
+  .lda-referencias .csl-entry { margin: 0 0 var(--entre-paragrafos); overflow-wrap: anywhere; }
+
+  /* Fim do capítulo */
+  .fim-capitulo {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;
+    margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--borda-suave);
+  }
+  .link-topo { display: flex; flex-basis: 100%; align-items: center; min-height: var(--alvo); }
+}

@@ -1,24 +1,82 @@
 ---
+import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import Cabecalho from "../components/layout/Cabecalho.astro";
 import Rodape from "../components/layout/Rodape.astro";
-import BotaoTopo from "../components/layout/BotaoTopo.astro";
-import Banner from "../components/inicio/Banner.astro";
-import SumarioInicio from "../components/inicio/SumarioInicio.astro";
 import FichaCatalografica from "../components/inicio/FichaCatalografica.astro";
-import { obterLivro } from "../lib/livro";
+import Icone from "../components/ui/Icone.astro";
+import { agruparPorParte, obterLivro, obterSumario } from "../lib/livro";
+import { resolverImagem } from "../lib/imagens";
+import { url } from "../lib/url";
+
 const livro = await obterLivro();
+const sumario = await obterSumario();
+const grupos = agruparPorParte(sumario);
+const capa = livro.capa ? resolverImagem(livro.capa) : undefined;
+const primeiro = sumario[0];
 ---
 
 <Base descricao={livro.apresentacao}>
-  <Cabecalho titulo={livro.titulo} subtitulo={livro.subtitulo} linkInicio={false} progresso={false} centralizar={false} />
-  <main id="conteudo" tabindex="-1" class="mt-[var(--lda-altura-cabecalho)] focus:outline-none">
-    <Banner />
-    <div class="mx-auto my-14 flex w-full max-w-7xl flex-col gap-14 px-4 lg:mt-28 lg:gap-28 lg:px-5">
-      <SumarioInicio />
+  <Cabecalho />
+  <main id="conteudo" tabindex="-1">
+    {capa && <Image src={capa} alt={livro.capaAlt ?? ""} class="capa-imagem" widths={[640, 1280, 1920]} sizes="100vw" />}
+    <div class="texto capa">
+      <p class="cap-rotulo">{livro.subtitulo} · {livro.ano}</p>
+      <h1 tabindex="-1">{livro.titulo}</h1>
+      {
+        livro.autores.length > 0 && (
+          <ul class="autores" aria-label="Autores">
+            {livro.autores.map((a) => <li>{a.nome}</li>)}
+          </ul>
+        )
+      }
+      <div class="continuar" data-continuar hidden>
+        <p class="continuar-rotulo">Você parou em</p>
+        <a class="botao botao-primario" href={url()} data-continuar-link><Icone nome="livro" /><span data-continuar-texto></span></a>
+      </div>
+      {
+        primeiro && (
+          <p data-comecar>
+            <a class="botao botao-primario" href={url(primeiro.href)}><Icone nome="livro" /><span>Começar a ler</span></a>
+          </p>
+        )
+      }
+      <div data-artigo>
+        {
+          livro.apresentacao && (
+            <>
+              <h2>Apresentação</h2>
+              <p>{livro.apresentacao}</p>
+            </>
+          )
+        }
+      </div>
+      <h2 id="capa-sumario">Sumário</h2>
+      <nav aria-labelledby="capa-sumario">
+        {
+          grupos.map((grupo) => (
+            <>
+              {grupo.parte && <h3 class="parte">{grupo.parte}</h3>}
+              <ol class="sumario-capa">
+                {grupo.itens.map((item) => (
+                  <li>
+                    <a href={url(item.href)}>{item.numero !== undefined && `Capítulo ${item.numero}: `}{item.titulo}</a>
+                    {item.secoes.length > 0 && (
+                      <ol>
+                        {item.secoes.map((s) => (
+                          <li><a href={url(`${item.href}#${s.id}`)}>{s.titulo}</a></li>
+                        ))}
+                      </ol>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </>
+          ))
+        }
+      </nav>
       <FichaCatalografica />
     </div>
   </main>
   <Rodape />
-  <BotaoTopo />
 </Base>

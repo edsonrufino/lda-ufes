@@ -1,0 +1,30 @@
+/* PREFERÊNCIAS: cada escolha feita em Ajustes é um atributo data-* no <html>. */
+@layer preferencias {
+  :root {
+    --fonte-texto: var(--fonte-atkinson);
+    --entrelinha: 1.6;             /* a WCAG 1.4.8 pede ao menos 1,5 */
+    --entre-paragrafos: 0.9em;     /* 1,6 + 0,9 = 2,5, acima de 1,5 × 1,6 (1.4.8) */
+    --entre-letras: 0em;
+    --entre-palavras: 0em;
+  }
+
+  html[data-fonte="arial"] { --fonte-texto: var(--fonte-arial); }
+  html[data-fonte="literata"] { --fonte-texto: var(--fonte-literata); }
+
+  html[data-tamanho="115"] { font-size: 115%; }
+  html[data-tamanho="130"] { font-size: 130%; }
+  html[data-tamanho="150"] { font-size: 150%; }
+  html[data-tamanho="175"] { font-size: 175%; }
+  html[data-tamanho="200"] { font-size: 200%; }
+
+  /* Valores da WCAG 1.4.12 ou acima deles */
+  html[data-entrelinha="ampla"] { --entrelinha: 2; --entre-paragrafos: 1.2em; }
+  html[data-espacamento="amplo"] { --entre-letras: 0.12em; --entre-palavras: 0.16em; }
+
+  /* As sílabas são separadas por src/scripts/hifenizacao.js. "auto" é a reserva, se ele não carregar.
+     Em linhas curtas (menos de 35 letras), o texto continua à esquerda: justificado, abriria buracos. */
+  html[data-alinhamento="justificado"]:not([data-linha="curta"]) :is(.texto p, .texto li, .previa-texto p) {
+    text-align: justify; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 6 2 3;
+  }
+  :is(code, .termo) { -webkit-hyphens: manual; hyphens: manual; }
+}

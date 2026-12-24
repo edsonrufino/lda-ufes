@@ -16,6 +16,7 @@
  *
  * No meio do texto:
  *   :destaque[texto]               ênfase na cor do livro
+ *   :termo[palavra]                palavra explicada em conteudo/glossario.yaml
  *   :semquebra[NBR 9050]           trecho que não quebra de linha em telas maiores
  *   @fig-ciclo, @tab-x, @eq-x      referência a uma figura, tabela ou equação (vira "Figura 2.1")
  *
@@ -24,10 +25,11 @@
  * Também permite usar só o nome da imagem: ![texto alternativo](ciclo.svg) procura o arquivo
  * em conteudo/imagens.
  *
- * As classes CSS usadas aqui (lda-*) ficam em src/styles/global.css.
+ * As classes CSS usadas aqui (lda-*) ficam em src/styles/partes/blocos.css.
  */
 import { existsSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
+import { acharTermo } from "../lib/glossario.mjs";
 import GithubSlugger from "github-slugger";
 import { capituloDoArquivo, indiceDoLivro, PREFIXOS } from "./numeracao.mjs";
 
@@ -122,6 +124,15 @@ export default function remarkDiretivas() {
       if (node.type === "textDirective" || node.type === "leafDirective") {
         if (node.type === "textDirective" && node.name === "destaque") {
           node.data = { hName: "strong", hProperties: { className: ["lda-destaque"] } };
+        } else if (node.type === "textDirective" && node.name === "termo") {
+          const nome = node.attributes?.nome || textoDe(node);
+          const verbete = acharTermo(nome);
+          if (verbete) {
+            node.data = { hName: "button", hProperties: { type: "button", className: ["termo"], popovertarget: verbete.id } };
+          } else {
+            avisar(node, `O termo "${nome}" não está em conteudo/glossario.yaml. Ele foi mantido como texto comum.`);
+            node.data = { hName: "span" };
+          }
         } else if (node.type === "textDirective" && node.name === "semquebra") {
           node.data = { hName: "span", hProperties: { className: ["lda-sem-quebra"] } };
         } else {

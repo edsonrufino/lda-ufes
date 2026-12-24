@@ -1,81 +1,34 @@
 ---
+/**
+ * Barra do alto: Sumário, título do livro (leva à capa), Buscar e Ajustes.
+ * Regra 0: ela só fica fixa enquanto ocupa até 25% da altura da janela (src/scripts/leitura.js).
+ */
 import Icone from "../ui/Icone.astro";
-import { botao } from "../ui/botao";
-import PainelAjustes from "../ajustes/PainelAjustes.astro";
-import BuscaCabecalho from "./BuscaCabecalho.astro";
+import { obterLivro } from "../../lib/livro";
 import { url } from "../../lib/url";
 
 interface Props {
-  titulo: string;
-  subtitulo: string;
-  linkInicio?: boolean;
-  busca?: boolean;
   progresso?: boolean;
-  centralizar?: boolean;
 }
-const { titulo, subtitulo, linkInicio = true, busca = true, progresso = true, centralizar = true } = Astro.props;
+const { progresso = false } = Astro.props;
+const livro = await obterLivro();
 ---
 
-<header
-  data-cabecalho
-  class={`bg-theme-background shadow-primary/10 fixed top-0 z-20 data-solto:absolute flex w-full flex-col justify-between shadow-2xl ${progresso ? "pt-4 lg:pt-6" : "py-4 lg:py-6"}`}
->
-  <div class="mx-auto flex w-full max-w-7xl flex-wrap items-center gap-x-2 gap-y-2 px-4 lg:flex-nowrap lg:justify-between lg:px-5">
-    {
-      linkInicio && (
-        <a
-          href={url()}
-          class={`${botao({ variante: "secondary" })} order-2 max-lg:ml-auto max-lg:size-11 max-lg:border-transparent max-lg:p-0 lg:order-1 lg:min-w-3xs`}
-        >
-          <Icone nome="home" class="size-6" />
-          <span class="max-lg:sr-only">Página inicial</span>
-        </a>
-      )
-    }
-    <div class={`order-1 flex min-w-0 flex-1 flex-col lg:order-2 lg:max-w-md lg:flex-none ${centralizar ? "lg:text-center" : ""}`}>
-      <p class="text-xs uppercase lg:text-sm">{subtitulo}</p>
-      <p class="text-primary text-sm leading-tight font-bold break-words uppercase lg:text-lg">{titulo}</p>
+<header class="cabecalho" data-cabecalho>
+  <div class="cab-linha">
+    <!-- Sem JavaScript, leva ao sumário da capa. -->
+    <a class="botao-cab" href={url("#capa-sumario")} data-abrir="dlg-sumario" aria-haspopup="dialog">
+      <Icone nome="sumario" /><span>Sumário</span>
+    </a>
+    <a class="cab-titulo" href={url()}>{livro.titulo}</a>
+    <div class="cab-acoes">
+      <button type="button" class="botao-cab so-com-js" data-abrir="dlg-busca" aria-haspopup="dialog">
+        <Icone nome="busca" /><span>Buscar</span>
+      </button>
+      <button type="button" class="botao-cab so-com-js" data-abrir="dlg-ajustes" aria-haspopup="dialog">
+        <Icone nome="ajustes" /><span>Ajustes</span>
+      </button>
     </div>
-    {busca && <BuscaCabecalho class="order-3" />}
-    <PainelAjustes class="order-4 lg:order-3" />
   </div>
-  {
-    progresso && (
-      <div class="mt-4 h-2 w-full lg:mt-6" aria-hidden="true">
-        <div data-progresso-leitura class="bg-primary h-full w-0" />
-      </div>
-    )
-  }
+  {progresso && <div class="progresso" aria-hidden="true"><span data-progresso></span></div>}
 </header>
-
-<script>
-  // Regra 0: o cabeçalho só fica fixo enquanto ocupa até 25% da altura da janela.
-  // Com texto grande, janela baixa ou zoom alto, ele passa a rolar com a página e não cobre
-  // o conteúdo (WCAG 1.4.10 Reflow, 1.4.4 Redimensionar texto e 2.4.11 Foco não encoberto).
-  //   --lda-altura-cabecalho: espaço reservado no topo da página (sempre a altura real);
-  //   --lda-cabecalho-fixo:   quanto da janela o cabeçalho cobre (a altura real, ou 0 se solto).
-  const LIMITE = 0.25;
-  const cabecalho = document.querySelector<HTMLElement>("[data-cabecalho]");
-  if (cabecalho) {
-    const raiz = document.documentElement.style;
-    const medir = () => {
-      const altura = cabecalho.offsetHeight;
-      const solto = altura > innerHeight * LIMITE;
-      cabecalho.toggleAttribute("data-solto", solto);
-      raiz.setProperty("--lda-altura-cabecalho", `${altura}px`);
-      raiz.setProperty("--lda-cabecalho-fixo", solto ? "0px" : `${altura}px`);
-    };
-    new ResizeObserver(medir).observe(cabecalho);
-    addEventListener("resize", medir);
-    medir();
-  }
-  const barra = document.querySelector<HTMLElement>("[data-progresso-leitura]");
-  if (barra) {
-    const atualizar = () => {
-      const total = document.documentElement.scrollHeight - innerHeight;
-      barra.style.width = `${total > 0 ? Math.min(100, (scrollY / total) * 100) : 0}%`;
-    };
-    addEventListener("scroll", atualizar, { passive: true });
-    atualizar();
-  }
-</script>

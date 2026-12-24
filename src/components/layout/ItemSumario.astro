@@ -1,0 +1,39 @@
+---
+import Icone from "../ui/Icone.astro";
+import { url } from "../../lib/url";
+import type { ItemSumario } from "../../lib/livro";
+
+interface Props {
+  item: ItemSumario;
+  atual?: string;
+}
+const { item, atual } = Astro.props;
+const lista = `secoes-${item.id}`;
+---
+
+<li class="sum-cap" data-cap={item.id}>
+  <div class="sum-linha">
+    <a href={url(item.href)} data-sum={item.id} data-num={item.numero} aria-current={item.id === atual ? "page" : undefined}>
+      {item.titulo}
+    </a>
+    {
+      item.secoes.length > 0 && (
+        <button type="button" class="sum-expandir" aria-expanded="false" aria-controls={lista}>
+          <span>Seções<span class="vh"> de {item.titulo}</span></span>
+          <Icone nome="baixo" />
+        </button>
+      )
+    }
+  </div>
+  {
+    item.secoes.length > 0 && (
+      <ol id={lista} class="sum-secoes" hidden>
+        {item.secoes.map((s) => (
+          <li>
+            <a href={url(`${item.href}#${s.id}`)} data-sum={`${item.id}#${s.id}`}>{s.titulo}</a>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+</li>

@@ -1,0 +1,25 @@
+/* UTILITÁRIOS: classes de apoio e regras que valem sobre todas, como a impressão. */
+@layer utilitarios {
+  /* Só para leitores de tela */
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* Pular para o conteúdo: só aparece com o foco do teclado */
+  .pular {
+    position: absolute; top: -100vh; left: 1rem; z-index: 100; padding: 0.6em 1em;
+    background: var(--primaria); color: var(--sobre-primaria); border-radius: var(--raio); font-weight: 700;
+  }
+  .pular:focus { top: 0.5rem; }
+
+  .dica { color: var(--tinta-suave); font-size: 0.95rem; }
+
+  [hidden] { display: none; }
+  /* Controles que só funcionam com JavaScript */
+  html:not(.js) .so-com-js { display: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none; scroll-behavior: auto; }
+  }
+  @media print {
+    .cabecalho, .tocador, .navegador-busca, .fim-capitulo, .rodape { display: none; }
+  }
+}

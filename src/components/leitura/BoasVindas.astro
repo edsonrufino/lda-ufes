@@ -1,0 +1,39 @@
+---
+/** Boas-vindas em dois passos, na primeira visita. Pode ser fechada a qualquer momento. */
+import Icone from "../ui/Icone.astro";
+import Opcoes from "./Opcoes.astro";
+import Previa from "./Previa.astro";
+---
+
+<dialog id="dlg-bv" class="janela" aria-labelledby="bv-t1" data-total="2">
+  <div class="janela-topo">
+    <p class="passo" data-passo-texto>Passo 1 de 2</p>
+    <button type="button" class="botao" data-fechar><Icone nome="fechar" /><span>Fechar</span></button>
+  </div>
+  <div data-passo="1">
+    <h2 id="bv-t1" tabindex="-1">Boas-vindas! Ajuste o texto antes de começar</h2>
+    <p>Escolha o tamanho, o espaço entre as linhas e as cores. A prévia mostra um trecho com a sua escolha.</p>
+    <Previa contexto="bv" />
+    <Opcoes contexto="bv" chave="tamanho" />
+    <Opcoes contexto="bv" chave="entrelinha" />
+    <Opcoes contexto="bv" chave="tema" />
+    <p class="dica">Fonte, espaço entre letras e outras opções ficam em <strong>Ajustes</strong>.</p>
+  </div>
+  <div data-passo="2" hidden>
+    <h2 id="bv-t2" tabindex="-1">Onde ficam as ferramentas</h2>
+    <ul class="lista-ferramentas">
+      <li><Icone nome="sumario" /><span><strong>Sumário</strong>: capítulos e seções do livro.</span></li>
+      <li><Icone nome="busca" /><span><strong>Buscar</strong>: encontra palavras, mesmo sem acento ou com erro de digitação.</span></li>
+      <li><Icone nome="ajustes" /><span><strong>Ajustes</strong>: tamanho, fonte, espaços e cores. Tem o botão Voltar ao padrão.</span></li>
+      <li><Icone nome="ouvir" /><span><strong>Ouvir</strong>: no início de cada capítulo. Só começa quando você apertar.</span></li>
+    </ul>
+    <p>O sumário fica fechado até você pedir. Se quiser, veja agora.</p>
+    <p><button type="button" class="botao" data-bv-sumario><Icone nome="sumario" /><span>Ver o sumário</span></button></p>
+    <p>Quando você voltar, o livro oferece continuar de onde parou. Para rever estas boas-vindas, use
+      <strong>Ajustes</strong> e depois <strong>Rever as boas-vindas</strong>.</p>
+  </div>
+  <div class="janela-acoes">
+    <button type="button" class="botao" data-bv="voltar" hidden><Icone nome="anterior" /><span>Voltar</span></button>
+    <button type="button" class="botao botao-primario" data-bv="avancar"><span>Continuar</span><Icone nome="proximo" /></button>
+  </div>
+</dialog>

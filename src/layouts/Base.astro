@@ -2,14 +2,23 @@
 import "../styles/global.css";
 import { obterLivro } from "../lib/livro";
 import { url } from "../lib/url";
-import Tutorial from "../components/tutorial/Tutorial.astro";
+import Sumario from "../components/layout/Sumario.astro";
+import Ajustes from "../components/leitura/Ajustes.astro";
+import Busca from "../components/leitura/Busca.astro";
+import BoasVindas from "../components/leitura/BoasVindas.astro";
 
 interface Props {
   /** Título desta página (aparece na aba do navegador antes do nome do livro). */
   titulo?: string;
   descricao?: string;
+  /** Nome do capítulo aberto, se a página for um capítulo. */
+  capitulo?: string;
+  /** Sem as ferramentas do livro (página não encontrada). */
+  simples?: boolean;
 }
-const { titulo, descricao } = Astro.props;
+const { titulo, descricao, capitulo, simples = false } = Astro.props;
+// Protótipos e prévias: LDA_NOINDEX=1 pede aos buscadores para não listar o site.
+const semBuscadores = Boolean(process.env.LDA_NOINDEX);
 const livro = await obterLivro();
 const tituloAba = titulo ? `${titulo} – ${livro.titulo}` : livro.titulo;
 const clarity = livro.analytics.clarity;
@@ -45,31 +54,38 @@ const metadados = {
 ---
 
 <!doctype html>
-<html lang={livro.idioma} class="light">
+<html lang={livro.idioma}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{tituloAba}</title>
     {resumo && <meta name="description" content={resumo} />}
+    {semBuscadores && <meta name="robots" content="noindex" />}
     <script type="application/ld+json" set:html={JSON.stringify(metadados).replace(/</g, "\\u003c")} />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" href={url("favicon.svg")} type="image/svg+xml" />
-    <!-- Aplica as preferências de leitura antes da primeira pintura (evita "piscar" de tema) -->
+    <!-- Aplica os ajustes de leitura antes da primeira pintura (evita "piscar" de tema) -->
     <script is:inline>
       (function () {
-        try {
-          var ls = localStorage, h = document.documentElement;
-          var tema = ls.getItem("lda:tema");
-          if (["light", "dark", "cream"].indexOf(tema) >= 0) h.className = tema;
-          var anim = ls.getItem("lda:sem-animacoes");
-          if (anim === "true" || (anim === null && matchMedia("(prefers-reduced-motion: reduce)").matches))
-            h.classList.add("sem-animacoes");
-          if (ls.getItem("lda:sem-cores") === "true") h.classList.add("sem-cores");
-          var f = ls.getItem("lda:fonte"), l = ls.getItem("lda:letras"), a = ls.getItem("lda:linhas");
-          if (f) h.style.setProperty("--lda-tamanho-fonte", f + "px");
-          if (l) h.style.setProperty("--lda-espaco-letras", l + "em");
-          if (a) h.style.setProperty("--lda-altura-linha", a);
-        } catch (e) {}
+        var h = document.documentElement;
+        h.classList.add("js");
+        var aj = {};
+        try { aj = JSON.parse(localStorage.getItem("lda:ajustes")) || {}; } catch (e) {}
+        var padrao = { tamanho: "100", fonte: "atkinson", entrelinha: "padrao", espacamento: "padrao", tema: "auto", alinhamento: "esquerda" };
+        for (var k in padrao) h.setAttribute("data-" + k, aj[k] || padrao[k]);
+        // "Igual ao aparelho" vira claro ou escuro aqui; src/styles/temas.css só conhece data-cores.
+        var escuro = window.matchMedia("(prefers-color-scheme: dark)");
+        function cores() {
+          var tema = h.getAttribute("data-tema");
+          h.setAttribute("data-cores", tema === "auto" ? (escuro.matches ? "escuro" : "claro") : tema);
+        }
+        cores();
+        escuro.addEventListener("change", cores);
+        new MutationObserver(cores).observe(h, { attributes: true, attributeFilter: ["data-tema"] });
+        var larg = window.innerWidth / (16 * (Number(h.getAttribute("data-tamanho")) / 100 || 1));
+        h.setAttribute("data-largura", larg >= 64 ? "larga" : "estreita");
+        h.setAttribute("data-porte", larg < 40 ? "pequeno" : larg < 64 ? "medio" : "grande");
+        h.setAttribute("data-altura", window.innerHeight < 480 ? "baixa" : "normal");
       })();
     </script>
     {
@@ -84,20 +100,21 @@ const metadados = {
       )
     }
   </head>
-  <body class="text-theme bg-theme-background min-h-dvh">
-    <a
-      href="#conteudo"
-      class="bg-secondary text-on-secondary sr-only z-50 rounded-lg px-4 py-3 font-bold focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
-    >
-      Pular para o conteúdo
-    </a>
+  <body data-base={url()} data-capitulo={capitulo} data-titulo-pagina={titulo ?? livro.titulo}>
+    <a href="#conteudo" class="pular">Pular para o conteúdo</a>
     <slot />
-    <Tutorial />
-    <script>
-      import { iniciarPreferencias } from "../scripts/preferencias";
-      import { iniciarNavegacao } from "../scripts/navegacao";
-      iniciarPreferencias();
-      iniciarNavegacao();
-    </script>
+    {
+      !simples && (
+        <>
+          <Sumario atual={capitulo} />
+          <Busca />
+          <Ajustes />
+          <BoasVindas />
+          <script>
+            import "../scripts/leitura.js";
+          </script>
+        </>
+      )
+    }
   </body>
 </html>

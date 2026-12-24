@@ -15,16 +15,15 @@
   "dependencies": {
     "@astrojs/markdown-remark": "^7.4.0",
     "@astrojs/mdx": "^8.2.0",
-    "@material-design-icons/svg": "^0.14.15",
-    "@tailwindcss/vite": "^4.3.5",
+    "@fontsource/literata": "^5.3.1",
     "astro": "^7.5.0",
     "github-slugger": "^2.0.0",
-    "katex": "^0.19.1",
+    "hyphen": "^1.14.1",
+    "katex": "^0.16.47",
     "rehype-citation": "^2.3.2",
     "rehype-katex": "^7.0.1",
     "remark-directive": "^4.0.0",
     "remark-math": "^6.0.0",
-    "tailwindcss": "^4.3.5",
     "yaml": "^2.9.1"
   },
   "devDependencies": {

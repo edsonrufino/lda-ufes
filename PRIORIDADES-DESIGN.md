@@ -52,7 +52,7 @@ Feita depois de reunir quatro fontes: a **lista preliminar de melhorias** (julho
 
 | Melhoria | Condição | Decisão |
 | --- | --- | --- |
-| Texto justificado | Só com hifenização, como opção em Mais ajustes, para testar. A WCAG 1.4.8 pede texto não justificado como padrão. | D21 |
+| Texto justificado | Só com hifenização, como opção em Mais ajustes, para testar. A WCAG 1.4.8 pede texto não justificado como padrão. O livro separa as sílabas; em linhas curtas, o texto fica à esquerda. | D21, D35 |
 | Libras | VLibras só para termos do glossário, não para o livro todo. Libras humana fica fora por enquanto. | D20 |
 | Troca de fonte | No máximo três fontes. Conferir com participantes a confusão entre "q" e "a" relatada na Atkinson (FON-01). | D17 |
 | Pular para o conteúdo | Visível só com o foco do teclado. A rever nos testes. | D25 |
@@ -76,6 +76,14 @@ Três protótipos navegáveis aplicam a consolidação e só diferem no **jeito 
 | 1 · Leitura em foco | O texto ocupa a tela. Sumário e ajustes abrem em painéis por cima e fecham sozinhos. |
 | 2 · Mapa com tour | No computador, o sumário pode ficar ao lado do texto e os ajustes empurram o texto em vez de cobri-lo. As boas-vindas abrem o sumário e mostram como fechá-lo. |
 | 3 · Do seu jeito | Nada cobre o texto: sumário, busca e ajustes são páginas. No celular, uma barra embaixo reúne Sumário, Buscar, Ouvir e Ajustes. |
+
+## Situação em 23/12/2026
+
+O design do candidato 1 está no modelo (D32). Da lista original abaixo:
+
+- **Atendidos:** 1 (tema do aparelho), 4 e 5 (sem botões flutuantes; alvos de 44 px), 6 e 7 (busca no alto, com título visível), 8 (sem capa, sem bloco vazio), 9 (marca lateral no capítulo atual), 10 (o recurso mudou), 11 (fica a linha, D22), 12 (hifenização como opção, D21), 13 e 14 (nova barra e botões escritos).
+- **Pendentes:** 2 (testar no alto contraste do Windows), 3 (aviso de privacidade, se houver medição de uso), 15 (atalhos na página 404) e 16 (testar a impressão).
+- **VLibras nos termos do glossário:** feito (D20, D34). Falta avaliar a tradução com pessoas surdas.
 
 ## Lista original
 
