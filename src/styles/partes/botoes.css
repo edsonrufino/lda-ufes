@@ -1,0 +1,23 @@
+/* BOTÕES e ícones. */
+@layer componentes {
+  /* .botao: botão comum. .botao-primario: ação principal. .botao-cab: botão da barra do alto. */
+  .botao, .botao-cab {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.45em;
+    min-width: var(--alvo); min-height: var(--alvo); padding: 0.35em 0.9em;
+    font: inherit; font-weight: 700; line-height: 1.3; text-align: start; text-decoration: none;
+    color: var(--primaria); background: var(--fundo);
+    border: 2px solid var(--primaria); border-radius: var(--raio);
+    cursor: pointer;
+  }
+  .botao { max-width: 100%; }
+  :is(.botao, .botao-cab) > span { min-width: 0; overflow-wrap: anywhere; }
+  :is(.botao, .botao-cab):hover { background: var(--ponteiro); }
+
+  .botao-primario { background: var(--primaria); color: var(--sobre-primaria); }
+  .botao-primario:hover { background: var(--primaria); text-decoration: underline; }
+
+  .botao-cab { padding-inline: 0.6em; background: transparent; border-color: var(--borda-botao-cab); }
+  .botao-cab:is([aria-current="page"], [aria-expanded="true"]) { background: var(--nota); border-color: var(--primaria); }
+
+  .icone { flex: none; width: 1.4em; height: 1.4em; }
+}

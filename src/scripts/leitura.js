@@ -50,7 +50,7 @@ let hifens;
 function atualizarHifens() {
   const ligar = ajustes.alinhamento === 'justificado' && raiz.dataset.linha !== 'curta';
   if (!hifens) {
-    // Se o arquivo não carregar, vale a hifenização do navegador (global.css).
+    // Se o arquivo não carregar, vale a hifenização do navegador (preferencias.css).
     if (ligar) import('./hifenizacao.js').then((m) => { hifens = m; manterLeitura(atualizarHifens); }, () => {});
     return;
   }

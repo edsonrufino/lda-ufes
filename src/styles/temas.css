@@ -7,7 +7,7 @@
    3. Salve com o livro aberto (npm run dev). Se faltar algo ou o contraste for baixo, o terminal avisa.
    Mínimos do modelo: 7:1 para texto (WCAG 1.4.6, decisão D15) e 3:1 para bordas e marcas (1.4.11).
 
-   Só nomes (--algo) ficam aqui. As regras de aparência estão em global.css e sempre vencem as deste arquivo.
+   Só nomes (--algo) ficam aqui. As regras de aparência estão em partes/ e sempre vencem as deste arquivo.
 
    O leitor escolhe em Ajustes (data-tema). "Igual ao aparelho" vira claro ou escuro em data-cores,
    no script do início de src/layouts/Base.astro. */

@@ -1,0 +1,111 @@
+/* PAINÉIS E JANELAS: moldura comum, sumário, ajustes e boas-vindas. */
+@layer componentes {
+  /* -------------------- Painéis e janelas */
+  /* .gaveta: painel lateral (Sumário e Ajustes). .janela: caixa no centro (boas-vindas). */
+  dialog {
+    max-width: 100vw; max-height: 100dvh; padding: 0; overscroll-behavior: contain;
+    color: var(--tinta); background: var(--fundo); border: none;
+  }
+  dialog::backdrop { background: var(--veu); }
+
+  .gaveta {
+    width: min(28rem, 100vw); height: 100dvh; margin: 0; padding: 0 1.25rem 1.5rem; overflow: auto;
+    border-inline: var(--contorno) solid var(--borda); box-shadow: var(--sombra);
+  }
+  .gaveta-esq { margin-inline-end: auto; }
+  .gaveta-dir { margin-inline-start: auto; }
+
+  .janela {
+    width: min(44rem, calc(100vw - 1rem)); max-height: calc(100dvh - 1rem); padding: 0 1.5rem 1.25rem; overflow: auto;
+    border: var(--contorno) solid var(--borda); border-radius: var(--raio-grande); box-shadow: var(--sombra);
+  }
+  .janela h2 { margin-top: 0.2em; }
+
+  .gaveta-topo, .janela-topo {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.75rem 0;
+  }
+  .gaveta-topo h2 { margin: 0; font-size: 1.35rem; }
+  .janela-acoes { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; margin-top: 1rem; }
+
+  html[data-porte="pequeno"] .gaveta { width: 100vw; }
+  html[data-porte="pequeno"] :is(.janela, .gaveta) { padding-inline: 1rem; }
+
+  /* -------------------- Sumário */
+  /* Sumário do painel lateral (.sumario) e sumário completo da capa (.sumario-capa). */
+  .sumario, .sum-secoes, .sumario-capa, .sumario-capa ol { margin: 0; padding: 0; list-style: none; }
+  .sumario-capa { margin-bottom: var(--entre-paragrafos); }
+
+  .sumario > li { border-bottom: 1px solid var(--borda-suave); }
+  .sum-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.25rem; }
+  .sumario a {
+    display: flex; flex: 1 1 8rem; align-items: center; min-width: 0; min-height: var(--alvo); padding: 0.35em 0.6em;
+    color: var(--tinta); text-decoration: none; border-radius: 6px;
+  }
+  .sumario a:hover { text-decoration: underline; }
+  .sumario a[aria-current] { color: var(--primaria); font-weight: 700; box-shadow: inset 4px 0 0 var(--primaria); }
+  .sumario a[data-num]::before { content: attr(data-num) ". "; margin-inline-end: 0.3em; }
+  .sum-secoes a { padding-inline-start: 1.6em; font-size: 0.95em; }
+
+  /* Mostra e esconde as seções de um capítulo */
+  .sum-expandir {
+    display: inline-flex; align-items: center; gap: 0.2em; min-width: var(--alvo); min-height: var(--alvo); padding: 0 0.5em;
+    font: inherit; font-size: 0.85em; color: var(--primaria); background: none;
+    border: 2px solid transparent; border-radius: var(--raio-pequeno); cursor: pointer;
+  }
+  .sum-expandir:hover { border-color: var(--borda-suave); }
+  .sum-expandir .icone { transition: transform 0.15s; }
+  .sum-expandir[aria-expanded="true"] .icone { transform: rotate(180deg); }
+
+  /* Nome de uma parte do livro */
+  .parte { margin: 0.8em 0 0.2em; color: var(--secundaria); font-weight: 700; }
+
+  .sumario-capa > li { margin-bottom: 0.8em; }
+  .sumario-capa > li > a { font-weight: 700; }
+  .sumario-capa ol { margin-top: 0.3em; padding-inline-start: 1.2em; }
+  .sumario-capa ol li { margin: 0.2em 0; }
+
+  /* -------------------- Ajustes */
+  .grupo { margin: 0 0 1.2rem; padding: 0; border: none; }
+  .grupo legend { margin-bottom: 0.4rem; padding: 0; font-weight: 700; }
+
+  .opcoes { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .opcoes label {
+    display: inline-flex; align-items: center; gap: 0.5em; min-height: var(--alvo); max-width: 100%; padding: 0.3em 0.8em;
+    background: var(--fundo); border: 2px solid var(--borda); border-radius: 999px; cursor: pointer;
+  }
+  .opcoes label:has(input:checked) {
+    background: var(--nota); border-color: var(--primaria); outline: var(--contorno-escolhido); font-weight: 700;
+  }
+  .opcoes label > span { min-width: 0; overflow-wrap: anywhere; }
+  .opcoes input { flex: none; width: 1.15em; height: 1.15em; margin: 0; accent-color: var(--primaria); }
+  /* Cada fonte aparece escrita com ela mesma */
+  .op-fonte-atkinson span { font-family: var(--fonte-atkinson); }
+  .op-fonte-arial span { font-family: var(--fonte-arial); }
+  .op-fonte-literata span { font-family: var(--fonte-literata); }
+
+  .previa {
+    margin: 0 0 1.25rem; padding: 0.75rem 1rem;
+    background: var(--fundo); border: 2px dashed var(--borda); border-radius: var(--raio);
+  }
+  .previa-titulo { margin: 0 0 0.4rem; color: var(--tinta-suave); font-size: 0.9rem; font-weight: 700; }
+  .previa-texto { font-size: 1.125rem; }
+  .previa-texto p { margin: 0 0 var(--entre-paragrafos); }
+  .previa-texto p:last-child { margin-bottom: 0; }
+
+  .mais-ajustes { margin: 0 0 1.2rem; }
+  .mais-ajustes summary {
+    display: flex; align-items: center; min-height: var(--alvo);
+    color: var(--primaria); font-weight: 700; cursor: pointer;
+  }
+  .ajustes-acoes { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+  .ajustes-aviso { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+  /* Vazio, não ocupa espaço, mas continua na página para o leitor de tela anunciar o aviso (4.1.3) */
+  .ajustes-aviso:empty { margin: 0; }
+
+  /* -------------------- Boas-vindas */
+  .passo { margin: 0; color: var(--tinta-suave); font-weight: 700; }
+  .lista-ferramentas { padding: 0; list-style: none; }
+  .lista-ferramentas li { display: flex; align-items: flex-start; gap: 0.75em; margin-bottom: 0.8em; }
+  .lista-ferramentas li > span { min-width: 0; overflow-wrap: anywhere; }
+  .lista-ferramentas .icone { margin-top: 0.1em; color: var(--primaria); }
+}

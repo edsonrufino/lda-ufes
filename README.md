@@ -114,7 +114,7 @@ Esta parte é para quem vai mudar o visual ou o funcionamento do modelo.
 
 ### Tecnologias
 
-O modelo usa o [Astro](https://astro.build), que gera um site estático: cada capítulo vira uma página HTML pronta. O visual usa CSS simples, em dois arquivos: `src/styles/temas.css` (cores, fontes e cantos) e `src/styles/global.css` (todo o resto). As equações usam KaTeX e são entregues em MathML. Os capítulos são escritos em Markdown, com blocos `:::` para notas, figuras, tabelas e outros recursos (`src/plugins/remark-diretivas.mjs`). Arquivos `.mdx` continuam aceitos para casos excepcionais. Figuras, tabelas e equações são numeradas na conversão (`src/plugins/numeracao.mjs`). O importador (`scripts/importar.mjs`) converte `.docx` com o Pandoc e ajusta o resultado com o unified/remark. As citações usam o rehype-citation com o estilo ABNT da Citation Style Language (`src/citacao/`, licença CC BY-SA 3.0).
+O modelo usa o [Astro](https://astro.build), que gera um site estático: cada capítulo vira uma página HTML pronta. O visual usa CSS simples: `src/styles/temas.css` guarda cores, fontes e cantos, e a pasta `src/styles/partes/` guarda o resto, um arquivo por assunto. As equações usam KaTeX e são entregues em MathML. Os capítulos são escritos em Markdown, com blocos `:::` para notas, figuras, tabelas e outros recursos (`src/plugins/remark-diretivas.mjs`). Arquivos `.mdx` continuam aceitos para casos excepcionais. Figuras, tabelas e equações são numeradas na conversão (`src/plugins/numeracao.mjs`). O importador (`scripts/importar.mjs`) converte `.docx` com o Pandoc e ajusta o resultado com o unified/remark. As citações usam o rehype-citation com o estilo ABNT da Citation Style Language (`src/citacao/`, licença CC BY-SA 3.0).
 
 ### Mudar as cores do livro
 
@@ -126,7 +126,7 @@ Edite só o arquivo `src/styles/temas.css`. Ele tem uma lista de cores para cada
 
 Se faltar uma cor, uma chave ou um ponto e vírgula, ou se o contraste for baixo, o terminal mostra um aviso que diz o tema, a cor e o mínimo. No GitHub, o mesmo aviso impede a publicação.
 
-Não é preciso mexer em `global.css`. Um erro ali pode desarrumar o livro inteiro.
+Não é preciso mexer nos outros arquivos de `src/styles`. Um erro ali pode desarrumar o livro inteiro.
 
 ### Comandos
 

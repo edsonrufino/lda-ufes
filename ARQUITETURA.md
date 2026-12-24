@@ -30,7 +30,7 @@ O LDA é um site estático gerado pelo [Astro](https://astro.build). Na geraçã
 | `src/components/` | Peças da interface, agrupadas por área (`layout`, `leitura`, `inicio`, `ui`) | Quem mantém o modelo |
 | `src/scripts/` | JavaScript do navegador: leitura (ajustes, sumário, voz, posição) e busca | Quem mantém o modelo |
 | `src/styles/temas.css` | **Identidade do livro**: cores dos três temas, fontes e cantos | Quem cuida do visual de cada livro |
-| `src/styles/global.css` | Todo o resto do CSS, sem framework: ajustes do leitor, texto, componentes | Quem mantém o modelo |
+| `src/styles/partes/` | O resto do CSS, sem framework, um arquivo por assunto | Quem mantém o modelo |
 | `src/citacao/` | Estilo ABNT e idioma das citações (CSL, licença CC BY-SA 3.0) | Raramente |
 | `scripts/` | Importador e teste de acessibilidade (Node.js) | Quem mantém o modelo |
 | `.github/workflows/` | Testes automáticos, prévia no Pages e pacote de cada versão | Quem mantém o modelo |
@@ -67,7 +67,7 @@ A **numeração** precisa conhecer o livro inteiro (para `@fig-` apontar para ou
 ### Como acrescentar um novo tipo de bloco
 
 1. Em `src/plugins/remark-diretivas.mjs`, inclua o nome em `BLOCOS` e escreva a transformação, seguindo os blocos que já existem. Use elementos HTML com significado (`aside`, `section`, `figure`) e, se precisar de ARIA, siga o [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/).
-2. Em `src/styles/global.css`, crie o estilo na camada `componentes`, usando só as cores de `temas.css` (`var(--nota)`, `var(--primaria)`...). Se precisar de uma cor nova, crie-a nos três temas e acrescente o par em `src/plugins/conferir-temas.mjs`.
+2. Em `src/styles/partes/blocos.css`, crie o estilo, usando só as cores de `temas.css` (`var(--nota)`, `var(--primaria)`...). Se precisar de uma cor nova, crie-a nos três temas e acrescente o par em `src/plugins/conferir-temas.mjs`.
 3. Mostre o bloco em `conteudo/capitulos/guia-de-recursos.md` (o teste de acessibilidade abre essa página).
 4. Documente no [AUTORIA.md](AUTORIA.md), seção 9.
 5. Se o autor puder marcá-lo no Word, acrescente o marcador em `MARCADORES` (`scripts/importar.mjs`) e no guia [para autores](para-autores/como-preparar-seu-texto.md).
@@ -82,11 +82,26 @@ A **numeração** precisa conhecer o livro inteiro (para `@fig-` apontar para ou
 - `src/scripts/vlibras.js`: abre o VLibras oficial a partir do glossário. O serviço só é carregado depois do clique, de `vlibras.gov.br`, que entrega os arquivos pela rede jsDelivr. Se a rede da instituição bloquear um dos dois, o botão mostra um erro. O script usa duas partes internas do VLibras (`window.vlibras.translateAndPlay` e a marca `__vlibrasSyntheticClick`). Se o VLibras mudar, é aqui que se ajusta. O teste do GitHub usa um VLibras simulado; confira o real a cada nova versão do modelo.
 - `src/lib/glossario.mjs`: lê `conteudo/glossario.yaml` para o `:termo[...]` e para as caixas de explicação.
 
-### CSS: dois arquivos e camadas
+### CSS: um arquivo para editar e as partes
 
 - **`temas.css`** só tem variáveis (`--primaria`, `--fundo`...). É o único que conhece os temas. O script de `Base.astro` transforma a escolha "igual ao aparelho" em `data-cores="claro"` ou `"escuro"`, por isso cada paleta é escrita uma vez só.
-- **`global.css`** usa essas variáveis e tem uma seção para cada parte da interface. No papel, o livro sai sempre com as cores do tema claro.
-- **Camadas (`@layer`)**: `terceiros`, `temas`, `preferencias`, `base`, `texto`, `componentes`, `utilitarios`. A última sempre vence a anterior, então não se usa `!important`. Uma regra escrita por engano em `temas.css` perde para as de `global.css` e não desarruma a página.
+- **`partes/`** usa essas variáveis:
+
+  | Arquivo | O que tem |
+  | --- | --- |
+  | `preferencias.css` | O que muda quando o leitor escolhe algo em Ajustes |
+  | `base.css` | Página, elementos comuns do HTML, foco e campos |
+  | `texto.css` | Coluna de leitura, o que vem do Markdown e os realces da voz e da busca |
+  | `blocos.css` | Os blocos `:::nota`, `:::figura`, `:termo` e outros |
+  | `botoes.css` | Botões e ícones |
+  | `barra.css` | A barra do livro e a linha de progresso |
+  | `paineis.css` | Painéis, sumário, ajustes e boas-vindas |
+  | `leitura.css` | Voz alta, busca e glossário |
+  | `capa.css` | Capa, ficha catalográfica e rodapé |
+  | `utilitarios.css` | Classes de apoio, movimento reduzido e impressão |
+
+- **`global.css`** só junta os arquivos, na ordem certa. No papel, o livro sai sempre com as cores do tema claro.
+- **Camadas (`@layer`)**: `terceiros`, `temas`, `preferencias`, `base`, `texto`, `componentes`, `utilitarios`. A última sempre vence a anterior, então não se usa `!important`. Uma regra escrita por engano em `temas.css` perde para as de `partes/` e não desarruma a página.
 - **`src/plugins/conferir-temas.mjs`** confere `temas.css` a cada geração do site: sintaxe, cores que faltam e contraste (7:1 para texto, 3:1 para bordas e marcas). Com `LDA_ESTRITO=1`, o aviso vira erro.
 
 ### Texto justificado

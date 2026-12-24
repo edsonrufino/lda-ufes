@@ -1,0 +1,23 @@
+/* CAPA, ficha catalográfica e rodapé. */
+@layer componentes {
+  /* -------------------- Capa */
+  .capa-imagem { display: block; width: 100%; max-height: 16rem; object-fit: cover; }
+  .autores { padding: 0; color: var(--tinta-suave); list-style: none; }
+  .autores li { margin: 0; }
+
+  /* Continuar de onde parou */
+  .continuar {
+    margin: 1.5rem 0; padding: 1rem 1.2rem;
+    background: var(--nota); border-left: 6px solid var(--primaria); border-radius: var(--raio);
+  }
+  .continuar-rotulo { margin: 0 0 0.5rem; font-weight: 700; }
+
+  /* Ficha catalográfica */
+  .ficha { margin-top: 3rem; padding: 1rem 1.2rem; font-size: 0.95rem; border: 1px solid var(--borda-suave); border-radius: var(--raio); }
+  .ficha p { margin: 0 0 0.6em; }
+  .ficha-cabecalho, .ficha-rodape { text-align: center; }
+
+  /* -------------------- Rodapé */
+  .rodape { padding: 1rem 1.25rem; font-size: 0.95rem; text-align: center; background: var(--superficie); border-top: 1px solid var(--borda); }
+  .rodape p { margin: 0; }
+}

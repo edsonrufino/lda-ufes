@@ -25,7 +25,7 @@
  * Também permite usar só o nome da imagem: ![texto alternativo](ciclo.svg) procura o arquivo
  * em conteudo/imagens.
  *
- * As classes CSS usadas aqui (lda-*) ficam em src/styles/global.css.
+ * As classes CSS usadas aqui (lda-*) ficam em src/styles/partes/blocos.css.
  */
 import { existsSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";

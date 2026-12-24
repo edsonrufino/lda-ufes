@@ -1,0 +1,54 @@
+/* BASE: página, elementos comuns do HTML, foco e campos. */
+@layer base {
+  :root {
+    --alvo: 44px;          /* tamanho mínimo de botões e links de controle (WCAG 2.5.5) */
+    --altura-topo: 0px;    /* medidas por src/scripts/leitura.js (regra 0) */
+    --altura-nav: 0px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    /* O item em foco nunca fica atrás das barras fixas (2.4.11) */
+    scroll-padding-top: calc(var(--altura-topo) + 1rem);
+    scroll-padding-bottom: calc(var(--altura-nav) + 1rem);
+  }
+  body {
+    margin: 0;
+    background: var(--fundo);
+    color: var(--tinta);
+    font-family: var(--fonte-texto);
+    font-size: 1rem;
+    line-height: var(--entrelinha);
+    overflow-wrap: break-word;
+  }
+  /* Repetido em cada elemento de texto para que o "em" siga o tamanho da letra dele, e não o da página */
+  body, h1, h2, h3, h4, h5, h6, p, li, dt, dd, th, td, blockquote, figcaption, caption {
+    letter-spacing: var(--entre-letras);
+    word-spacing: var(--entre-palavras);
+  }
+
+  /* Foco */
+  :focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+  /* Destino de um link ou da busca: recebe o foco para o leitor de tela, sem contorno */
+  [tabindex="-1"]:focus:not(:focus-visible), main:focus, [data-bloco]:focus { outline: none; }
+
+  /* Texto */
+  h1, h2, h3, h4, h5, h6 { line-height: 1.3; margin: 1.8em 0 0.6em; overflow-wrap: anywhere; }
+  h1 { font-size: 2rem; margin-top: 0.3em; }
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.25rem; }
+  a { color: var(--primaria); text-underline-offset: 0.18em; text-decoration-thickness: 0.08em; }
+  a:hover { text-decoration-thickness: 0.16em; }
+  img { max-width: 100%; height: auto; }
+  figure { margin-inline: 0; }
+
+  /* Campos. Nada fica mais largo que a tela, mesmo com letra a 200% (1.4.10, 1.4.12) */
+  select, input[type="search"] {
+    min-height: var(--alvo); max-width: 100%; padding: 0.3em 0.5em;
+    font: inherit; letter-spacing: inherit; word-spacing: inherit;
+    color: var(--tinta); background: var(--fundo);
+    border: 2px solid var(--borda); border-radius: var(--raio-pequeno);
+  }
+  select { min-width: 0; text-overflow: ellipsis; }
+}

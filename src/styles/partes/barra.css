@@ -1,0 +1,36 @@
+/* BARRA DO ALTO e linha de progresso. */
+@layer componentes {
+  .cabecalho {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--superficie); border-bottom: 1px solid var(--borda);
+  }
+  .cabecalho.solto { position: static; }
+  .cab-linha {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem;
+    max-width: 90rem; margin-inline: auto; padding: 0.35rem 0.75rem;
+  }
+  .cab-titulo {
+    display: flex; flex: 1 1 12rem; align-items: center; min-height: var(--alvo); padding: 0.4em 0.25em;
+    color: var(--tinta); font-weight: 700; text-decoration: none;
+  }
+  .cab-titulo:hover { text-decoration: underline; }
+  .cab-acoes { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+
+  /* Quanto do capítulo já foi lido */
+  .progresso { height: 4px; }
+  .progresso span {
+    display: block; width: 100%; height: 100%; background: var(--primaria);
+    transform: scaleX(0); transform-origin: left;
+  }
+
+  /* Celular em pé: o nome do botão vai para baixo do ícone */
+  html[data-porte="pequeno"] .cab-linha { gap: 0 0.15rem; padding-inline: 0.4rem; }
+  html[data-porte="pequeno"] .cab-titulo { flex-basis: 5rem; font-size: 0.95rem; line-height: 1.25; }
+  html[data-porte="pequeno"] .botao-cab { flex-direction: column; gap: 0; min-width: 3.6rem; padding: 0.1em 0.3em; font-size: 0.85rem; }
+
+  /* Celular deitado: a barra fica o mais baixa possível */
+  html[data-altura="baixa"] .cab-linha { padding-block: 0; }
+  html[data-altura="baixa"] .cab-titulo { padding-block: 0.1em; line-height: 1.25; }
+  html[data-altura="baixa"] .botao-cab { flex-direction: row; gap: 0.3em; }
+  html[data-altura="baixa"] .progresso { height: 3px; }
+}

@@ -1,0 +1,45 @@
+/* TEXTO: coluna de leitura, o que vem do Markdown e os realces da voz e da busca. */
+@layer texto {
+  /* 46ch dá em média 66 letras: a unidade ch mede o "0", mais largo que a letra média. Vale em qualquer aparelho. */
+  .texto { max-width: calc(46ch + 2.5rem); margin-inline: auto; padding: 1.5rem 1.25rem 3rem; }
+  .capitulo, .capa { font-size: 1.125rem; }
+
+  .texto p, .texto li { margin: 0 0 var(--entre-paragrafos); }
+  .texto ul, .texto ol { margin: 0 0 var(--entre-paragrafos); padding-inline-start: 1.5em; }
+  blockquote { margin: 0 0 var(--entre-paragrafos); padding-inline-start: 1.2em; border-left: 4px solid var(--borda-suave); }
+
+  /* Fundo claro fixo: a imagem continua legível em qualquer tema (CON-05) */
+  .texto img {
+    display: block; padding: 0.75em;
+    background: #fff; border: 1px solid var(--borda-suave); border-radius: var(--raio);
+  }
+  figcaption { margin-top: 0.6em; font-weight: 700; }
+
+  table { min-width: 100%; border-collapse: collapse; }
+  caption { margin-bottom: 0.5em; text-align: start; }
+  th, td { padding: 0.4em 0.7em; border: 1px solid var(--borda); text-align: start; vertical-align: top; }
+  th { background: var(--superficie); }
+
+  code {
+    padding: 0.1em 0.3em; border-radius: 4px; background: var(--superficie);
+    font-family: var(--fonte-codigo); font-size: 0.9em; overflow-wrap: anywhere;
+  }
+  pre { padding: 0.75em; border-radius: var(--raio); background: var(--superficie); overflow-x: auto; }
+  pre code { padding: 0; overflow-wrap: normal; }
+  .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+
+  /* Realces dentro do texto (CSS Custom Highlight API): voz alta e busca */
+  ::highlight(tts-frase) { background-color: var(--realce-frase); color: var(--tinta); }
+  ::highlight(tts-palavra) {
+    background-color: var(--realce-palavra); color: var(--tinta-realce);
+    text-decoration: underline; text-decoration-thickness: 2px;
+  }
+  ::highlight(busca) { background-color: var(--realce-busca); color: var(--tinta-busca); }
+  ::highlight(busca-atual) {
+    background-color: var(--realce-busca-atual); color: var(--tinta-realce);
+    text-decoration: underline; text-decoration-thickness: 3px;
+  }
+  @media (forced-colors: active) {
+    ::highlight(tts-palavra), ::highlight(busca-atual), ::highlight(busca) { background-color: Highlight; color: HighlightText; }
+  }
+}
