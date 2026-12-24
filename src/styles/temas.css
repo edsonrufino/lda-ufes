@@ -1,0 +1,141 @@
+/* IDENTIDADE DO LIVRO: cores, fontes e cantos.
+   É o único arquivo que conhece os temas. Os outros usam só os nomes daqui: var(--primaria), por exemplo.
+
+   Como mudar uma cor:
+   1. Troque só o código depois dos dois-pontos (#rrggbb) e mantenha o ponto e vírgula.
+   2. Faça o mesmo nos três temas: claro, escuro e contraste. Os nomes são iguais.
+   3. Salve com o livro aberto (npm run dev). Se faltar algo ou o contraste for baixo, o terminal avisa.
+   Mínimos do modelo: 7:1 para texto (WCAG 1.4.6, decisão D15) e 3:1 para bordas e marcas (1.4.11).
+
+   Só nomes (--algo) ficam aqui. As regras de aparência estão em global.css e sempre vencem as deste arquivo.
+
+   O leitor escolhe em Ajustes (data-tema). "Igual ao aparelho" vira claro ou escuro em data-cores,
+   no script do início de src/layouts/Base.astro. */
+
+/* ---------------------------------------------------------------- claro (padrão e impressão) */
+:root {
+  color-scheme: light;
+
+  /* Superfícies */
+  --fundo: #fdfcfa;               /* página */
+  --superficie: #f3f1ec;          /* barra do alto, tocador, rodapé, código */
+  --nota: #e9f2f1;                /* notas e item escolhido */
+  --atividade: #f7eeee;           /* atividades e caixas de cuidado */
+  --ponteiro: var(--nota);        /* botão sob o ponteiro do mouse */
+
+  /* Texto */
+  --tinta: #1d1d1b;
+  --tinta-suave: #4a4a46;         /* legendas, dicas e subtítulos */
+
+  /* Cores da marca */
+  --primaria: #005a5a;            /* links, botões e títulos de destaque */
+  --sobre-primaria: #ffffff;      /* texto sobre a primária */
+  --secundaria: #a92020;          /* número do capítulo, partes e atividades */
+  --atencao: #8a5a00;
+  --sucesso: #1f6b2a;
+  --foco: var(--primaria);        /* contorno do elemento em foco */
+
+  /* Linhas */
+  --borda: #7a8088;               /* campos e controles: precisa de 3:1 */
+  --borda-suave: #d5d2cb;         /* divisórias, só decorativas */
+  --contorno: 0px;                /* borda extra em caixas e janelas (alto contraste) */
+  --marca-bloco: initial;         /* cor única para a faixa lateral das caixas (alto contraste) */
+  --borda-botao-cab: transparent; /* borda dos botões da barra do alto */
+  --contorno-escolhido: none;     /* reforço da opção escolhida nos Ajustes */
+
+  /* Realces no texto */
+  --realce-frase: #d8ecea;        /* leitura em voz alta: frase */
+  --realce-palavra: #ffe58a;      /* leitura em voz alta: palavra */
+  --realce-busca: #fff1b3;
+  --realce-busca-atual: #ffc46b;
+  --tinta-realce: #1d1d1b;        /* texto sobre a palavra lida e o resultado atual */
+  --tinta-busca: #1d1d1b;         /* texto sobre os outros resultados */
+
+  /* Sombras */
+  --sombra: 0 6px 24px rgb(0 0 0 / 0.18);
+  --veu: rgb(0 0 0 / 0.55);       /* escurece a página atrás das janelas */
+  --veu-leve: rgb(0 0 0 / 0.25);  /* atrás da caixa do glossário */
+
+  /* Fontes. No máximo três (D17); a padrão é a Atkinson. */
+  --fonte-atkinson: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", Verdana, system-ui, sans-serif;
+  --fonte-arial: Arial, "Liberation Sans", Arimo, Helvetica, sans-serif;
+  --fonte-literata: Literata, Georgia, "Times New Roman", serif;
+  --fonte-codigo: ui-monospace, Menlo, Consolas, monospace;
+
+  /* Cantos */
+  --raio-pequeno: 8px;
+  --raio: 10px;
+  --raio-grande: 14px;
+}
+
+/* Os outros temas valem só na tela: no papel, o livro sai sempre com letra escura. */
+@media screen {
+  /* -------------------------------------------------------------- escuro
+     Escuro profundo, com letras claras, mas não brancas (TEM-01, SUG-15) */
+  html[data-cores="escuro"] {
+    color-scheme: dark;
+
+    --fundo: #141618;
+    --superficie: #1d2023;
+    --nota: #1d2a2a;
+    --atividade: #2a2020;
+
+    --tinta: #d9d6cf;
+    --tinta-suave: #b6b2ac;
+
+    --primaria: #5cc8b4;
+    --sobre-primaria: #0b1414;
+    --secundaria: #ff8f8f;
+    --atencao: #e8b35a;
+    --sucesso: #7fd08a;
+
+    --borda: #7c848e;
+    --borda-suave: #3a3f45;
+
+    --realce-frase: #20383a;
+    --realce-palavra: #e8c95a;
+    --realce-busca: #4d4318;
+    --realce-busca-atual: #e8c95a;
+    --tinta-realce: #141618;
+    --tinta-busca: #f2efe6;
+
+    --sombra: 0 6px 24px rgb(0 0 0 / 0.6);
+  }
+
+  /* -------------------------------------------------------------- alto contraste
+     Preto, branco e amarelo. As caixas não têm cor de fundo: quem as separa é a borda. */
+  html[data-cores="contraste"] {
+    color-scheme: dark;
+
+    --fundo: #000;
+    --superficie: #000;
+    --nota: #000;
+    --atividade: #000;
+    --ponteiro: #333;
+
+    --tinta: #fff;
+    --tinta-suave: #fff;
+
+    --primaria: #ffe14d;
+    --sobre-primaria: #000;
+    --secundaria: #ffe14d;
+    --atencao: #ffe14d;
+    --sucesso: #ffe14d;
+
+    --borda: #fff;
+    --borda-suave: #fff;
+    --contorno: 2px;
+    --marca-bloco: var(--borda);
+    --borda-botao-cab: var(--borda);
+    --contorno-escolhido: 3px solid var(--primaria);
+
+    --realce-frase: #1b3a8c;
+    --realce-palavra: #ffe14d;
+    --realce-busca: #ffe14d;
+    --realce-busca-atual: #00e5ff;
+    --tinta-realce: #000;
+    --tinta-busca: #000;
+
+    --sombra: none;
+  }
+}

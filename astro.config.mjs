@@ -11,6 +11,7 @@ import remarkDiretivas, { rehypeLegendaTabela } from "./src/plugins/remark-diret
 import rehypeIds from "./src/plugins/rehype-ids.mjs";
 import rehypeCitation from "rehype-citation";
 import rehypeReferencias from "./src/plugins/rehype-referencias.mjs";
+import conferirTemas from "./src/plugins/conferir-temas.mjs";
 import { existsSync } from "node:fs";
 
 /**
@@ -60,5 +61,5 @@ export default defineConfig({
       rehypePlugins: [rehypeLegendaTabela, ...citacoes, rehypeIds, [rehypeKatex, { output: "htmlAndMathml", strict: false }]],
     }),
   },
-  integrations: [mdx()],
+  integrations: [mdx(), conferirTemas()],
 });

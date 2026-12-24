@@ -72,6 +72,15 @@ const metadados = {
         try { aj = JSON.parse(localStorage.getItem("lda:ajustes")) || {}; } catch (e) {}
         var padrao = { tamanho: "100", fonte: "atkinson", entrelinha: "padrao", espacamento: "padrao", tema: "auto", alinhamento: "esquerda" };
         for (var k in padrao) h.setAttribute("data-" + k, aj[k] || padrao[k]);
+        // "Igual ao aparelho" vira claro ou escuro aqui; src/styles/temas.css só conhece data-cores.
+        var escuro = window.matchMedia("(prefers-color-scheme: dark)");
+        function cores() {
+          var tema = h.getAttribute("data-tema");
+          h.setAttribute("data-cores", tema === "auto" ? (escuro.matches ? "escuro" : "claro") : tema);
+        }
+        cores();
+        escuro.addEventListener("change", cores);
+        new MutationObserver(cores).observe(h, { attributes: true, attributeFilter: ["data-tema"] });
         var larg = window.innerWidth / (16 * (Number(h.getAttribute("data-tamanho")) / 100 || 1));
         h.setAttribute("data-largura", larg >= 64 ? "larga" : "estreita");
         h.setAttribute("data-porte", larg < 40 ? "pequeno" : larg < 64 ? "medio" : "grande");
