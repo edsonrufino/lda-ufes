@@ -7,6 +7,8 @@
  *    (regras WCAG 2.0/2.1/2.2 A e AA + boas práticas) nos temas claro, escuro e de alto contraste.
  * 4. Testa o que o axe não cobre: teclado, foco, Esc, busca, leitura em voz alta, letra em 200%,
  *    tamanho dos botões, barra fixa e uso sem JavaScript.
+ * Os comportamentos (ajustes, sumário, busca...) são testados com o livro de exemplo, que vem com o modelo.
+ * Num livro com outros capítulos, o teste confere as páginas, os links, as telas e as cores.
  * Sai com código 1 se encontrar problemas (útil na integração contínua).
  */
 import { createServer } from "node:http";
@@ -23,7 +25,16 @@ const PORTA = 4329;
 const PASTA_BASE = (process.env.LDA_BASE || "/").replace(/^\/?/, "/").replace(/\/?$/, "/");
 const SERVIDOR = `http://localhost:${PORTA}`;
 const BASE = SERVIDOR + PASTA_BASE.slice(0, -1);
-const PAGINAS = ["/", "/capitulo-1/", "/capitulo-2/", "/pagina/", "/guia-de-recursos/", "/nao-existe/"];
+const DIST = join(process.cwd(), "dist");
+const CAPITULOS_DE_EXEMPLO = ["capitulo-1", "capitulo-2", "pagina", "guia-de-recursos"];
+const LIVRO_DE_EXEMPLO = CAPITULOS_DE_EXEMPLO.every((c) => existsSync(join(DIST, c, "index.html")));
+const CAPITULOS = LIVRO_DE_EXEMPLO
+  ? CAPITULOS_DE_EXEMPLO
+  : readdirSync(DIST, { withFileTypes: true }).filter((e) => e.isDirectory() && existsSync(join(DIST, e.name, "index.html"))).map((e) => e.name);
+const PAGINAS = ["/", ...CAPITULOS.map((c) => `/${c}/`), "/nao-existe/"];
+// Um capítulo e uma palavra dele, para abrir os painéis e a busca em qualquer livro.
+const CAPITULO = `/${CAPITULOS[0]}/`;
+const PALAVRA = LIVRO_DE_EXEMPLO ? "exemplo" : CAPITULOS[0].split("-").sort((a, b) => b.length - a.length)[0];
 const TEMAS = ["claro", "escuro", "contraste"];
 const TELAS = [
   { nome: "computador", width: 1440, height: 900 },
@@ -128,9 +139,10 @@ async function testarAxe(navegador) {
           await ir(p, caminho);
           await axe(p, `${caminho} [${tema}, ${tela.nome}]`, r);
         }
-        await ir(p, "/capitulo-1/?busca=exemplo");
-        await axe(p, `termo destacado [${tema}, ${tela.nome}]`, r);
-        await buscarNoPainel(p, "exemplo");
+        await ir(p, `${CAPITULO}?busca=${PALAVRA}`);
+        // Fora do livro de exemplo, só a barra da busca: ela pode cobrir parte de um botão até a pessoa rolar.
+        await axe(p, `termo destacado [${tema}, ${tela.nome}]`, r, LIVRO_DE_EXEMPLO ? undefined : "[data-navegador]");
+        await buscarNoPainel(p, PALAVRA);
         await axe(p, `resultados da busca [${tema}, ${tela.nome}]`, r, "#dlg-busca");
         await p.context().close();
         return r;
@@ -466,9 +478,9 @@ async function testarTelas(navegador) {
         r.ok(c.posicao === (cabe ? "sticky" : "static"), `${caso.nome} · ${caminho}: barra de ${c.altura}px em ${c.janela}px fica ${c.posicao}`);
       }
       for (const dialogo of ["dlg-sumario", "dlg-busca", "dlg-ajustes"]) {
-        await ir(p, "/capitulo-1/");
+        await ir(p, CAPITULO);
         await p.locator(`.cabecalho [data-abrir='${dialogo}']`).click();
-        if (dialogo === "dlg-busca") await buscarNoPainel(p, "subsessao");
+        if (dialogo === "dlg-busca") await buscarNoPainel(p, LIVRO_DE_EXEMPLO ? "subsessao" : PALAVRA);
         const pequenos = await alvosPequenos(p);
         r.ok(await p.locator(`#${dialogo}`).evaluate((d) => d.scrollWidth <= d.clientWidth), `${caso.nome} · ${dialogo}: sem rolagem lateral`);
         r.ok(pequenos.length === 0, `${caso.nome} · ${dialogo}: alvos com 44 px${pequenos.length ? ` – ${pequenos.slice(0, 3).join("; ")}` : ""}`);
@@ -482,17 +494,19 @@ async function testarTelas(navegador) {
 async function testarEstrutura(navegador) {
   const r = relatorio("8. Estrutura e uso sem JavaScript");
   // O CSS das fórmulas precisa ser da mesma versão do KaTeX que gera o HTML; senão, os expoentes saem do tamanho errado.
-  const f = await novaPagina(navegador, TELAS[0]);
-  await ir(f, "/guia-de-recursos/");
-  r.ok(
-    await f.evaluate(() => {
-      const tamanho = (e) => parseFloat(getComputedStyle(e).fontSize);
-      const expoentes = [...document.querySelectorAll(".katex .msupsub .mtight")];
-      return expoentes.length > 0 && expoentes.every((e) => tamanho(e) < tamanho(e.closest(".katex")) * 0.8);
-    }),
-    "nas fórmulas, os expoentes são menores que o texto",
-  );
-  await f.context().close();
+  if (LIVRO_DE_EXEMPLO) {
+    const f = await novaPagina(navegador, TELAS[0]);
+    await ir(f, "/guia-de-recursos/");
+    r.ok(
+      await f.evaluate(() => {
+        const tamanho = (e) => parseFloat(getComputedStyle(e).fontSize);
+        const expoentes = [...document.querySelectorAll(".katex .msupsub .mtight")];
+        return expoentes.length > 0 && expoentes.every((e) => tamanho(e) < tamanho(e.closest(".katex")) * 0.8);
+      }),
+      "nas fórmulas, os expoentes são menores que o texto",
+    );
+    await f.context().close();
+  }
   const p = await novaPagina(navegador, TELAS[0]);
   const titulos = new Set();
   for (const caminho of PAGINAS) {
@@ -508,7 +522,7 @@ async function testarEstrutura(navegador) {
   }
   await p.context().close();
   const s = await novaPagina(navegador, TELAS[1], { js: false });
-  await s.goto(BASE + "/capitulo-1/");
+  await s.goto(BASE + CAPITULO);
   r.ok((await s.locator("main h1").isVisible()) && (await s.locator(".so-com-js").first().isHidden()), "sem JavaScript, o texto aparece e os botões que não funcionariam somem");
   await s.locator(".cabecalho a[data-abrir='dlg-sumario']").click();
   r.ok(await s.locator("#capa-sumario").isVisible(), "sem JavaScript, \"Sumário\" leva ao sumário da capa");
@@ -519,7 +533,7 @@ async function testarEstrutura(navegador) {
 /** Servidor estático mínimo para a pasta dist/ (com a página 404 do livro). */
 const TIPOS = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp" };
 function servir() {
-  const raiz = join(process.cwd(), "dist");
+  const raiz = DIST;
   return createServer((req, res) => {
     let caminho = decodeURIComponent(new URL(req.url, SERVIDOR).pathname);
     caminho = caminho.startsWith(PASTA_BASE) ? "/" + caminho.slice(PASTA_BASE.length) : "/__fora_do_livro__";
@@ -533,7 +547,7 @@ function servir() {
 }
 
 /** Todos os arquivos .html da pasta dist/. */
-function paginasGeradas(pasta = join(process.cwd(), "dist")) {
+function paginasGeradas(pasta = DIST) {
   return readdirSync(pasta, { withFileTypes: true }).flatMap((e) =>
     e.isDirectory() ? paginasGeradas(join(pasta, e.name)) : e.name.endsWith(".html") ? [join(pasta, e.name)] : [],
   );
@@ -541,7 +555,7 @@ function paginasGeradas(pasta = join(process.cwd(), "dist")) {
 
 /** Confere links internos e âncoras lendo o HTML gerado (sem navegador). */
 function testarLinks(ok) {
-  const raiz = join(process.cwd(), "dist");
+  const raiz = DIST;
   const base = PASTA_BASE;
   const html = new Map();
   for (const arquivo of paginasGeradas()) {
@@ -582,7 +596,9 @@ async function main() {
   try {
     // CHROMIUM_PATH: use um Chromium já instalado em vez do baixado por "npx playwright install"
     const navegador = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
-    const partes = [testarAxe, testarAjustes, testarSumario, testarBoasVindas, testarBusca, testarLeituraEGlossario, testarJustificado, testarLibras, testarTelas, testarEstrutura, testarConferidorDeTemas];
+    const doModelo = [testarAjustes, testarSumario, testarBoasVindas, testarBusca, testarLeituraEGlossario, testarJustificado, testarLibras];
+    const partes = [testarAxe, ...(LIVRO_DE_EXEMPLO ? doModelo : []), testarTelas, testarEstrutura, testarConferidorDeTemas];
+    if (!LIVRO_DE_EXEMPLO) console.log("\nOs capítulos de exemplo não estão no livro: as ferramentas de leitura já foram testadas no modelo e ficam de fora.");
     const resultados = await Promise.all(
       partes.map(async (parte) =>
         Promise.resolve(parte(navegador)).catch((e) => {

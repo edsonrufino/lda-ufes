@@ -428,6 +428,8 @@ Enquanto você escreve, o modelo confere alguns cuidados de acessibilidade. Quan
   - conteudo/capitulos/leis-de-newton.md:57  Link com texto genérico ("aqui"). Diga para onde o link leva.
 ```
 
+Se você trabalha direto no GitHub, sem terminal, os avisos ficam em **Actions**: abra a última linha, depois **build** e **Gerar o livro**.
+
 No exemplo, `:42` quer dizer linha 42. A maioria dos editores mostra o número da linha na margem esquerda.
 
 | Aviso | O que fazer |

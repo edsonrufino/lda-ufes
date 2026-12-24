@@ -75,6 +75,7 @@ Um modelo aberto para produzir **livros digitais acessíveis** na SEAD/UFES, em 
 | D36 | 23/12/2026 | O CSS fica em **dois arquivos**: `temas.css`, que se edita para mudar a identidade do livro, e `global.css`, em que não se mexe. O primeiro é conferido a cada geração do site. | Reduzir erros de edição manual. Dividir em muitos arquivos ajudaria quem programa, mas aumentaria os lugares onde errar. |
 | D37 | 24/12/2026 | O CSS que não se edita é dividido em **uma parte por assunto** (`src/styles/partes/`). `temas.css` continua sendo o único arquivo a editar. Substitui a segunda metade de D36. | `global.css` passou de 500 linhas e ficou difícil de percorrer. A pasta separada mantém a proteção contra edição por engano. O CSS gerado ficou idêntico, byte a byte. |
 | D38 | 24/12/2026 | A **busca abre em painel, na mesma página**, como Sumário e Ajustes. A página de busca deixa de existir. | É o caminho do candidato 1 (D28). Quem busca não perde o lugar da leitura. |
+| D39 | 24/12/2026 | **Dois testes com pessoas**: o de leitura (quem usa o livro) e o de instalação (quem faz um livro com o modelo). Cada um tem participantes, tarefas e roteiro próprios. | São públicos e problemas diferentes. Um livro ótimo de ler ainda pode ser impossível de publicar sem ajuda. |
 
 ### Regras para manter EPUB e PDF possíveis
 
@@ -91,7 +92,7 @@ EPUB 3 e PDF são extras, não prioridade. Para não fechar essa porta:
 | Prioridade | O quê | Onde está detalhado |
 | --- | --- | --- |
 | 1 | Testar o importador com capítulos reais do Word e do Google Docs e ajustar | — |
-| 2 | Testes de usabilidade com leitores, com e sem deficiência; transformar os achados em *issues* | [Testes de usabilidade](#testes-de-usabilidade) |
+| 2 | Testes com leitores e testes de instalação; transformar os achados em *issues* | [Testes de usabilidade](#testes-de-usabilidade), [Teste de instalação](#teste-de-instalação) |
 | 3 | Testar com pessoas o modelo com o design novo (D32) e ajustar; avaliar com pessoas surdas a tradução dos termos (D34) | [PRIORIDADES-DESIGN.md](PRIORIDADES-DESIGN.md#consolidação-de-dezembro-de-2026) |
 | 4 | Testes manuais com leitores de tela (NVDA, VoiceOver, TalkBack) | [ACESSIBILIDADE.md](ACESSIBILIDADE.md#o-que-ainda-precisa-de-teste-manual) |
 | 5 | Declaração de acessibilidade do livro (página gerada a partir do `livro.yaml`) | — |
@@ -109,10 +110,44 @@ EPUB 3 e PDF são extras, não prioridade. Para não fechar essa porta:
 
 ### Testes de usabilidade
 
-Já houve uma rodada em julho de 2026, com 8 participantes (dislexia e deficiência auditiva, uma pessoa também com baixa visão). Os achados estão na planilha de tabulação dos testes e foram consolidados em [PRIORIDADES-DESIGN.md](PRIORIDADES-DESIGN.md#consolidação-de-dezembro-de-2026). Próxima rodada, com os protótipos candidatos:
+Já houve uma rodada em julho de 2026, com 8 participantes (dislexia e deficiência auditiva, uma pessoa também com baixa visão). Os achados estão na planilha de tabulação dos testes e foram consolidados em [PRIORIDADES-DESIGN.md](PRIORIDADES-DESIGN.md#consolidação-de-dezembro-de-2026). Próxima rodada, com o modelo no lugar dos protótipos:
 
 1. **Perfis:** estudantes com e sem deficiência (visual, motora, cognitiva, surdez), usando seus próprios dispositivos e tecnologias assistivas. O estudo de design acrescentou dois perfis: **pessoas idosas** e pessoas com **sensibilidade a luz e movimento**. Meta: 5 a 8 pessoas, pelo menos uma por perfil; o núcleo de acessibilidade da UFES pode ajudar a recrutar.
-2. **Tarefas:** T1 encontrar um capítulo pelo sumário; T2 voltar ao início do capítulo; T3 buscar um termo; T4 aumentar a letra e trocar o tema; T5 ler uma figura e sua descrição; T6 fazer uma atividade e ir ao próximo capítulo. São as mesmas tarefas usadas na revisão com personas sintéticas, para comparar os resultados. Com os protótipos candidatos, acrescentar: ouvir um trecho e pausar; buscar uma palavra escrita errado e voltar para onde estava; ver um termo do glossário e a opção em Libras; fechar e retomar a leitura; voltar os ajustes ao padrão.
+2. **Tarefas:** T1 encontrar um capítulo pelo sumário; T2 voltar ao início do capítulo; T3 buscar um termo; T4 aumentar a letra e trocar o tema; T5 ler uma figura e sua descrição; T6 fazer uma atividade e ir ao próximo capítulo. São as mesmas tarefas usadas na revisão com personas sintéticas, para comparar os resultados. Acrescentar: ouvir um trecho e pausar; buscar uma palavra escrita errado e voltar para onde estava; ver um termo do glossário e a opção em Libras; fechar e retomar a leitura; voltar os ajustes ao padrão.
 3. **Registro:** a tarefa foi concluída? Onde a pessoa hesitou? O que disse? Sem gravar dados pessoais além do necessário (LGPD).
 4. **Saída:** cada problema vira uma *issue* no GitHub, com a etiqueta `usabilidade` e o critério WCAG, se houver.
 5. **Também testar:** alto contraste do Windows e celulares Android com navegação por gestos, que a revisão com personas não conseguiu simular.
+
+### Teste de instalação
+
+Mede se uma pessoa consegue ir **do modelo ao livro no ar só com a documentação**, sem ajuda.
+
+**Antes de chamar alguém**, quatro condições:
+
+1. A `main` do repositório do modelo tem a versão nova. Hoje ela tem a V4, e é ela que o GitHub copia.
+2. O repositório está marcado como modelo (**Settings → Template repository**), para o botão **Use this template** aparecer.
+3. Uma pessoa da equipe fez o percurso inteiro numa conta de teste, como piloto.
+4. O repositório está visível para os participantes.
+
+**Participantes:** de 4 a 6 pessoas, de três perfis: autores sem prática com código; equipe de design e produção; uma pessoa de computação que não conheça o projeto. Quem já mexeu no modelo não participa: ajuda a observar. Incluir ao menos uma pessoa que use tecnologia assistiva, porque quem faz livros também pode ter deficiência.
+
+| Tarefa | Terminou quando… |
+| --- | --- |
+| I1 Achar por onde começar | a pessoa abre a seção certa do README sem ajuda |
+| I2 Fazer a cópia do modelo | a cópia existe na conta dela |
+| I3 Ligar a publicação | o livro de exemplo abre no endereço dela |
+| I4 Trocar título e autores | a mudança aparece no endereço |
+| I5 Criar um capítulo com imagem e texto alternativo, a partir de um texto entregue | o capítulo aparece no sumário, com a imagem descrita |
+| I6 Resolver um erro, já plantado no texto entregue | o sinal volta a ficar verde, e ela sabe dizer o que era |
+| I7 Mudar uma cor do livro (opcional, para design e computação) | a cor muda nos três temas, sem aviso de contraste |
+
+**Como conduzir:**
+
+- Entregue só o endereço do repositório e a frase "publique um livro com este modelo".
+- Não explique. Se a pessoa travar, pergunte: "o que você faria se eu não estivesse aqui?". Ajude só depois de 5 minutos parada e anote a ajuda.
+- Peça que pense em voz alta e que leia a documentação como leria sozinha.
+- Anote, por tarefa: terminou sozinha, terminou com ajuda ou não terminou; tempo; a frase da documentação em que parou; a palavra que não entendeu.
+
+**Critério de aprovação:** I1 a I4 feitas sem ajuda por pelo menos 4 em cada 5 pessoas. Abaixo disso, a documentação muda e o teste se repete com pessoas novas.
+
+**Saída:** cada trava vira uma *issue* com a etiqueta `documentação`. Se duas pessoas travarem no mesmo passo, corrija antes de testar com a próxima.
