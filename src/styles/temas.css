@@ -18,7 +18,7 @@
 
   /* Superfícies */
   --fundo: #fdfcfa;               /* página */
-  --superficie: #f3f1ec;          /* barra do alto, tocador, rodapé, código */
+  --superficie: #f3f1ec;          /* título, barra de ferramentas, tocador, rodapé, código */
   --nota: #e9f2f1;                /* notas e item escolhido */
   --atividade: #f7eeee;           /* atividades e caixas de cuidado */
   --ponteiro: var(--nota);        /* botão sob o ponteiro do mouse */
@@ -40,7 +40,7 @@
   --borda-suave: #d5d2cb;         /* divisórias, só decorativas */
   --contorno: 0px;                /* borda extra em caixas e janelas (alto contraste) */
   --marca-bloco: initial;         /* cor única para a faixa lateral das caixas (alto contraste) */
-  --borda-botao-cab: transparent; /* borda dos botões da barra do alto */
+  --borda-botao-cab: transparent; /* borda dos botões da barra de ferramentas */
   --contorno-escolhido: none;     /* reforço da opção escolhida nos Ajustes */
 
   /* Realces no texto */

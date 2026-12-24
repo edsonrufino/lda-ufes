@@ -26,7 +26,7 @@
   /* Dentro do capítulo: trecho encontrado e controles para ir de um a outro */
   .alvo-busca { box-shadow: -0.6rem 0 0 var(--primaria); }
   .navegador-busca {
-    position: sticky; bottom: 0; z-index: 15;
+    position: sticky; bottom: var(--altura-barra); z-index: 15;
     display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.15rem 1rem;
     padding: 0.3rem 0.75rem; font-size: 1rem;
     background: var(--superficie); border-top: 2px solid var(--primaria);

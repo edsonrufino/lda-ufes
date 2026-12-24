@@ -94,7 +94,7 @@ A **numeração** precisa conhecer o livro inteiro (para `@fig-` apontar para ou
   | `texto.css` | Coluna de leitura, o que vem do Markdown e os realces da voz e da busca |
   | `blocos.css` | Os blocos `:::nota`, `:::figura`, `:termo` e outros |
   | `botoes.css` | Botões e ícones |
-  | `barra.css` | A barra do livro e a linha de progresso |
+  | `barra.css` | O título no alto, a barra de ferramentas embaixo e a linha de progresso |
   | `paineis.css` | Painéis, sumário, ajustes e boas-vindas |
   | `leitura.css` | Voz alta, busca e glossário |
   | `capa.css` | Capa, ficha catalográfica e rodapé |
@@ -114,7 +114,9 @@ O navegador só separa sílabas se tiver um dicionário de português, e nem tod
 
 ### Regra 0 e tamanhos de tela
 
-A barra do alto e o controle do termo buscado só ficam fixos enquanto, somados, ocupam até 25% da altura da janela. Acima disso, ganham a classe `solto` e rolam com a página; o controle da busca vai para o texto, logo depois do trecho encontrado. As variáveis CSS `--altura-topo` e `--altura-nav` guardam quanto da janela está coberto.
+A barra de ferramentas, o controle do termo buscado e o título só ficam fixos enquanto, somados e nessa ordem de prioridade, ocupam até 25% da altura da janela. Acima disso, ganham a classe `solto` e rolam com a página: a barra vai para o começo, depois do título, e o controle da busca vai para o texto, logo depois do trecho encontrado. A barra também fica solta quando o nome de um botão não cabe inteiro. As variáveis CSS `--altura-topo`, `--altura-barra` e `--altura-nav` guardam quanto da janela está coberto.
+
+No código, o título e a barra vêm antes do texto; só a posição na tela muda. O título ganha a classe `recolhido` ao rolar para baixo e a perde ao rolar para cima, ao receber o foco e depois de um salto. Para os testes com pessoas, `?titulo=fixo` no endereço o deixa sempre à vista, até fechar a aba.
 
 O arranjo não depende só de pixels. `leitura.js` mede a largura em "letras" (considerando o tamanho escolhido) e marca o `<html>` com `data-largura`, `data-porte`, `data-altura` e `data-linha`. Assim, com letra grande, o computador se reorganiza como um celular.
 

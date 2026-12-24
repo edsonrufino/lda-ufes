@@ -85,6 +85,46 @@ O design do candidato 1 está no modelo (D32). Da lista original abaixo:
 - **Pendentes:** 2 (testar no alto contraste do Windows), 3 (aviso de privacidade, se houver medição de uso), 15 (atalhos na página 404) e 16 (testar a impressão).
 - **VLibras nos termos do glossário:** feito (D20, D34). Falta avaliar a tradução com pessoas surdas.
 
+## Barra embaixo: em teste
+
+Proposta de 24/12/2026 (D40), na branch `barra-inferior`: Sumário, Buscar e Ajustes embaixo; o título no alto, saindo ao rolar para baixo e voltando ao rolar para cima.
+
+### Quanto da tela fica coberto
+
+Medido no "Guia de recursos", em porcentagem da altura da janela, enquanto a pessoa rola para baixo:
+
+| Tela e letra | Barra no alto | Embaixo, título recolhe | Embaixo, título fixo |
+| --- | --- | --- | --- |
+| Celular, 100% | 8% | 8% | 17% |
+| Celular, 150% | 19% | 9% | 22% |
+| Celular, 200% | nada fixo: as ferramentas só estão no começo da página | 12% | 12% (o título não cabe e fica solto) |
+| Celular deitado, 100% | 12% | 12% | 24% |
+| Tablet, 100% | 6% | 6% | 11% |
+| Computador, 100% | 8% | 8% | 14% |
+
+O maior ganho é para quem usa **letra grande no celular**: a barra embaixo continua à mão quando a do alto já não cabe. O título fixo quase dobra a área coberta.
+
+### Efeito por perfil
+
+"Medido" foi conferido no código ou nos testes automáticos. "Hipótese" depende dos testes com pessoas.
+
+| Perfil | O que melhora | O que pode piorar | Como o protótipo responde |
+| --- | --- | --- | --- |
+| Leitor de tela | A ordem de leitura não muda (medido) | No toque, a pessoa pode procurar as ferramentas no alto (hipótese) | A barra vem antes do texto e tem nome: "Ferramentas do livro". O título recolhido continua sendo lido |
+| Só teclado | Mesma ordem: título, Sumário, Buscar, Ajustes, texto (medido) | O foco sai do alto, vai para baixo e volta ao texto: o olho faz um caminho maior | O foco nunca fica atrás das barras (medido), e o título volta ao receber o foco |
+| Baixa visão, letra grande | As ferramentas seguem à vista com 200% (medido) | Com lupa de tela, a barra pode ficar longe da área ampliada (hipótese) | Regra 0: sem espaço, a barra vai para o começo da página |
+| Deficiência motora | Botões perto do polegar, maiores no celular (56 px) | Toque sem querer; gesto do sistema na borda de baixo (hipótese) | A barra respeita a área de gestos do aparelho. Tremor não faz o título piscar |
+| TEA e TDAH | Menos elementos no alto | O título que entra e sai pode distrair (hipótese). Fixo, ocupa mais | Movimento curto, sem deslizar quando o aparelho pede menos movimento |
+| Dislexia | O começo da linha de leitura fica mais limpo | Ao voltar para reler, o título poderia cobrir a linha | Ele só volta depois de subir mais do que a própria altura |
+| Pessoas idosas | Ícone com nome, sempre no mesmo lugar | Estranhar a mudança, se já usavam a barra no alto (hipótese) | Os nomes não mudam, e as boas-vindas dizem onde a barra está |
+| Pessoas surdas (Libras) | – | Com o celular deitado, o painel do VLibras cobre "Ajustes" (medido) | O painel ocupa a altura toda e cobriria também uma barra no alto. Basta fechá-lo |
+| **Quem usa computador** | – | **A busca pode passar despercebida.** Nos testes de julho, 4 pessoas já a acharam pouco visível no computador, e embaixo o olho chega menos (hipótese) | Nome escrito ao lado do ícone. É o ponto principal a comparar |
+
+### Recomendação até os testes
+
+- **Celular e tablet:** barra embaixo, com o título que recolhe.
+- **Computador:** decidir com o teste. Se as pessoas demorarem mais para achar a busca, manter a barra no alto em telas largas. A ordem do código é a mesma nos dois casos, então a troca é só de CSS e de medida.
+
 ## Lista original
 
 ### Alta

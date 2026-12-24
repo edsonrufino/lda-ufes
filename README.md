@@ -195,7 +195,8 @@ Em qualquer livro, o teste verifica as páginas, os links, as telas e as cores. 
 - todas as páginas com o [axe-core](https://github.com/dequelabs/axe-core), nos temas claro, escuro e de alto contraste, no computador e no celular;
 - os ajustes, o sumário, as boas-vindas, a busca, a leitura em voz alta, o glossário e o botão "Ver em Libras", usando também só o teclado;
 - se nada passa da largura da tela e se os botões têm ao menos 44 pixels, em celular, tablet e computador, com letra a 200%;
-- se a barra do alto nunca cobre mais de um quarto da janela, com letra grande, celular deitado ou zoom de 400%;
+- se o título e a barra de ferramentas nunca cobrem, juntos, mais de um quarto da janela,
+  nem escondem o item em foco, com letra grande, celular deitado ou zoom de 400%;
 - se cada página tem título próprio, se não há identificadores repetidos e se o texto abre sem JavaScript;
 - se todos os links internos levam a uma página e a uma seção que existem;
 - se o texto justificado separa as sílabas sem mudar o que se lê, ouve, busca ou copia;

@@ -14,6 +14,15 @@ const CHAVE_AJUSTES = 'lda:ajustes';
 const CHAVE = 'lda:estado:' + BASE;
 const reduzido = matchMedia('(prefers-reduced-motion: reduce)');
 
+// Para os testes com pessoas: ?titulo=fixo deixa o título sempre à vista, até fechar a aba; ?titulo=recolhe desfaz.
+const parametros = new URLSearchParams(location.search);
+if (parametros.has('titulo')) {
+  guardar('lda:teste-titulo', parametros.get('titulo'), 'sessionStorage');
+  parametros.delete('titulo');
+  history.replaceState(null, '', location.pathname + (parametros.size ? '?' + parametros : '') + location.hash);
+}
+const TITULO_FIXO = lerGuardado('lda:teste-titulo', '', 'sessionStorage') === 'fixo';
+
 let ajustes = { ...PADRAO, ...lerGuardado(CHAVE_AJUSTES, {}) };
 const estado = lerGuardado(CHAVE, {});
 const salvar = () => guardar(CHAVE, estado);
@@ -123,12 +132,13 @@ function letrasPorLinha() {
 
 // ---------------------------------------------------------------- regra 0
 // Barras fixas só ficam fixas enquanto, somadas, ocupam até 25% da altura da janela.
-// Prioridade: barra de baixo, navegador da busca (quando aberto) e, por último, o cabeçalho.
+// Prioridade: barra de baixo, navegador da busca (quando aberto) e, por último, o título.
 function regra0() {
-  const ordem = ['[data-navegador]', '.cabecalho'];
+  const ordem = ['[data-barra]', '[data-navegador]', '.cabecalho'];
   const nav = $('[data-navegador]');
   let usado = 0;
   let topo = 0;
+  let barra = 0;
   ordem.forEach((sel) => {
     const el = $(sel);
     if (!el) return;
@@ -136,15 +146,18 @@ function regra0() {
     if (el === nav && marcaNavegador.parentNode) devolverNavegador();
     if (el.hidden || getComputedStyle(el).display === 'none') return;
     const h = el.getBoundingClientRect().height;
-    if (usado + h > innerHeight * 0.25) {
+    const nomeCortado = sel === '[data-barra]' && $$('.botao-cab', el).some((b) => b.scrollWidth > b.clientWidth);
+    if (nomeCortado || usado + h > innerHeight * 0.25) {
       el.classList.add('solto');
       if (el === nav) navegadorNoTexto();
       return;
     }
     usado += h;
     if (sel === '.cabecalho') topo = h;
+    if (sel === '[data-barra]') barra = h;
   });
   raiz.style.setProperty('--altura-topo', topo + 'px');
+  raiz.style.setProperty('--altura-barra', barra + 'px');
   const navFixo = nav && !nav.hidden && !nav.classList.contains('solto') ? nav.offsetHeight : 0;
   raiz.style.setProperty('--altura-nav', navFixo + 'px');
 }
@@ -168,7 +181,10 @@ function navegadorNoTexto() {
 function devolverNavegador() {
   if (marcaNavegador.parentNode) mover((nav) => marcaNavegador.replaceWith(nav));
 }
-const alturaTopo = () => parseFloat(raiz.style.getPropertyValue('--altura-topo')) || 0;
+const medida = (nome) => parseFloat(raiz.style.getPropertyValue(nome)) || 0;
+const alturaTopo = () => medida('--altura-topo');
+/** Quanto da janela está coberto embaixo: barra de ferramentas e controles da busca. */
+const alturaBase = () => medida('--altura-barra') + medida('--altura-nav');
 // Ao girar o aparelho ou mudar a janela, o trecho que estava no alto continua no alto.
 let ancora = null;
 function guardarAncora() {
@@ -181,6 +197,7 @@ addEventListener('resize', () => {
   regra0();
   atualizarHifens();
   if (a && a.larg !== innerWidth) {
+    rolagemDoLivro();
     scrollBy({ top: a.b.getBoundingClientRect().top - Math.max(a.topo, alturaTopo() + 8), behavior: 'instant' });
     a.larg = innerWidth;
   }
@@ -190,6 +207,7 @@ function manterLeitura(mudar) {
   const b = blocoNoTopo();
   const antes = b ? b.getBoundingClientRect().top : 0;
   mudar();
+  rolagemDoLivro();
   if (b) scrollBy({ top: b.getBoundingClientRect().top - antes, behavior: 'instant' });
 }
 
@@ -272,11 +290,34 @@ function atualizarProgresso() {
   const max = raiz.scrollHeight - innerHeight;
   barra.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0) + ')';
 }
+// O título do alto sai ao rolar para baixo e volta ao rolar para cima.
+// Ele só volta depois de subir mais do que a própria altura: quem volta duas ou três linhas para reler
+// não o encontra em cima delas, e um tremor na mão não o faz piscar.
+// Quando é o livro que rola (voz alta, busca, mudança de tamanho), o título fica como está.
+const cabecalho = $('.cabecalho');
+let ultimoY = scrollY;
+let percurso = 0;
+let livroRolaAte = 0;
+function rolagemDoLivro() { livroRolaAte = performance.now() + 800; }
+function mostrarTitulo(sim) { cabecalho?.classList.toggle('recolhido', !sim && !TITULO_FIXO); percurso = 0; }
+function acompanharTitulo() {
+  if (!cabecalho) return;
+  const y = Math.min(Math.max(scrollY, 0), raiz.scrollHeight - innerHeight);
+  const d = y - ultimoY;
+  ultimoY = y;
+  if (y <= cabecalho.offsetHeight) { mostrarTitulo(true); return; }
+  if (performance.now() < livroRolaAte) { percurso = 0; return; }
+  if (d * percurso < 0) percurso = 0;
+  percurso += d;
+  if (percurso > 24) mostrarTitulo(false);
+  else if (percurso < -(cabecalho.offsetHeight + 48)) mostrarTitulo(true);
+}
 let quadro = 0;
 addEventListener('scroll', () => {
   if (quadro) return;
   quadro = requestAnimationFrame(() => {
     quadro = 0;
+    acompanharTitulo();
     atualizarProgresso();
     guardarPosicao();
     guardarAncora();
@@ -302,6 +343,9 @@ function focarDestino(hash) {
   const alvo = document.getElementById(decodeURIComponent(hash.slice(1)));
   if (!alvo || alvo.closest('dialog')) return;
   if (!alvo.hasAttribute('tabindex')) alvo.setAttribute('tabindex', '-1');
+  // Depois de um salto, o título mostra em que capítulo a pessoa está.
+  rolagemDoLivro();
+  mostrarTitulo(true);
   alvo.focus({ preventScroll: true });
   alvo.scrollIntoView({ block: 'start' });
 }
@@ -511,9 +555,8 @@ const tts = {
 
   mostrar(bloco) {
     const r = bloco.getBoundingClientRect();
-    const topo = parseFloat(getComputedStyle(raiz).getPropertyValue('--altura-topo')) || 0;
-    const base = innerHeight;
-    if (r.top < topo || r.top > base - 40) {
+    if (r.top < alturaTopo() || r.top > innerHeight - alturaBase() - 40) {
+      rolagemDoLivro();
       bloco.scrollIntoView({ block: 'center', behavior: reduzido.matches ? 'auto' : 'smooth' });
     }
   },
@@ -626,7 +669,9 @@ function irParaOcorrencia(k, manterFoco) {
   regra0();
   realcarBusca();
   const r = faixa(at.info, at.ini, at.fim).getBoundingClientRect();
-  const fundo = innerHeight - (parseFloat(raiz.style.getPropertyValue('--altura-nav')) || 0);
+  const fundo = innerHeight - alturaBase();
+  rolagemDoLivro();
+  mostrarTitulo(true);
   scrollBy({ top: r.top - (alturaTopo() + (fundo - alturaTopo()) * 0.3), behavior: 'instant' });
   if (botao && botao.isConnected) botao.focus({ preventScroll: true });
   else {

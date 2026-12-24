@@ -9,7 +9,8 @@
   dialog::backdrop { background: var(--veu); }
 
   .gaveta {
-    width: min(28rem, 100vw); height: 100dvh; margin: 0; padding: 0 1.25rem 1.5rem; overflow: auto;
+    width: min(28rem, 100vw); height: 100dvh; margin: 0; overflow: auto;
+    padding: 0 calc(1.25rem + var(--margem-direita)) calc(1.5rem + var(--margem-baixo)) calc(1.25rem + var(--margem-esquerda));
     border-inline: var(--contorno) solid var(--borda); box-shadow: var(--sombra);
   }
   .gaveta-esq { margin-inline-end: auto; }

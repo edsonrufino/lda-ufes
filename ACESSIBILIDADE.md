@@ -44,7 +44,7 @@ A tabela abaixo liga cada item da revisão feita no projeto original (`lda-ufes`
 | ID | Solução |
 | --- | --- |
 | M1 | Não há botões flutuantes sobre o texto. |
-| M2 | A altura da barra do alto é medida e usada no `scroll-padding-top` (regra 0). |
+| M2 | A altura do título e da barra de ferramentas é medida e usada no `scroll-padding` (regra 0). |
 | M3 | O arranjo depende da largura medida em "letras", da altura da janela e do tamanho escolhido. |
 | M4 | Não se aplica: não há mais "minimizar" no sumário. |
 | M5 | Sem tela de carregamento: o HTML já chega pronto. |

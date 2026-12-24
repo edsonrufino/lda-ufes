@@ -1,34 +1,41 @@
 ---
 /**
- * Barra do alto: Sumário, título do livro (leva à capa), Buscar e Ajustes.
- * Regra 0: ela só fica fixa enquanto ocupa até 25% da altura da janela (src/scripts/leitura.js).
+ * Título no alto e ferramentas embaixo.
+ * - No código, os dois vêm antes do texto: quem usa teclado ou leitor de tela chega às ferramentas logo no começo.
+ *   Só a posição na tela muda (src/styles/partes/barra.css).
+ * - O título sai da tela ao rolar para baixo e volta ao rolar para cima; a barra de baixo não se move.
+ * - Regra 0: as barras só ficam fixas enquanto, somadas, ocupam até 25% da altura da janela (src/scripts/leitura.js).
  */
 import Icone from "../ui/Icone.astro";
 import { obterLivro } from "../../lib/livro";
 import { url } from "../../lib/url";
 
 interface Props {
-  progresso?: boolean;
+  /** Nome do capítulo aberto, com o número. */
+  capitulo?: string;
 }
-const { progresso = false } = Astro.props;
+const { capitulo } = Astro.props;
 const livro = await obterLivro();
 ---
 
 <header class="cabecalho" data-cabecalho>
   <div class="cab-linha">
+    <a class="cab-titulo" href={url()}>{livro.titulo}</a>
+    {capitulo && <span class="cab-capitulo">{capitulo}</span>}
+  </div>
+</header>
+<nav class="barra" aria-label="Ferramentas do livro" data-barra>
+  {capitulo && <div class="progresso" aria-hidden="true"><span data-progresso></span></div>}
+  <div class="barra-linha">
     <!-- Sem JavaScript, leva ao sumário da capa. -->
     <a class="botao-cab" href={url("#capa-sumario")} data-abrir="dlg-sumario" aria-haspopup="dialog">
       <Icone nome="sumario" /><span>Sumário</span>
     </a>
-    <a class="cab-titulo" href={url()}>{livro.titulo}</a>
-    <div class="cab-acoes">
-      <button type="button" class="botao-cab so-com-js" data-abrir="dlg-busca" aria-haspopup="dialog">
-        <Icone nome="busca" /><span>Buscar</span>
-      </button>
-      <button type="button" class="botao-cab so-com-js" data-abrir="dlg-ajustes" aria-haspopup="dialog">
-        <Icone nome="ajustes" /><span>Ajustes</span>
-      </button>
-    </div>
+    <button type="button" class="botao-cab so-com-js" data-abrir="dlg-busca" aria-haspopup="dialog">
+      <Icone nome="busca" /><span>Buscar</span>
+    </button>
+    <button type="button" class="botao-cab so-com-js" data-abrir="dlg-ajustes" aria-haspopup="dialog">
+      <Icone nome="ajustes" /><span>Ajustes</span>
+    </button>
   </div>
-  {progresso && <div class="progresso" aria-hidden="true"><span data-progresso></span></div>}
-</header>
+</nav>

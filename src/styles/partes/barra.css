@@ -1,20 +1,41 @@
-/* BARRA DO ALTO e linha de progresso. */
+/* TÍTULO NO ALTO, BARRA DE FERRAMENTAS EMBAIXO e linha de progresso. */
 @layer componentes {
+  /* -------------------- Título do livro e do capítulo */
   .cabecalho {
     position: sticky; top: 0; z-index: 20;
-    background: var(--superficie); border-bottom: 1px solid var(--borda);
+    background: var(--superficie); border-bottom: 1px solid var(--borda-suave);
+    transition: transform 0.2s;
   }
+  /* Sai da tela ao rolar para baixo. Continua na página: o foco do teclado o traz de volta. */
+  .cabecalho.recolhido:not(:focus-within) { transform: translateY(-101%); }
   .cabecalho.solto { position: static; }
+  /* Alinhado com a coluna do texto */
   .cab-linha {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem;
-    max-width: 90rem; margin-inline: auto; padding: 0.35rem 0.75rem;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.75rem;
+    max-width: calc(46ch + 2.5rem); margin-inline: auto; padding: 0.15rem 1.25rem; font-size: 1.125rem; line-height: 1.3;
   }
   .cab-titulo {
-    display: flex; flex: 1 1 12rem; align-items: center; min-height: var(--alvo); padding: 0.4em 0.25em;
-    color: var(--tinta); font-weight: 700; text-decoration: none;
+    display: flex; align-items: center; min-width: var(--alvo); min-height: var(--alvo);
+    color: var(--tinta-suave); font-size: 0.95rem; text-decoration: none;
   }
   .cab-titulo:hover { text-decoration: underline; }
-  .cab-acoes { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+  .cab-capitulo { color: var(--tinta); font-size: 0.95rem; font-weight: 700; overflow-wrap: anywhere; }
+
+  /* -------------------- Sumário, Buscar e Ajustes */
+  .barra {
+    position: fixed; inset: auto 0 0; z-index: 20;
+    padding: 0 var(--margem-direita) var(--margem-baixo) var(--margem-esquerda);
+    background: var(--superficie); border-top: 1px solid var(--borda);
+  }
+  /* Sem espaço para barra fixa (regra 0) ou sem JavaScript: fica no começo da página, depois do título */
+  .barra.solto, html:not(.js) .barra { position: static; border-top: none; border-bottom: 1px solid var(--borda); }
+  .barra-linha {
+    display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0.5rem;
+    max-width: 34rem; margin-inline: auto; padding: 0.25rem 0.75rem;
+  }
+  .barra .botao-cab { min-height: 48px; }
+  /* O nome fica inteiro, numa linha. Se não couber, a barra deixa de ser fixa (regra 0). */
+  .barra:not(.solto) .botao-cab > span { overflow-wrap: normal; white-space: nowrap; }
 
   /* Quanto do capítulo já foi lido */
   .progresso { height: 4px; }
@@ -23,14 +44,19 @@
     transform: scaleX(0); transform-origin: left;
   }
 
-  /* Celular em pé: o nome do botão vai para baixo do ícone */
-  html[data-porte="pequeno"] .cab-linha { gap: 0 0.15rem; padding-inline: 0.4rem; }
-  html[data-porte="pequeno"] .cab-titulo { flex-basis: 5rem; font-size: 0.95rem; line-height: 1.25; }
-  html[data-porte="pequeno"] .botao-cab { flex-direction: column; gap: 0; min-width: 3.6rem; padding: 0.1em 0.3em; font-size: 0.85rem; }
+  /* Celular em pé: título em duas linhas; o nome do botão vai para baixo do ícone */
+  html[data-porte="pequeno"] .cab-linha { flex-direction: column; align-items: stretch; flex-wrap: nowrap; padding-bottom: 0.5rem; }
+  html[data-porte="pequeno"] .cab-titulo:not(:last-child) { align-items: flex-end; padding-bottom: 0.15rem; }
+  html[data-porte="pequeno"] .barra-linha { gap: 0.25rem; padding: 0.1rem 0.25rem; }
+  html[data-porte="pequeno"] .barra .botao-cab { flex-direction: column; gap: 0; min-height: 56px; padding: 0.1em 0.2em; font-size: 0.9rem; }
 
-  /* Celular deitado: a barra fica o mais baixa possível */
-  html[data-altura="baixa"] .cab-linha { padding-block: 0; }
-  html[data-altura="baixa"] .cab-titulo { padding-block: 0.1em; line-height: 1.25; }
-  html[data-altura="baixa"] .botao-cab { flex-direction: row; gap: 0.3em; }
+  /* No começo da página: um botão embaixo do outro, se for preciso */
+  .barra.solto .barra-linha { display: flex; flex-wrap: wrap; }
+
+  /* Celular deitado: tudo o mais baixo possível */
+  html[data-altura="baixa"] .cab-linha { flex-direction: row; flex-wrap: wrap; align-items: center; padding-block: 0; }
+  html[data-altura="baixa"] .cab-titulo:not(:last-child) { align-items: center; padding-bottom: 0; }
+  html[data-altura="baixa"] .barra-linha { padding-block: 0; }
+  html[data-altura="baixa"] .barra .botao-cab { flex-direction: row; gap: 0.4em; min-height: var(--alvo); }
   html[data-altura="baixa"] .progresso { height: 3px; }
 }

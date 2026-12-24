@@ -23,7 +23,7 @@ const capa = data.capa ? resolverImagem(data.capa) : undefined;
 ---
 
 <Base titulo={data.titulo} descricao={data.subtitulo} capitulo={item.id}>
-  <Cabecalho progresso />
+  <Cabecalho capitulo={item.numero !== undefined ? `Capítulo ${item.numero}: ${data.titulo}` : data.titulo} />
   <main id="conteudo" tabindex="-1">
     {capa && <Image src={capa} alt={data.capaAlt ?? ""} class="capa-imagem" widths={[640, 1280, 1920]} sizes="100vw" />}
     <article class="texto capitulo">

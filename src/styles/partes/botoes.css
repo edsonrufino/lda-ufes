@@ -1,6 +1,6 @@
 /* BOTÕES e ícones. */
 @layer componentes {
-  /* .botao: botão comum. .botao-primario: ação principal. .botao-cab: botão da barra do alto. */
+  /* .botao: botão comum. .botao-primario: ação principal. .botao-cab: botão da barra de ferramentas. */
   .botao, .botao-cab {
     display: inline-flex; align-items: center; justify-content: center; gap: 0.45em;
     min-width: var(--alvo); min-height: var(--alvo); padding: 0.35em 0.9em;

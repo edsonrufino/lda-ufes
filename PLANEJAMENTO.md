@@ -76,6 +76,7 @@ Um modelo aberto para produzir **livros digitais acessíveis** na SEAD/UFES, em 
 | D37 | 24/12/2026 | O CSS que não se edita é dividido em **uma parte por assunto** (`src/styles/partes/`). `temas.css` continua sendo o único arquivo a editar. Substitui a segunda metade de D36. | `global.css` passou de 500 linhas e ficou difícil de percorrer. A pasta separada mantém a proteção contra edição por engano. O CSS gerado ficou idêntico, byte a byte. |
 | D38 | 24/12/2026 | A **busca abre em painel, na mesma página**, como Sumário e Ajustes. A página de busca deixa de existir. | É o caminho do candidato 1 (D28). Quem busca não perde o lugar da leitura. |
 | D39 | 24/12/2026 | **Dois testes com pessoas**: o de leitura (quem usa o livro) e o de instalação (quem faz um livro com o modelo). Cada um tem participantes, tarefas e roteiro próprios. | São públicos e problemas diferentes. Um livro ótimo de ler ainda pode ser impossível de publicar sem ajuda. |
+| D40 | 24/12/2026 | **Em teste, ainda não adotado:** Sumário, Buscar e Ajustes numa barra embaixo; no alto, só o título do livro e do capítulo, que sai ao rolar para baixo e volta ao rolar para cima. Fica na branch `barra-inferior`, para comparar com a `modelo-v2`. | Aproxima as ferramentas do polegar e limpa o alto da página. O efeito no computador e na atenção é incerto: ver a [análise por perfil](PRIORIDADES-DESIGN.md#barra-embaixo-em-teste). |
 
 ### Regras para manter EPUB e PDF possíveis
 
@@ -116,7 +117,8 @@ Já houve uma rodada em julho de 2026, com 8 participantes (dislexia e deficiên
 2. **Tarefas:** T1 encontrar um capítulo pelo sumário; T2 voltar ao início do capítulo; T3 buscar um termo; T4 aumentar a letra e trocar o tema; T5 ler uma figura e sua descrição; T6 fazer uma atividade e ir ao próximo capítulo. São as mesmas tarefas usadas na revisão com personas sintéticas, para comparar os resultados. Acrescentar: ouvir um trecho e pausar; buscar uma palavra escrita errado e voltar para onde estava; ver um termo do glossário e a opção em Libras; fechar e retomar a leitura; voltar os ajustes ao padrão.
 3. **Registro:** a tarefa foi concluída? Onde a pessoa hesitou? O que disse? Sem gravar dados pessoais além do necessário (LGPD).
 4. **Saída:** cada problema vira uma *issue* no GitHub, com a etiqueta `usabilidade` e o critério WCAG, se houver.
-5. **Também testar:** alto contraste do Windows e celulares Android com navegação por gestos, que a revisão com personas não conseguiu simular.
+5. **Comparar as duas barras:** cada pessoa usa a versão com a barra no alto (`modelo-v2`) e a versão com a barra embaixo (`barra-inferior`). Metade começa por uma, metade pela outra. Em cada versão, repetir T1, T3 e T4, com palavras e capítulos diferentes, e anotar o tempo até tocar no botão certo. Ao menos metade das pessoas deve usar também um computador. No fim, abrir a segunda versão com `?titulo=fixo` e perguntar qual das duas incomoda menos.
+6. **Também testar:** alto contraste do Windows e celulares Android com navegação por gestos, que a revisão com personas não conseguiu simular.
 
 ### Teste de instalação
 

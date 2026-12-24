@@ -121,7 +121,7 @@ const alvosPequenos = (p) =>
 
 /** Abre o painel Buscar, procura e espera a resposta. */
 async function buscarNoPainel(p, termo) {
-  if (!(await p.locator("#dlg-busca").evaluate((d) => d.open))) await p.locator("[data-barra] [data-abrir='dlg-busca'], .cabecalho [data-abrir='dlg-busca']").first().click();
+  if (!(await p.locator("#dlg-busca").evaluate((d) => d.open))) await p.locator("[data-barra] [data-abrir='dlg-busca']").click();
   await p.locator("#busca-campo").fill(termo);
   // Troca o aviso por um sinal e espera a busca escrever o dela, junto com os resultados.
   await p.locator("[data-busca-estado]").evaluate((e) => { e.textContent = "esperando"; });
@@ -156,7 +156,7 @@ async function testarAjustes(navegador) {
   const r = relatorio("2. Ajustes de leitura");
   const p = await novaPagina(navegador, TELAS[0]);
   await ir(p, "/capitulo-1/");
-  const botao = p.locator(".cabecalho [data-abrir='dlg-ajustes']");
+  const botao = p.locator("[data-barra] [data-abrir='dlg-ajustes']");
   await botao.focus();
   await p.keyboard.press("Enter");
   r.ok(await p.locator("#dlg-ajustes").evaluate((d) => d.open), "abre pelo teclado, como diálogo");
@@ -170,7 +170,7 @@ async function testarAjustes(navegador) {
   await p.getByRole("button", { name: "Desfazer" }).click();
   r.ok(await p.evaluate(() => document.documentElement.dataset.tamanho === "150"), "\"Desfazer\" traz os ajustes de volta");
   await p.keyboard.press("Escape");
-  r.ok(await focoEm(p, ".cabecalho [data-abrir='dlg-ajustes']"), "Esc fecha e devolve o foco ao botão");
+  r.ok(await focoEm(p, "[data-barra] [data-abrir='dlg-ajustes']"), "Esc fecha e devolve o foco ao botão");
   await p.reload();
   r.ok(await p.evaluate(() => document.documentElement.dataset.tamanho === "150"), "ajustes continuam depois de recarregar");
   await p.context().close();
@@ -186,7 +186,7 @@ async function testarSumario(navegador) {
   r.ok(await focoEm(p, ".pular"), "o primeiro Tab chega a \"Pular para o conteúdo\"");
   await p.keyboard.press("Enter");
   r.ok(await focoEm(p, "#conteudo"), "o link leva o foco ao conteúdo");
-  await p.locator(".cabecalho [data-abrir='dlg-sumario']").click();
+  await p.locator("[data-barra] [data-abrir='dlg-sumario']").click();
   r.ok(await p.locator("#dlg-sumario").evaluate((d) => d.open), "abre como diálogo");
   const abertos = () => p.locator("#dlg-sumario .sum-expandir[aria-expanded='true']").count();
   r.ok((await abertos()) === 1, "só o capítulo atual mostra as seções");
@@ -194,8 +194,8 @@ async function testarSumario(navegador) {
   r.ok((await abertos()) === 1, "abrir outro capítulo fecha o anterior");
   await axe(p, "sumário aberto", r);
   await p.keyboard.press("Escape");
-  r.ok(await focoEm(p, ".cabecalho [data-abrir='dlg-sumario']"), "Esc fecha e devolve o foco");
-  await p.locator(".cabecalho [data-abrir='dlg-sumario']").click();
+  r.ok(await focoEm(p, "[data-barra] [data-abrir='dlg-sumario']"), "Esc fecha e devolve o foco");
+  await p.locator("[data-barra] [data-abrir='dlg-sumario']").click();
   await p.locator("#dlg-sumario [data-cap='capitulo-1'] .sum-secoes a").nth(1).click();
   r.ok(await focoEm(p, "#subsecao-12"), "link de seção no mesmo capítulo leva o foco ao título");
   r.ok(!(await p.locator("#dlg-sumario").evaluate((d) => d.open)), "e o sumário fecha");
@@ -219,7 +219,7 @@ async function testarBoasVindas(navegador) {
   await p.keyboard.press("Escape");
   await p.reload();
   r.ok(!(await aberta()), "não voltam na visita seguinte");
-  await p.locator(".cabecalho [data-abrir='dlg-ajustes']").click();
+  await p.locator("[data-barra] [data-abrir='dlg-ajustes']").click();
   await p.locator("[data-rever-bv]").click();
   r.ok(await aberta(), "\"Rever as boas-vindas\" abre de novo");
   await p.context().close();
@@ -340,7 +340,7 @@ async function testarJustificado(navegador) {
   const buscado = await realce(p);
   r.ok(!original.includes(H), "à esquerda, o texto não tem marcas de divisão");
   const escolher = async (valor) => {
-    await p.locator(".cabecalho [data-abrir='dlg-ajustes']").click();
+    await p.locator("[data-barra] [data-abrir='dlg-ajustes']").click();
     await p.locator("#dlg-ajustes details").evaluate((d) => { d.open = true; });
     await p.locator(`#dlg-ajustes label:has(input[value='${valor}'])`).click();
     await p.waitForTimeout(400);
@@ -435,7 +435,7 @@ async function testarLibras(navegador) {
   r.ok((await p.evaluate(() => window.__traduzidos?.join("|"))) === nome, `só o termo vai para a tradução: "${nome}"`);
   r.ok(await p.evaluate(() => document.activeElement.id === "vlibras-app-root"), "o foco vai para o painel do VLibras");
   await p.locator("main h1").click();
-  await p.locator(".cabecalho [data-abrir='dlg-sumario']").click();
+  await p.locator("[data-barra] [data-abrir='dlg-sumario']").click();
   r.ok(await p.locator("#dlg-sumario").isVisible(), "com o painel aberto, os botões do livro continuam funcionando");
   await p.keyboard.press("Escape");
   r.ok((await p.evaluate(() => window.__traduzidos.length)) === 1, "clicar no texto não traduz");
@@ -465,7 +465,7 @@ async function testarTelas(navegador) {
   ];
   return Promise.all(
     casos.map(async (caso) => {
-      const r = relatorio(`7. Tela ${caso.nome}: sem rolagem lateral, alvos de 44 px e barra fixa de até 25%`);
+      const r = relatorio(`7. Tela ${caso.nome}: sem rolagem lateral, alvos de 44 px e barras fixas de até 25%`);
       const p = await novaPagina(navegador, caso.tela, { ajustes: caso.ajustes });
       for (const caminho of PAGINAS.slice(0, -1)) {
         await ir(p, caminho);
@@ -473,19 +473,115 @@ async function testarTelas(navegador) {
         const pequenos = await alvosPequenos(p);
         r.ok(pequenos.length === 0, `${caso.nome} · ${caminho}: alvos com 44 px${pequenos.length ? ` – ${pequenos.slice(0, 3).join("; ")}` : ""}`);
         const c = await p.evaluate(() => {
-          const el = document.querySelector("[data-cabecalho]");
-          return { posicao: getComputedStyle(el).position, altura: el.offsetHeight, janela: innerHeight };
+          const barra = document.querySelector("[data-barra]");
+          const fixas = [document.querySelector("[data-cabecalho]"), barra].filter((e) => getComputedStyle(e).position !== "static");
+          return {
+            nomes: fixas.map((e) => (e === barra ? "ferramentas" : "título")).join(" e ") || "nenhuma",
+            altura: fixas.reduce((soma, e) => soma + e.offsetHeight, 0),
+            janela: innerHeight,
+            cortados: [...barra.querySelectorAll(".botao-cab")].filter((b) => b.scrollWidth > b.clientWidth).length,
+          };
         });
-        const cabe = c.altura <= c.janela * 0.25;
-        r.ok(c.posicao === (cabe ? "sticky" : "static"), `${caso.nome} · ${caminho}: barra de ${c.altura}px em ${c.janela}px fica ${c.posicao}`);
+        r.ok(c.altura <= c.janela * 0.25, `${caso.nome} · ${caminho}: barras fixas (${c.nomes}) somam ${c.altura}px em ${c.janela}px`);
+        r.ok(c.cortados === 0, `${caso.nome} · ${caminho}: nomes inteiros nos botões da barra`);
       }
       for (const dialogo of ["dlg-sumario", "dlg-busca", "dlg-ajustes"]) {
         await ir(p, CAPITULO);
-        await p.locator(`.cabecalho [data-abrir='${dialogo}']`).click();
+        await p.locator(`[data-barra] [data-abrir='${dialogo}']`).click();
         if (dialogo === "dlg-busca") await buscarNoPainel(p, LIVRO_DE_EXEMPLO ? "subsessao" : PALAVRA);
         const pequenos = await alvosPequenos(p);
         r.ok(await p.locator(`#${dialogo}`).evaluate((d) => d.scrollWidth <= d.clientWidth), `${caso.nome} · ${dialogo}: sem rolagem lateral`);
         r.ok(pequenos.length === 0, `${caso.nome} · ${dialogo}: alvos com 44 px${pequenos.length ? ` – ${pequenos.slice(0, 3).join("; ")}` : ""}`);
+      }
+      await p.context().close();
+      return r;
+    }),
+  );
+}
+
+async function testarBarra(navegador) {
+  const caminho = LIVRO_DE_EXEMPLO ? "/guia-de-recursos/" : CAPITULO;
+  const estado = (p) =>
+    p.evaluate(() => {
+      const c = document.querySelector("[data-cabecalho]").getBoundingClientRect();
+      const b = document.querySelector("[data-barra]").getBoundingClientRect();
+      return { titulo: c.bottom > 1, barra: Math.abs(b.bottom - innerHeight) < 1 };
+    });
+  const rolar = async (p, y) => {
+    await p.mouse.wheel(0, y);
+    await p.waitForTimeout(120);
+  };
+  return Promise.all(
+    TELAS.map(async (tela) => {
+      const r = relatorio(`9. Barra de baixo e título que recolhe (${tela.nome})`);
+      const p = await novaPagina(navegador, tela);
+      await ir(p, caminho);
+      const ordem = [];
+      for (let i = 0; i < 5; i++) {
+        await p.keyboard.press("Tab");
+        ordem.push(await p.evaluate(() => document.activeElement.textContent.trim()));
+      }
+      r.ok(
+        /^Pular/.test(ordem[0]) && ordem.slice(2).join() === "Sumário,Buscar,Ajustes",
+        `teclado: ${ordem.join(" → ")}, antes do texto`,
+      );
+
+      // Só há o que recolher se o capítulo for mais alto que a janela.
+      const rola = await p.evaluate(() => document.documentElement.scrollHeight - innerHeight > 800);
+      if (rola) {
+        await ir(p, caminho);
+        await p.mouse.move(tela.width / 2, tela.height / 2);
+        r.ok((await estado(p)).titulo, "ao abrir, o título está à vista");
+        await rolar(p, 500);
+        let e = await estado(p);
+        r.ok(!e.titulo && e.barra, "ao rolar para baixo, o título sai e a barra fica");
+        await rolar(p, -70);
+        r.ok(!(await estado(p)).titulo, "voltar duas ou três linhas para reler não traz o título por cima delas");
+        await rolar(p, -100);
+        r.ok((await estado(p)).titulo, "ao rolar para cima, o título volta");
+        await rolar(p, 200);
+        await p.locator("[data-barra] [data-abrir='dlg-sumario']").focus();
+        await p.keyboard.press("Shift+Tab");
+        e = await estado(p);
+        r.ok(e.titulo && (await p.evaluate(() => document.activeElement.classList.contains("cab-titulo"))), "o título volta quando recebe o foco do teclado");
+      }
+
+      // Foco nunca escondido atrás das barras (WCAG 2.4.11), para a frente e para trás.
+      await ir(p, caminho);
+      const encobertos = new Set();
+      let paradas = 0;
+      for (const tecla of ["Tab", "Shift+Tab"]) {
+        for (let i = 0; i < 80; i++) {
+          await p.keyboard.press(tecla);
+          const s = await p.evaluate(() => {
+            const a = document.activeElement;
+            if (a === document.body) return "fim";
+            if (a.closest("[data-barra], [data-cabecalho], .pular")) return "";
+            const f = a.getBoundingClientRect();
+            const c = document.querySelector("[data-cabecalho]").getBoundingClientRect();
+            const b = document.querySelector("[data-barra]").getBoundingClientRect();
+            const coberto = f.top < c.bottom - 1 || f.bottom > b.top + 1;
+            return coberto && f.height < b.top - c.bottom ? `!${(a.getAttribute("aria-label") || a.textContent).trim().slice(0, 30)}` : "";
+          });
+          if (s === "fim") break;
+          paradas++;
+          if (s) encobertos.add(s.slice(1));
+        }
+      }
+      r.ok(encobertos.size === 0, `foco inteiro à vista em ${paradas} paradas do teclado${encobertos.size ? ` – encobertos: ${[...encobertos].slice(0, 4).join("; ")}` : ""}`);
+
+      await p.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+      await p.waitForTimeout(120);
+      r.ok(
+        await p.evaluate(() => document.querySelector(".rodape").getBoundingClientRect().bottom <= document.querySelector("[data-barra]").getBoundingClientRect().top + 1),
+        "o fim da página não fica atrás da barra",
+      );
+
+      if (rola) {
+        await ir(p, `${caminho}?titulo=fixo`);
+        await p.mouse.move(tela.width / 2, tela.height / 2);
+        await rolar(p, 500);
+        r.ok((await estado(p)).titulo && !p.url().includes("titulo="), "versão de teste: com ?titulo=fixo, o título fica sempre à vista");
       }
       await p.context().close();
       return r;
@@ -526,7 +622,7 @@ async function testarEstrutura(navegador) {
   const s = await novaPagina(navegador, TELAS[1], { js: false });
   await s.goto(BASE + CAPITULO);
   r.ok((await s.locator("main h1").isVisible()) && (await s.locator(".so-com-js").first().isHidden()), "sem JavaScript, o texto aparece e os botões que não funcionariam somem");
-  await s.locator(".cabecalho a[data-abrir='dlg-sumario']").click();
+  await s.locator("[data-barra] a[data-abrir='dlg-sumario']").click();
   r.ok(await s.locator("#capa-sumario").isVisible(), "sem JavaScript, \"Sumário\" leva ao sumário da capa");
   await s.context().close();
   return r;
@@ -599,7 +695,7 @@ async function main() {
     // CHROMIUM_PATH: use um Chromium já instalado em vez do baixado por "npx playwright install"
     const navegador = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
     const doModelo = [testarAjustes, testarSumario, testarBoasVindas, testarBusca, testarLeituraEGlossario, testarJustificado, testarLibras];
-    const partes = [testarAxe, ...(LIVRO_DE_EXEMPLO ? doModelo : []), testarTelas, testarEstrutura, testarConferidorDeTemas].filter(
+    const partes = [testarAxe, ...(LIVRO_DE_EXEMPLO ? doModelo : []), testarTelas, testarBarra, testarEstrutura, testarConferidorDeTemas].filter(
       // LDA_PARTES=Axe,Telas roda só essas partes. Com outra LDA_PORTA, dá para rodar as demais ao mesmo tempo.
       (parte) => !process.env.LDA_PARTES || process.env.LDA_PARTES.split(",").includes(parte.name.replace("testar", "")),
     );

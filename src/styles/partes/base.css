@@ -2,8 +2,13 @@
 @layer base {
   :root {
     --alvo: 44px;          /* tamanho mínimo de botões e links de controle (WCAG 2.5.5) */
-    --altura-topo: 0px;    /* medidas por src/scripts/leitura.js (regra 0) */
+    --altura-topo: 0px;    /* título, barra de baixo e controles da busca: medidos por src/scripts/leitura.js (regra 0) */
+    --altura-barra: 0px;
     --altura-nav: 0px;
+    /* Cantos arredondados, recorte da câmera e linha de gestos do celular */
+    --margem-baixo: env(safe-area-inset-bottom, 0px);
+    --margem-esquerda: env(safe-area-inset-left, 0px);
+    --margem-direita: env(safe-area-inset-right, 0px);
   }
   *, *::before, *::after { box-sizing: border-box; }
   html {
@@ -11,10 +16,11 @@
     text-size-adjust: 100%;
     /* O item em foco nunca fica atrás das barras fixas (2.4.11) */
     scroll-padding-top: calc(var(--altura-topo) + 1rem);
-    scroll-padding-bottom: calc(var(--altura-nav) + 1rem);
+    scroll-padding-bottom: calc(var(--altura-barra) + var(--altura-nav) + 1rem);
   }
   body {
     margin: 0;
+    padding: 0 var(--margem-direita) var(--altura-barra) var(--margem-esquerda); /* o fim da página não fica atrás da barra */
     background: var(--fundo);
     color: var(--tinta);
     font-family: var(--fonte-texto);
