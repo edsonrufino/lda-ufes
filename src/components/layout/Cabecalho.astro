@@ -8,10 +8,9 @@ import { obterLivro } from "../../lib/livro";
 import { url } from "../../lib/url";
 
 interface Props {
-  buscaAtual?: boolean;
   progresso?: boolean;
 }
-const { buscaAtual = false, progresso = false } = Astro.props;
+const { progresso = false } = Astro.props;
 const livro = await obterLivro();
 ---
 
@@ -23,9 +22,9 @@ const livro = await obterLivro();
     </a>
     <a class="cab-titulo" href={url()}>{livro.titulo}</a>
     <div class="cab-acoes">
-      <a class="botao-cab" href={url("pesquisa/")} aria-current={buscaAtual ? "page" : undefined}>
+      <button type="button" class="botao-cab so-com-js" data-abrir="dlg-busca" aria-haspopup="dialog">
         <Icone nome="busca" /><span>Buscar</span>
-      </a>
+      </button>
       <button type="button" class="botao-cab so-com-js" data-abrir="dlg-ajustes" aria-haspopup="dialog">
         <Icone nome="ajustes" /><span>Ajustes</span>
       </button>

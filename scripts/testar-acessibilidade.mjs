@@ -23,7 +23,7 @@ const PORTA = 4329;
 const PASTA_BASE = (process.env.LDA_BASE || "/").replace(/^\/?/, "/").replace(/\/?$/, "/");
 const SERVIDOR = `http://localhost:${PORTA}`;
 const BASE = SERVIDOR + PASTA_BASE.slice(0, -1);
-const PAGINAS = ["/", "/capitulo-1/", "/capitulo-2/", "/pagina/", "/guia-de-recursos/", "/pesquisa/?q=exemplo", "/nao-existe/"];
+const PAGINAS = ["/", "/capitulo-1/", "/capitulo-2/", "/pagina/", "/guia-de-recursos/", "/nao-existe/"];
 const TEMAS = ["claro", "escuro", "contraste"];
 const TELAS = [
   { nome: "computador", width: 1440, height: 900 },
@@ -86,6 +86,7 @@ async function novaPagina(navegador, { width, height }, { ajustes, visto = true,
     [ajustes, visto, PASTA_BASE],
   );
   const pagina = await ctx.newPage();
+  pagina.setDefaultTimeout(10000);
   pagina.on("pageerror", (e) => falhas.push(`[erro JS] ${pagina.url()}: ${e.message}`));
   return pagina;
 }
@@ -107,6 +108,16 @@ const alvosPequenos = (p) =>
       .map((el) => `${el.tagName.toLowerCase()}.${el.className} "${el.textContent.trim().slice(0, 30)}"`),
   );
 
+/** Abre o painel Buscar, procura e espera a resposta. */
+async function buscarNoPainel(p, termo) {
+  if (!(await p.locator("#dlg-busca").evaluate((d) => d.open))) await p.locator("[data-barra] [data-abrir='dlg-busca'], .cabecalho [data-abrir='dlg-busca']").first().click();
+  await p.locator("#busca-campo").fill(termo);
+  await p.keyboard.press("Enter");
+  await p.waitForLoadState("networkidle");
+  await p.waitForTimeout(100);
+  return { n: await p.locator("[data-busca-resultados] li").count(), estado: await p.locator("[data-busca-estado]").textContent() };
+}
+
 async function testarAxe(navegador) {
   return Promise.all(
     TEMAS.flatMap((tema) =>
@@ -117,6 +128,10 @@ async function testarAxe(navegador) {
           await ir(p, caminho);
           await axe(p, `${caminho} [${tema}, ${tela.nome}]`, r);
         }
+        await ir(p, "/capitulo-1/?busca=exemplo");
+        await axe(p, `termo destacado [${tema}, ${tela.nome}]`, r);
+        await buscarNoPainel(p, "exemplo");
+        await axe(p, `resultados da busca [${tema}, ${tela.nome}]`, r, "#dlg-busca");
         await p.context().close();
         return r;
       }),
@@ -210,18 +225,20 @@ async function testarBusca(navegador) {
   await p.waitForLoadState("networkidle");
   r.ok((await p.evaluate(() => scrollY)) > 100, "continuar leva ao trecho");
 
-  const estado = () => p.locator("[data-busca-estado]").textContent();
-  await ir(p, "/pesquisa/?q=(");
-  r.ok(/trecho/i.test(await estado()) || /duas letras/i.test(await estado()), "busca por \"(\" não dá erro");
-  await ir(p, "/pesquisa/?q=subsecao");
-  r.ok((await p.locator("[data-busca-resultados] li").count()) > 0, "ignora acentos (\"subsecao\" encontra \"Subseção\")");
-  await ir(p, "/pesquisa/?q=subsessao");
-  r.ok((await p.locator("[data-busca-resultados] li").count()) > 0, "tolera erro de digitação (\"subsessao\")");
-  await axe(p, "resultados da busca", r);
-  await p.locator("[data-busca-resultados] a").first().click();
+  const endereco = p.url();
+  const botaoBuscar = p.locator("button[data-abrir='dlg-busca']").first();
+  await botaoBuscar.focus();
+  await p.keyboard.press("Enter");
+  r.ok((await focoEm(p, "#busca-campo")) && p.url() === endereco, "Buscar abre um painel na mesma página, com o foco no campo");
+  await p.keyboard.press("Escape");
+  r.ok(await focoEm(p, "button[data-abrir='dlg-busca']"), "Esc fecha e devolve o foco ao botão");
+  r.ok(/trecho|duas letras/i.test((await buscarNoPainel(p, "(")).estado), "busca por \"(\" não dá erro");
+  r.ok((await buscarNoPainel(p, "subsecao")).n > 0, "ignora acentos (\"subsecao\" encontra \"Subseção\")");
+  r.ok((await buscarNoPainel(p, "subsessao")).n > 0, "tolera erro de digitação (\"subsessao\")");
+  await p.locator("[data-busca-resultados] a[href*='/capitulo-1/']").first().click();
   await p.waitForLoadState("networkidle");
   const nav = p.locator("[data-navegador]");
-  r.ok(await nav.isVisible(), "o resultado abre o capítulo com os controles do termo");
+  r.ok((await nav.isVisible()) && p.url().includes("/capitulo-1/"), "o resultado de outro capítulo abre com os controles do termo");
   r.ok(await p.evaluate(() => CSS.highlights.has("busca-atual")), "o termo fica destacado");
   const posicao = async () => (await p.locator("[data-nav-estado]").textContent()).match(/(\d+) de (\d+)/);
   const antes = await posicao();
@@ -230,6 +247,16 @@ async function testarBusca(navegador) {
   r.ok(Number(antes[2]) === 1 || antes[1] !== depois[1], `"Próxima" avança (${antes[0]} → ${depois[0]})`);
   await axe(p, "capítulo com termo buscado", r);
   r.ok(await p.locator("[data-nav='voltar']").isVisible(), "oferece voltar para onde eu estava");
+  await nav.locator("[data-abrir='dlg-busca']").click();
+  r.ok((await p.locator("[data-busca-resultados] li").count()) > 0, "\"Resultados\" reabre o painel com a mesma busca");
+  await buscarNoPainel(p, "texto");
+  const marca = await p.evaluate(() => { window.__mesma = true; return location.pathname; });
+  await p.locator(`[data-busca-resultados] a[href*='${marca}']`).first().click();
+  await p.waitForTimeout(200);
+  r.ok((await p.evaluate(() => window.__mesma === true && !document.querySelector("dialog[open]"))) && /“texto”/.test(await p.locator("[data-nav-estado]").textContent()), "um resultado do mesmo capítulo leva ao trecho sem recarregar");
+  await p.goBack();
+  await p.waitForTimeout(200);
+  r.ok(!/“texto”/.test(await p.locator("[data-nav-estado]").textContent()), "o botão Voltar do navegador traz a busca anterior");
   await p.locator("[data-nav='limpar']").click();
   r.ok((await nav.isHidden()) && !(await p.evaluate(() => CSS.highlights.has("busca-atual"))), "\"Fechar\" tira o destaque");
   await p.context().close();
@@ -438,10 +465,13 @@ async function testarTelas(navegador) {
         const cabe = c.altura <= c.janela * 0.25;
         r.ok(c.posicao === (cabe ? "sticky" : "static"), `${caso.nome} · ${caminho}: barra de ${c.altura}px em ${c.janela}px fica ${c.posicao}`);
       }
-      for (const dialogo of ["dlg-sumario", "dlg-ajustes"]) {
+      for (const dialogo of ["dlg-sumario", "dlg-busca", "dlg-ajustes"]) {
         await ir(p, "/capitulo-1/");
         await p.locator(`.cabecalho [data-abrir='${dialogo}']`).click();
+        if (dialogo === "dlg-busca") await buscarNoPainel(p, "subsessao");
+        const pequenos = await alvosPequenos(p);
         r.ok(await p.locator(`#${dialogo}`).evaluate((d) => d.scrollWidth <= d.clientWidth), `${caso.nome} · ${dialogo}: sem rolagem lateral`);
+        r.ok(pequenos.length === 0, `${caso.nome} · ${dialogo}: alvos com 44 px${pequenos.length ? ` – ${pequenos.slice(0, 3).join("; ")}` : ""}`);
       }
       await p.context().close();
       return r;

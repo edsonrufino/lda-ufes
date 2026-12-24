@@ -74,6 +74,7 @@ Um modelo aberto para produzir **livros digitais acessíveis** na SEAD/UFES, em 
 | D35 | 23/12/2026 | No texto justificado, **o próprio livro separa as sílabas**, em vez de depender do navegador. Com menos de 35 letras por linha, o texto volta para a esquerda. Completa D21. | No protótipo, quase nenhuma palavra era dividida. Sem dicionário no navegador, 54% das linhas do trecho medido no computador tinham buracos (espaço maior que 2,5 vezes o normal). Com o separador, de 0 a 17%, conforme o tamanho da letra. |
 | D36 | 23/12/2026 | O CSS fica em **dois arquivos**: `temas.css`, que se edita para mudar a identidade do livro, e `global.css`, em que não se mexe. O primeiro é conferido a cada geração do site. | Reduzir erros de edição manual. Dividir em muitos arquivos ajudaria quem programa, mas aumentaria os lugares onde errar. |
 | D37 | 24/12/2026 | O CSS que não se edita é dividido em **uma parte por assunto** (`src/styles/partes/`). `temas.css` continua sendo o único arquivo a editar. Substitui a segunda metade de D36. | `global.css` passou de 500 linhas e ficou difícil de percorrer. A pasta separada mantém a proteção contra edição por engano. O CSS gerado ficou idêntico, byte a byte. |
+| D38 | 24/12/2026 | A **busca abre em painel, na mesma página**, como Sumário e Ajustes. A página de busca deixa de existir. | É o caminho do candidato 1 (D28). Quem busca não perde o lugar da leitura. |
 
 ### Regras para manter EPUB e PDF possíveis
 

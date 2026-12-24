@@ -31,10 +31,10 @@ A tabela abaixo liga cada item da revisão feita no projeto original (`lda-ufes`
 | A5 | Cada ajuste é um grupo de rádio com o valor escrito (por exemplo, "150%"), com prévia e "Voltar ao padrão", que pode ser desfeito. |
 | A6 | Link "Pular para o conteúdo" como primeiro foco da página. |
 | A7 | Sem rolagem horizontal de 320 px ao computador, com letra a 200% e espaçamentos amplos. |
-| A8 | Busca com `role="search"`, rótulo visível, texto de ajuda e contagem anunciada (`role="status"`). Tolera acentos e erros, leva ao termo e o destaca. |
+| A8 | Busca em painel (`<dialog>`), com `role="search"`, rótulo visível, texto de ajuda e contagem anunciada (`role="status"`). Tolera acentos e erros, leva ao termo e o destaca. |
 | A9 | A busca compara texto puro (sem expressão regular), ignorando acentos e maiúsculas. |
 | A10 | Um `h1` por página; hierarquia `h2`/`h3` contínua; *landmarks* `header`, `nav` (nomeadas), `main`, `aside`, `footer`. |
-| A11 | Título de aba único em cada página ("Página – Livro"), incluindo busca e 404. |
+| A11 | Título de aba único em cada página ("Página – Livro"), incluindo a 404. |
 | A12 | Não se aplica: cada capítulo é uma página HTML real, e o navegador anuncia a troca. Âncoras internas movem o foco para o título de destino. |
 | A13 | `:destaque[...]` gera `<strong>`. |
 | A14 | Foco com `outline` de 3 px na cor do tema (visível também no alto contraste do Windows). |

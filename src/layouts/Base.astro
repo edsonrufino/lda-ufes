@@ -4,6 +4,7 @@ import { obterLivro } from "../lib/livro";
 import { url } from "../lib/url";
 import Sumario from "../components/layout/Sumario.astro";
 import Ajustes from "../components/leitura/Ajustes.astro";
+import Busca from "../components/leitura/Busca.astro";
 import BoasVindas from "../components/leitura/BoasVindas.astro";
 
 interface Props {
@@ -106,6 +107,7 @@ const metadados = {
       !simples && (
         <>
           <Sumario atual={capitulo} />
+          <Busca />
           <Ajustes />
           <BoasVindas />
           <script>

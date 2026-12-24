@@ -17,7 +17,6 @@
   .botao-primario:hover { background: var(--primaria); text-decoration: underline; }
 
   .botao-cab { padding-inline: 0.6em; background: transparent; border-color: var(--borda-botao-cab); }
-  .botao-cab:is([aria-current="page"], [aria-expanded="true"]) { background: var(--nota); border-color: var(--primaria); }
-
+  
   .icone { flex: none; width: 1.4em; height: 1.4em; }
 }

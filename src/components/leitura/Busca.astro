@@ -1,0 +1,26 @@
+---
+/**
+ * Busca em painel, por cima da página que a pessoa está lendo (<dialog> nativo: prende o foco e fecha com Esc).
+ * Funciona no navegador, com src/scripts/busca.js; sem JavaScript, o botão Buscar não aparece.
+ */
+import Icone from "../ui/Icone.astro";
+import { url } from "../../lib/url";
+---
+
+<dialog id="dlg-busca" class="gaveta gaveta-esq" aria-labelledby="dlg-busca-t">
+  <div class="gaveta-topo">
+    <h2 id="dlg-busca-t">Buscar no livro</h2>
+    <button type="button" class="botao" data-fechar><Icone nome="fechar" /><span>Fechar</span></button>
+  </div>
+  <form class="busca-form" role="search" aria-labelledby="dlg-busca-t" data-form-busca data-indice={url("indice-busca.json")} data-base={url()}>
+    <label for="busca-campo">O que você procura?</label>
+    <div class="busca-linha">
+      <input id="busca-campo" type="search" name="q" autocomplete="off" spellcheck="false" autofocus />
+      <button type="submit" class="botao botao-primario"><Icone nome="busca" /><span>Buscar</span></button>
+    </div>
+    <p class="dica">Pode digitar sem acento. Se a palavra estiver escrita de outro jeito, o livro procura a forma mais parecida.</p>
+  </form>
+  <p class="busca-estado" role="status" data-busca-estado></p>
+  <div class="busca-sugestoes" data-busca-sugestoes></div>
+  <ol class="busca-resultados" data-busca-resultados></ol>
+</dialog>

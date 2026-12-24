@@ -1,6 +1,7 @@
 // Leitura: ajustes, barras fixas (regra 0), sumário, boas-vindas, leitura em voz alta,
 // continuar de onde parou e o termo buscado dentro do capítulo.
 import { $, $$, lerGuardado, guardar, normalizar, HIFEN_OPCIONAL } from './comum.js';
+import { prepararBusca } from './busca.js';
 
 const raiz = document.documentElement;
 const corpo = document.body;
@@ -286,10 +287,14 @@ addEventListener('pagehide', () => {
   if (!CAPITULO) return;
   clearTimeout(esperaPosicao);
   salvar();
-  // Quem sai do capítulo para buscar pode voltar ao mesmo lugar.
-  const b = blocoNoTopo();
-  if (b && !new URLSearchParams(location.search).has('busca')) guardar('lda:antes:' + BASE, { href: location.pathname + '#' + b.id }, 'sessionStorage');
+  guardarAntes();
 });
+// Quem segue um resultado da busca pode voltar ao lugar onde estava lendo.
+const termoNoEndereco = () => new URLSearchParams(location.search).get('busca') || '';
+function guardarAntes() {
+  const b = blocoNoTopo();
+  if (b && !termoNoEndereco()) guardar('lda:antes:' + BASE, { href: location.pathname + '#' + b.id }, 'sessionStorage');
+}
 
 // ---------------------------------------------------------------- foco em âncoras (2.4.3)
 function focarDestino(hash) {
@@ -300,10 +305,28 @@ function focarDestino(hash) {
   alvo.focus({ preventScroll: true });
   alvo.scrollIntoView({ block: 'start' });
 }
-addEventListener('hashchange', () => focarDestino(location.hash));
+addEventListener('hashchange', () => { if (!termoNoEndereco()) focarDestino(location.hash); });
+const cliqueSimples = (e) => !e.defaultPrevented && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey;
+// Resultado da busca neste mesmo capítulo: vai ao trecho sem recarregar a página.
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-busca-resultados] a');
+  if (!a || !cliqueSimples(e)) return;
+  const d = new URL(a.href);
+  if (d.pathname !== location.pathname) return;
+  e.preventDefault();
+  guardarAntes();
+  history.pushState(null, '', d);
+  fecharDialogos();
+  if (!iniciarTermoBuscado()) focarDestino(location.hash);
+});
+// Botão Voltar do navegador, depois de seguir um resultado neste capítulo.
+addEventListener('popstate', () => {
+  if (termoNoEndereco() === busca.termo) return;
+  if (!iniciarTermoBuscado()) limparBusca();
+});
 document.addEventListener('click', (e) => {
   const a = e.target.closest('a[href*="#"]');
-  if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  if (!a || !cliqueSimples(e)) return;
   const d = new URL(a.href, location.href);
   if (d.pathname !== location.pathname || d.search !== location.search || !d.hash) return;
   if (a.closest('dialog')) fecharDialogos();
@@ -358,6 +381,7 @@ function abrirDialogo(id) {
   }
   preencherPrevias();
   d.showModal();
+  if (id === 'dlg-busca') prepararBusca(busca.termo);
 }
 function fecharDialogos() { $$('dialog[open]').forEach((d) => d.close()); }
 document.addEventListener('click', (e) => {
@@ -579,7 +603,7 @@ if (tts.disponivel) {
 $$('select[data-tts="velocidade"]').forEach((s) => { s.value = estado.velocidade || '1'; });
 
 // ---------------------------------------------------------------- termo buscado, dentro do capítulo
-// A página de busca abre o capítulo com ?busca=termo#secao.
+// Os resultados da busca abrem o capítulo com ?busca=termo#secao.
 let busca = { termo: '', achados: [], atual: -1 };
 function realcarBusca() {
   realcar('busca', busca.achados.filter((_, k) => k !== busca.atual).map((a) => faixa(a.info, a.ini, a.fim)));
@@ -620,7 +644,8 @@ function limparBusca() {
   history.replaceState(null, '', location.pathname + location.hash);
 }
 function iniciarTermoBuscado() {
-  const termo = new URLSearchParams(location.search).get('busca');
+  const termo = termoNoEndereco();
+  busca = { termo: '', achados: [], atual: -1 };
   if (!termo || !blocos.length) return false;
   const alvo = normalizar(termo).n;
   if (!alvo) return false;
@@ -637,8 +662,6 @@ function iniciarTermoBuscado() {
   const k = secao ? busca.achados.findIndex((a) => secao === a.bloco || secao.compareDocumentPosition(a.bloco) & Node.DOCUMENT_POSITION_FOLLOWING) : 0;
   const antes = lerGuardado('lda:antes:' + BASE, null, 'sessionStorage');
   $('[data-nav="voltar"]').hidden = !antes;
-  const todos = $('[data-nav-todos]');
-  todos.href = todos.getAttribute('href').split('?')[0] + '?q=' + encodeURIComponent(termo);
   irParaOcorrencia(Math.max(0, k));
   return true;
 }

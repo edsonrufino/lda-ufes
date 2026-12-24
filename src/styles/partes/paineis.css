@@ -1,7 +1,7 @@
 /* PAINÉIS E JANELAS: moldura comum, sumário, ajustes e boas-vindas. */
 @layer componentes {
   /* -------------------- Painéis e janelas */
-  /* .gaveta: painel lateral (Sumário e Ajustes). .janela: caixa no centro (boas-vindas). */
+  /* .gaveta: painel lateral (Sumário, Buscar e Ajustes). .janela: caixa no centro (boas-vindas). */
   dialog {
     max-width: 100vw; max-height: 100dvh; padding: 0; overscroll-behavior: contain;
     color: var(--tinta); background: var(--fundo); border: none;

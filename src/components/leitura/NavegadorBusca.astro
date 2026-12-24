@@ -1,7 +1,6 @@
 ---
 /** Controles do termo buscado dentro do capítulo. Aparecem quando se chega pela busca. */
 import Icone from "../ui/Icone.astro";
-import { url } from "../../lib/url";
 ---
 
 <div class="navegador-busca" role="region" aria-label="Termo buscado no texto" data-navegador hidden>
@@ -9,7 +8,7 @@ import { url } from "../../lib/url";
   <div class="nav-busca-botoes">
     <button type="button" class="botao" data-nav="anterior"><Icone nome="anterior" /><span>Anterior</span></button>
     <button type="button" class="botao" data-nav="proxima"><Icone nome="proximo" /><span>Próxima</span></button>
-    <a class="botao" href={url("pesquisa/")} data-nav-todos><Icone nome="busca" /><span>Resultados</span></a>
+    <button type="button" class="botao" data-abrir="dlg-busca" aria-haspopup="dialog"><Icone nome="busca" /><span>Resultados</span></button>
     <button type="button" class="botao" data-nav="voltar"><Icone nome="voltar" /><span>Voltar<span class="vh"> para onde eu estava</span></span></button>
     <button type="button" class="botao" data-nav="limpar"><Icone nome="fechar" /><span>Fechar<span class="vh"> e tirar o destaque</span></span></button>
   </div>

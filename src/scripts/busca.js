@@ -1,5 +1,5 @@
-// Página de busca. Ignora acentos e maiúsculas e, sem resultado, procura a palavra mais parecida.
-import { $, lerGuardado, normalizar } from './comum.js';
+// Painel de busca. Ignora acentos e maiúsculas e, sem resultado, procura a palavra mais parecida.
+import { $, normalizar } from './comum.js';
 
 const form = $('[data-form-busca]');
 const campo = $('#busca-campo');
@@ -75,7 +75,6 @@ async function buscar(texto) {
   const q = texto.trim().replace(/\s+/g, ' ');
   sugestoesEl.replaceChildren();
   lista.replaceChildren();
-  history.replaceState(null, '', location.pathname + (q ? '?q=' + encodeURIComponent(q) : ''));
   if (q.length < 2) { estado.textContent = q ? 'Digite pelo menos duas letras.' : ''; return; }
   try {
     await carregar();
@@ -117,14 +116,11 @@ async function buscar(texto) {
 
 form.addEventListener('submit', (e) => { e.preventDefault(); buscar(campo.value); });
 
-// "Voltar para onde eu estava": o lugar guardado quando a pessoa saiu do capítulo.
-const antes = lerGuardado('lda:antes:' + base, null, 'sessionStorage');
-if (antes) {
-  const p = $('[data-voltar-leitura]');
-  p.hidden = false;
-  $('a', p).href = antes.href;
+/** Ao abrir o painel: se a página destaca um termo, mostra os resultados dele. */
+export function prepararBusca(termo) {
+  if (!campo.value && termo) {
+    campo.value = termo;
+    buscar(termo);
+  }
+  campo.select();
 }
-
-const inicial = new URLSearchParams(location.search).get('q') ?? '';
-campo.value = inicial;
-if (inicial) buscar(inicial);
