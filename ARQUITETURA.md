@@ -135,7 +135,7 @@ Os componentes interativos usam HTML nativo sempre que possível (`<dialog>`, `p
 | O quê | Onde | Quando roda |
 | --- | --- | --- |
 | Tipos do código | `npm run check` | Em cada envio e pull request |
-| Acessibilidade: axe-core (WCAG 2.0 a 2.2, A e AA) em 7 páginas × 3 temas × 2 telas; teclado e foco; ajustes, sumário, boas-vindas, busca, voz e glossário; 6 tamanhos de tela com letra até 200%; regra 0; uso sem JavaScript; links e âncoras | `scripts/testar-acessibilidade.mjs` (`npm run test:a11y`) | Em cada envio e pull request, e antes de gerar o pacote de uma versão |
+| Acessibilidade: axe-core (WCAG 2.0 a 2.2, A e AA) em 6 páginas e nos painéis × 3 temas × 2 telas; teclado e foco; ajustes, sumário, boas-vindas, busca, voz e glossário; 6 tamanhos de tela com letra até 200%; regra 0; uso sem JavaScript; links e âncoras | `scripts/testar-acessibilidade.mjs` (`npm run test:a11y`) | Em cada envio e pull request, e antes de gerar o pacote de uma versão |
 | Avisos do conteúdo em modo estrito | `LDA_ESTRITO=1` | Junto com o teste de acessibilidade |
 | Importador | documento `para-autores/exemplo-de-capitulo.docx` | Em cada envio e pull request |
 

@@ -58,7 +58,7 @@ A tabela abaixo liga cada item da revisão feita no projeto original (`lda-ufes`
 | M13 | `:::tabela` com `caption` dentro da tabela; contêiner rolável focável (`tabindex="0"`, `role="region"`, nome). |
 | M14 | O nome acessível dos botões de navegação contém o texto visível e o destino ("Próximo capítulo: …"). |
 | M15 | Listas com recuo único; verificado no teste de refluxo. |
-| B1 | A busca é uma página própria, com o campo em foco natural e sem cobrir o cabeçalho. |
+| B1 | A busca abre num painel nativo (`<dialog>`), com o foco no campo; `Esc` fecha e devolve o foco ao botão. |
 | B2 | Todos os `<button>` têm `type`. |
 | B3 | Ver C1. |
 | B4 | Não se aplica (sem React); *listeners* de rolagem passivos. |
