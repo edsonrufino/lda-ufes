@@ -78,7 +78,7 @@ A **numeração** precisa conhecer o livro inteiro (para `@fig-` apontar para ou
 - `src/pages/pesquisa.astro` + `src/scripts/busca.js`: busca no navegador, a partir de `indice-busca.json`. Ignora acentos e sugere a palavra parecida. O resultado abre o capítulo com `?busca=termo`.
 - `src/layouts/Base.astro`: título da aba, idioma, link "Pular para o conteúdo", metadados (incluindo JSON-LD de livro com propriedades de acessibilidade), o sumário, os ajustes, as boas-vindas e o script que aplica os ajustes **antes** da primeira pintura.
 - `src/scripts/leitura.js`: ajustes de leitura, sumário, boas-vindas, leitura em voz alta com realce, continuar de onde parou, termo buscado no texto, foco em âncoras e a regra 0.
-- `src/scripts/vlibras.js`: abre o VLibras oficial a partir do glossário. O serviço só é carregado depois do clique, de `vlibras.gov.br`. O script usa duas partes internas do VLibras (`window.vlibras.translateAndPlay` e a marca `__vlibrasSyntheticClick`). Se o VLibras mudar, é aqui que se ajusta. O teste do GitHub usa um VLibras simulado; confira o real a cada nova versão do modelo.
+- `src/scripts/vlibras.js`: abre o VLibras oficial a partir do glossário. O serviço só é carregado depois do clique, de `vlibras.gov.br`, que entrega os arquivos pela rede jsDelivr. Se a rede da instituição bloquear um dos dois, o botão mostra um erro. O script usa duas partes internas do VLibras (`window.vlibras.translateAndPlay` e a marca `__vlibrasSyntheticClick`). Se o VLibras mudar, é aqui que se ajusta. O teste do GitHub usa um VLibras simulado; confira o real a cada nova versão do modelo.
 - `src/lib/glossario.mjs`: lê `conteudo/glossario.yaml` para o `:termo[...]` e para as caixas de explicação.
 
 ### Regra 0 e tamanhos de tela

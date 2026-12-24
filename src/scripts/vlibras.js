@@ -2,7 +2,7 @@
 // - Nada é baixado nem enviado antes de a pessoa apertar o botão.
 // - Com o painel aberto, o VLibras traduziria qualquer clique e bloquearia links e botões do livro.
 //   Aqui, só o termo pedido e o texto que a pessoa selecionar vão para a tradução.
-// Código do VLibras: https://github.com/spbgovbr-vlibras/vlibras-web-browsers (testado com a versão 7.12.3)
+// Código do VLibras: https://github.com/spbgovbr-vlibras/vlibras-web-browsers (testado com a versão publicada em 12/2026, 7.12.3)
 import { $ } from './comum.js';
 
 const ENDERECO = 'https://vlibras.gov.br/app';
@@ -98,7 +98,7 @@ document.addEventListener('click', (e) => {
   if (botao) verEmLibras(botao);
 });
 
-// Esc fecha o painel quando o foco está nele (o VLibras publicado em 11/2026 ainda não faz isso).
+// Esc fecha o painel quando o foco está nele (a versão publicada em 12/2026 ainda não faz isso).
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !e.defaultPrevented && aberto() && e.target === painel()) painel().dataset.active = 'false';
 });
