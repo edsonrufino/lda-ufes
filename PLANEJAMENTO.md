@@ -71,6 +71,8 @@ Um modelo aberto para produzir **livros digitais acessíveis** na SEAD/UFES, em 
 | D32 | 23/12/2026 | O design do **candidato 1 é levado ao modelo** numa cópia das etapas (branch `modelo-v2`), sem consolidar os pull requests anteriores. O CSS passa a ser simples, sem Tailwind. | A coordenação testou o protótipo e quer publicar o modelo ajustado. Usar o CSS já testado evita diferenças entre protótipo e livro. |
 | D33 | 23/12/2026 | **Glossário** em `conteudo/glossario.yaml`, marcado no texto com `:termo[...]`. | É o que o protótipo mostrava. |
 | D34 | 23/12/2026 | **VLibras oficial no glossário** (aplica D20): botão "Ver em Libras" em cada termo. Só carrega depois do clique; com o painel aberto, traduz apenas o termo pedido ou o trecho selecionado. Pode ser desligado no `livro.yaml`. | O comportamento padrão do VLibras traduz qualquer clique e bloqueia links e botões da página. São cerca de 20 MB, por isso não carrega sozinho. |
+| D35 | 23/12/2026 | No texto justificado, **o próprio livro separa as sílabas**, em vez de depender do navegador. Com menos de 35 letras por linha, o texto volta para a esquerda. Completa D21. | No protótipo, quase nenhuma palavra era dividida. Sem dicionário no navegador, 54% das linhas do trecho medido no computador tinham buracos (espaço maior que 2,5 vezes o normal). Com o separador, de 0 a 17%, conforme o tamanho da letra. |
+| D36 | 23/12/2026 | O CSS fica em **dois arquivos**: `temas.css`, que se edita para mudar a identidade do livro, e `global.css`, em que não se mexe. O primeiro é conferido a cada geração do site. | Reduzir erros de edição manual. Dividir em muitos arquivos ajudaria quem programa, mas aumentaria os lugares onde errar. |
 
 ### Regras para manter EPUB e PDF possíveis
 

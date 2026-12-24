@@ -1,6 +1,6 @@
 // Leitura: ajustes, barras fixas (regra 0), sumário, boas-vindas, leitura em voz alta,
 // continuar de onde parou e o termo buscado dentro do capítulo.
-import { $, $$, lerGuardado, guardar, normalizar } from './comum.js';
+import { $, $$, lerGuardado, guardar, normalizar, HIFEN_OPCIONAL } from './comum.js';
 
 const raiz = document.documentElement;
 const corpo = document.body;
@@ -43,6 +43,22 @@ function aplicarAjustes() {
   $$('[data-ajuste]').forEach((inp) => { inp.checked = inp.value === ajustes[inp.dataset.ajuste]; });
   medirLargura();
   regra0();
+  atualizarHifens();
+}
+// O separador de sílabas só é carregado quando alguém escolhe o texto justificado.
+let hifens;
+function atualizarHifens() {
+  const ligar = ajustes.alinhamento === 'justificado' && raiz.dataset.linha !== 'curta';
+  if (!hifens) {
+    // Se o arquivo não carregar, vale a hifenização do navegador (global.css).
+    if (ligar) import('./hifenizacao.js').then((m) => { hifens = m; manterLeitura(atualizarHifens); }, () => {});
+    return;
+  }
+  if (ligar) hifens.hifenizar();
+  else hifens.desfazer();
+  // Mudar o texto de um nó desfaz os realces que estavam nele.
+  realcarBusca();
+  tts.realcarFrase();
 }
 const gravarAjustes = () => guardar(CHAVE_AJUSTES, ajustes);
 document.addEventListener('change', (e) => {
@@ -92,6 +108,16 @@ function medirLargura() {
   raiz.setAttribute('data-largura', larg >= 64 ? 'larga' : 'estreita');
   raiz.setAttribute('data-porte', larg < 40 ? 'pequeno' : larg < 64 ? 'medio' : 'grande');
   raiz.setAttribute('data-altura', innerHeight < 480 ? 'baixa' : 'normal');
+  raiz.setAttribute('data-linha', letrasPorLinha() < 35 ? 'curta' : 'normal');
+}
+// Em linhas curtas, nem separando as sílabas o texto justificado fica sem buracos: ele volta para a esquerda.
+function letrasPorLinha() {
+  const p = $('.texto p:not([class])');
+  if (!p) return Infinity;
+  const e = getComputedStyle(p);
+  const px = (v) => parseFloat(v) || 0;
+  // Em média, uma letra ocupa metade do tamanho da fonte, e há um espaço a cada seis letras.
+  return p.clientWidth / (px(e.fontSize) * 0.49 + px(e.letterSpacing) + px(e.wordSpacing) / 6);
 }
 
 // ---------------------------------------------------------------- regra 0
@@ -152,6 +178,7 @@ addEventListener('resize', () => {
   const a = ancora;
   medirLargura();
   regra0();
+  atualizarHifens();
   if (a && a.larg !== innerWidth) {
     scrollBy({ top: a.b.getBoundingClientRect().top - Math.max(a.topo, alturaTopo() + 8), behavior: 'instant' });
     a.larg = innerWidth;
@@ -166,6 +193,7 @@ function manterLeitura(mudar) {
 }
 
 // ---------------------------------------------------------------- texto e nós
+// As posições não contam os hífens opcionais: valem com a hifenização ligada ou desligada.
 function textoComNos(el) {
   const nos = [];
   let texto = '';
@@ -174,16 +202,23 @@ function textoComNos(el) {
     // Fórmulas já têm MathML; o resto é desenho e não entra na voz nem na busca.
     if (n.parentElement.closest('.katex, [aria-hidden="true"], .vh')) continue;
     nos.push({ n, ini: texto.length });
-    texto += n.data;
+    texto += n.data.replaceAll(HIFEN_OPCIONAL, '');
   }
   return { texto, nos };
+}
+function posicaoNoNo(n, pos) {
+  for (let k = 0, letras = 0; k < n.data.length; k++) {
+    if (n.data[k] === HIFEN_OPCIONAL) continue;
+    if (letras++ === pos) return k;
+  }
+  return n.data.length;
 }
 function faixa(info, a, b) {
   const r = document.createRange();
   const achar = (pos, fim) => {
     for (let i = info.nos.length - 1; i >= 0; i--) {
       const { n, ini } = info.nos[i];
-      if (pos > ini || (pos === ini && !fim) || i === 0) return [n, Math.min(pos - ini, n.data.length)];
+      if (pos > ini || (pos === ini && !fim) || i === 0) return [n, posicaoNoNo(n, pos - ini)];
     }
     return [info.nos[0].n, 0];
   };
@@ -312,6 +347,7 @@ function preencherPrevias() {
     copia.textContent = textoComNos(p).texto;
     alvo.replaceChildren(copia);
   });
+  atualizarHifens();
 }
 function abrirDialogo(id) {
   const d = document.getElementById(id);
@@ -413,8 +449,7 @@ const tts = {
     speechSynthesis.cancel();
     const f = this.frases[this.i];
     if (!f) { this.parar(); this.atualizar('Fim do capítulo. Para ouvir de novo, aperte Ouvir.'); return; }
-    realcar('tts-frase', [faixa(f.info, f.ini, f.fim)]);
-    realcar('tts-palavra', null);
+    this.realcarFrase();
     this.mostrar(f.bloco);
     const u = new SpeechSynthesisUtterance(f.texto);
     u.lang = 'pt-BR';
@@ -442,6 +477,12 @@ const tts = {
       this.atualizar('Este aparelho não conseguiu ler em voz alta. Confira se há uma voz em português instalada (erro: ' + ev.error + ').');
     };
     speechSynthesis.speak(u);
+  },
+
+  realcarFrase() {
+    const f = this.modo !== 'parado' && this.frases[this.i];
+    realcar('tts-frase', f ? [faixa(f.info, f.ini, f.fim)] : null);
+    realcar('tts-palavra', null);
   },
 
   mostrar(bloco) {

@@ -15,7 +15,7 @@ A tabela abaixo liga cada item da revisão feita no projeto original (`lda-ufes`
 | C1 | Botões e links só com ícone, sem nome | Todo controle tem o nome escrito ao lado do ícone; os ícones têm `aria-hidden="true"` e `focusable="false"`. |
 | C2 | Painel de ajustes sem padrão ARIA e sem gestão de foco | Diálogo nativo (`<dialog>`): foco preso, `Esc` fecha e devolve o foco ao botão. Grupos de rádio com `fieldset`/`legend`. |
 | C3 | "Animações e cores" desligado quebrava o contraste | O recurso saiu (D22). Há um tema de alto contraste, e o padrão segue o tema do aparelho. |
-| C4 | Tema escuro: branco sobre verde (2,56:1) | Cada tema tem paleta própria, com contraste de texto de pelo menos 7:1. |
+| C4 | Tema escuro: branco sobre verde (2,56:1) | Cada tema tem paleta própria, com contraste de texto de pelo menos 7:1, conferido a cada geração do site (`src/plugins/conferir-temas.mjs`). |
 | C5 | Equações e imagens sem alternativa | LaTeX convertido em MathML (KaTeX, saída `htmlAndMathml`); `:::equacao` gera uma `figure`; `:::figura` aceita descrição detalhada (em `details`); o build avisa sobre imagens sem `alt`. |
 | C6 | IDs duplicados, âncoras quebradas | IDs gerados pelo texto completo do título, sem acentos e mantendo números (`subsecao-11`, `subsecao-12`); únicos por página. |
 | C7 | Sumário da Home não abria por teclado | A capa mostra o sumário completo, como listas de links. |
@@ -83,6 +83,7 @@ Testes automáticos não substituem pessoas e tecnologias assistivas reais. Ante
 2. **Alto contraste do Windows** (`forced-colors`): bordas dos botões, opções dos ajustes e realces do texto.
 3. **Ampliação de 400%** e lupa do sistema.
 4. **Controle por voz** (Voice Control, Voice Access): nomes visíveis batem com os nomes acessíveis.
-5. **Voz e hifenização:** a voz em português e a quebra de palavras mudam de um aparelho para outro.
+5. **Voz:** a voz em português muda de um aparelho para outro.
+   **Texto justificado com leitor de tela:** as marcas de divisão das palavras podem mudar a pronúncia em alguns leitores. Elas só existem quando a pessoa escolhe esse alinhamento.
 6. **VLibras:** a qualidade da tradução dos termos, com pessoas surdas; o painel no celular e com leitor de tela. O painel é do governo federal e não segue os ajustes de letra e cores do livro.
 7. **Conteúdo real:** a qualidade do texto alternativo e das descrições só pode ser avaliada por pessoas.

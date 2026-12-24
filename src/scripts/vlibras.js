@@ -3,7 +3,7 @@
 // - Com o painel aberto, o VLibras traduziria qualquer clique e bloquearia links e botões do livro.
 //   Aqui, só o termo pedido e o texto que a pessoa selecionar vão para a tradução.
 // Código do VLibras: https://github.com/spbgovbr-vlibras/vlibras-web-browsers (testado com a versão publicada em 12/2026, 7.12.3)
-import { $ } from './comum.js';
+import { $, HIFEN_OPCIONAL } from './comum.js';
 
 const ENDERECO = 'https://vlibras.gov.br/app';
 const LIMITE_CARREGAR = 15000;
@@ -107,7 +107,13 @@ window.addEventListener('keydown', (e) => {
 window.addEventListener('click', (e) => {
   if (!aberto() || painel().contains(e.target)) return;
   const controle = e.target.closest?.('a, button, label, input, select, summary, dialog, [popover]');
-  if (controle || !getSelection().toString().trim()) e.__vlibrasSyntheticClick = true;
+  const trecho = getSelection().toString().trim();
+  if (controle || !trecho) e.__vlibrasSyntheticClick = true;
+  else if (trecho.includes(HIFEN_OPCIONAL)) {
+    // Texto justificado: o trecho vai para a tradução sem as marcas de divisão das palavras.
+    e.__vlibrasSyntheticClick = true;
+    window.vlibras?.translateAndPlay?.(trecho.replaceAll(HIFEN_OPCIONAL, ''));
+  }
 }, true);
 // Sem o sublinhado e o cursor do VLibras em tudo o que está sob o mouse.
 window.addEventListener('mouseover', (e) => e.target.classList?.remove('vlibras--hover'));

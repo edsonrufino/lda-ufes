@@ -14,6 +14,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { extname, join, normalize, relative, sep } from "node:path";
 import { createRequire } from "node:module";
 import { chromium } from "playwright";
+import { conferirTemas } from "../src/plugins/conferir-temas.mjs";
 
 const require = createRequire(import.meta.url);
 const axeFonte = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
@@ -283,6 +284,82 @@ const VLIBRAS_FALSO = `(() => {
   };
 })();`;
 
+/** Texto justificado (D21, D35): o livro separa as sílabas sem mudar o que se lê, ouve, busca ou copia. */
+async function testarJustificado(navegador) {
+  const r = relatorio("6a. Texto justificado e separação de sílabas");
+  const H = "\u00AD";
+  const texto = (p) => p.locator("[data-artigo]").evaluate((a) => a.textContent.replace(/\s+/g, " "));
+  const marcas = async (p) => (await texto(p)).split(H).length - 1;
+  const alinhamento = (p) => p.locator(".texto p:not([class])").first().evaluate((e) => getComputedStyle(e).textAlign);
+  const realce = (p) => p.evaluate(() => [...(CSS.highlights.get("busca-atual") ?? [])].map(String).join("").replaceAll("\u00AD", ""));
+
+  const p = await novaPagina(navegador, TELAS[0], { ajustes: { alinhamento: "esquerda" } });
+  await ir(p, "/guia-de-recursos/?busca=descrição");
+  const original = await texto(p);
+  const buscado = await realce(p);
+  r.ok(!original.includes(H), "à esquerda, o texto não tem marcas de divisão");
+  const escolher = async (valor) => {
+    await p.locator(".cabecalho [data-abrir='dlg-ajustes']").click();
+    await p.locator("#dlg-ajustes details").evaluate((d) => { d.open = true; });
+    await p.locator(`#dlg-ajustes label:has(input[value='${valor}'])`).click();
+    await p.waitForTimeout(400);
+    const previa = await p.locator("#dlg-ajustes .previa-texto").textContent();
+    await p.keyboard.press("Escape");
+    return previa;
+  };
+  const previa = await escolher("justificado");
+  r.ok((await alinhamento(p)) === "justify" && (await marcas(p)) > 50, `justificado, as palavras podem ser divididas (${await marcas(p)} pontos)`);
+  r.ok(previa.includes(H), "a prévia dos Ajustes mostra o mesmo resultado");
+  r.ok((await texto(p)).replaceAll(H, "") === original, "o texto continua igual, letra por letra");
+  r.ok(await p.evaluate((h) => ![...document.querySelectorAll("code, .katex, .termo, .lda-sem-quebra")].some((e) => e.textContent.includes(h)), H), "código, fórmulas e termos ficam inteiros");
+  r.ok(buscado && (await realce(p)) === buscado, `o realce da busca continua na mesma palavra ("${buscado}")`);
+  const copiado = await p.evaluate(() => {
+    const alvo = [...document.querySelectorAll(".texto p")].find((e) => e.textContent.length > 100 && e.textContent.includes("\u00AD"));
+    getSelection().selectAllChildren(alvo);
+    const dados = new DataTransfer();
+    alvo.dispatchEvent(new ClipboardEvent("copy", { clipboardData: dados, bubbles: true, cancelable: true }));
+    return dados.getData("text/plain") + dados.getData("text/html");
+  });
+  r.ok(copiado.length > 200 && !copiado.includes(H), "quem copia recebe o texto sem as marcas");
+  await p.evaluate(() => { getSelection().removeAllRanges(); scrollTo(0, 0); });
+  await p.locator("[data-tts='alternar']").click();
+  await p.waitForTimeout(150);
+  r.ok(await p.evaluate((h) => window.__faladas.length > 0 && !window.__faladas.join("").includes(h), H), "a voz recebe as palavras inteiras");
+  await p.locator("[data-tts='parar']").click();
+  await escolher("esquerda");
+  r.ok((await texto(p)) === original, "de volta à esquerda, o texto original é devolvido");
+  await p.context().close();
+
+  const c = await novaPagina(navegador, TELAS[1], { ajustes: { alinhamento: "justificado", tamanho: "150" } });
+  await ir(c, "/guia-de-recursos/");
+  r.ok((await alinhamento(c)) !== "justify" && (await marcas(c)) === 0, "em linhas curtas (celular, letra a 150%), o texto fica à esquerda");
+  await c.setViewportSize({ width: 1200, height: 900 });
+  await c.waitForTimeout(400);
+  r.ok((await alinhamento(c)) === "justify" && (await marcas(c)) > 50, "com espaço, volta a ficar justificado");
+  await c.context().close();
+  return r;
+}
+
+/** O conferidor que avisa sobre erros de edição em temas.css. */
+function testarConferidorDeTemas() {
+  const r = relatorio("9. Conferência de temas.css");
+  const css = readFileSync("src/styles/temas.css", "utf8");
+  const problemas = conferirTemas(css);
+  r.ok(problemas.length === 0, `as cores dos três temas têm contraste suficiente${problemas.length ? `: ${problemas.join(" ")}` : ""}`);
+  const casos = [
+    ["chave apagada", (t) => t.replace(/\}\s*$/, "")],
+    ["ponto e vírgula esquecido", (t) => t.replace(/(--fundo: #\w+);/, "$1")],
+    ["cor que falta em um tema", (t) => t.replace(/(data-cores="escuro"[\s\S]*?)--primaria: #\w+;/, "$1")],
+    ["nome escrito errado", (t) => t.replace(/(data-cores="escuro"[\s\S]*?)--borda:/, "$1--bordas:")],
+    ["contraste baixo", (t) => t.replace(/--tinta: #\w+;/, "--tinta: #aaaaaa;")],
+  ];
+  for (const [nome, estragar] of casos) {
+    const estragado = estragar(css);
+    r.ok(estragado !== css && conferirTemas(estragado).length > 0, `avisa sobre ${nome}`);
+  }
+  return r;
+}
+
 async function testarLibras(navegador) {
   const r = relatorio("6b. Glossário em Libras (VLibras)");
   const p = await novaPagina(navegador, TELAS[0]);
@@ -374,6 +451,18 @@ async function testarTelas(navegador) {
 
 async function testarEstrutura(navegador) {
   const r = relatorio("8. Estrutura e uso sem JavaScript");
+  // O CSS das fórmulas precisa ser da mesma versão do KaTeX que gera o HTML; senão, os expoentes saem do tamanho errado.
+  const f = await novaPagina(navegador, TELAS[0]);
+  await ir(f, "/guia-de-recursos/");
+  r.ok(
+    await f.evaluate(() => {
+      const tamanho = (e) => parseFloat(getComputedStyle(e).fontSize);
+      const expoentes = [...document.querySelectorAll(".katex .msupsub .mtight")];
+      return expoentes.length > 0 && expoentes.every((e) => tamanho(e) < tamanho(e.closest(".katex")) * 0.8);
+    }),
+    "nas fórmulas, os expoentes são menores que o texto",
+  );
+  await f.context().close();
   const p = await novaPagina(navegador, TELAS[0]);
   const titulos = new Set();
   for (const caminho of PAGINAS) {
@@ -463,10 +552,10 @@ async function main() {
   try {
     // CHROMIUM_PATH: use um Chromium já instalado em vez do baixado por "npx playwright install"
     const navegador = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
-    const partes = [testarAxe, testarAjustes, testarSumario, testarBoasVindas, testarBusca, testarLeituraEGlossario, testarLibras, testarTelas, testarEstrutura];
+    const partes = [testarAxe, testarAjustes, testarSumario, testarBoasVindas, testarBusca, testarLeituraEGlossario, testarJustificado, testarLibras, testarTelas, testarEstrutura, testarConferidorDeTemas];
     const resultados = await Promise.all(
-      partes.map((parte) =>
-        parte(navegador).catch((e) => {
+      partes.map(async (parte) =>
+        Promise.resolve(parte(navegador)).catch((e) => {
           falhas.push(`[${parte.name}] ${e.message.split("\n").slice(0, 4).join(" ")}`);
           return [];
         }),

@@ -114,7 +114,19 @@ Esta parte é para quem vai mudar o visual ou o funcionamento do modelo.
 
 ### Tecnologias
 
-O modelo usa o [Astro](https://astro.build), que gera um site estático: cada capítulo vira uma página HTML pronta. O visual usa CSS simples (`src/styles/global.css`). As equações usam KaTeX e são entregues em MathML. Os capítulos são escritos em Markdown, com blocos `:::` para notas, figuras, tabelas e outros recursos (`src/plugins/remark-diretivas.mjs`). Arquivos `.mdx` continuam aceitos para casos excepcionais. Figuras, tabelas e equações são numeradas na conversão (`src/plugins/numeracao.mjs`). O importador (`scripts/importar.mjs`) converte `.docx` com o Pandoc e ajusta o resultado com o unified/remark. As citações usam o rehype-citation com o estilo ABNT da Citation Style Language (`src/citacao/`, licença CC BY-SA 3.0).
+O modelo usa o [Astro](https://astro.build), que gera um site estático: cada capítulo vira uma página HTML pronta. O visual usa CSS simples, em dois arquivos: `src/styles/temas.css` (cores, fontes e cantos) e `src/styles/global.css` (todo o resto). As equações usam KaTeX e são entregues em MathML. Os capítulos são escritos em Markdown, com blocos `:::` para notas, figuras, tabelas e outros recursos (`src/plugins/remark-diretivas.mjs`). Arquivos `.mdx` continuam aceitos para casos excepcionais. Figuras, tabelas e equações são numeradas na conversão (`src/plugins/numeracao.mjs`). O importador (`scripts/importar.mjs`) converte `.docx` com o Pandoc e ajusta o resultado com o unified/remark. As citações usam o rehype-citation com o estilo ABNT da Citation Style Language (`src/citacao/`, licença CC BY-SA 3.0).
+
+### Mudar as cores do livro
+
+Edite só o arquivo `src/styles/temas.css`. Ele tem uma lista de cores para cada tema: claro, escuro e alto contraste.
+
+1. Troque o código da cor, por exemplo `#005a5a`. Não mude o nome que vem antes dele.
+2. Faça a troca nos três temas.
+3. Digite `npm run dev` e veja o resultado.
+
+Se faltar uma cor, uma chave ou um ponto e vírgula, ou se o contraste for baixo, o terminal mostra um aviso que diz o tema, a cor e o mínimo. No GitHub, o mesmo aviso impede a publicação.
+
+Não é preciso mexer em `global.css`. Um erro ali pode desarrumar o livro inteiro.
 
 ### Comandos
 
@@ -135,7 +147,9 @@ O comando `npm run test:a11y` abre o livro num navegador e verifica:
 - se nada passa da largura da tela e se os botões têm ao menos 44 pixels, em celular, tablet e computador, com letra a 200%;
 - se a barra do alto nunca cobre mais de um quarto da janela, com letra grande, celular deitado ou zoom de 400%;
 - se cada página tem título próprio, se não há identificadores repetidos e se o texto abre sem JavaScript;
-- se todos os links internos levam a uma página e a uma seção que existem.
+- se todos os links internos levam a uma página e a uma seção que existem;
+- se o texto justificado separa as sílabas sem mudar o que se lê, ouve, busca ou copia;
+- se as cores de `temas.css` têm contraste suficiente nos três temas.
 
 No GitHub, esse teste roda sozinho a cada envio e a cada pull request (arquivo `.github/workflows/acessibilidade.yml`). Lá, os avisos `[LDA]` do conteúdo também contam como erro. Se algo falhar, o pull request fica marcado em vermelho, e o relatório mostra o problema.
 

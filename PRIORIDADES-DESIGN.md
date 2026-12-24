@@ -52,7 +52,7 @@ Feita depois de reunir quatro fontes: a **lista preliminar de melhorias** (julho
 
 | Melhoria | Condição | Decisão |
 | --- | --- | --- |
-| Texto justificado | Só com hifenização, como opção em Mais ajustes, para testar. A WCAG 1.4.8 pede texto não justificado como padrão. | D21 |
+| Texto justificado | Só com hifenização, como opção em Mais ajustes, para testar. A WCAG 1.4.8 pede texto não justificado como padrão. O livro separa as sílabas; em linhas curtas, o texto fica à esquerda. | D21, D35 |
 | Libras | VLibras só para termos do glossário, não para o livro todo. Libras humana fica fora por enquanto. | D20 |
 | Troca de fonte | No máximo três fontes. Conferir com participantes a confusão entre "q" e "a" relatada na Atkinson (FON-01). | D17 |
 | Pular para o conteúdo | Visível só com o foco do teclado. A rever nos testes. | D25 |

@@ -9,6 +9,9 @@ export function guardar(chave, valor, onde = 'localStorage') {
   try { window[onde].setItem(chave, JSON.stringify(valor)); } catch (e) { /* sem armazenamento: vale só nesta página */ }
 }
 
+// Marca onde uma palavra pode ser dividida; só aparece quando ela quebra no fim da linha (hifenizacao.js).
+export const HIFEN_OPCIONAL = '\u00AD';
+
 // Ignora acentos e maiúsculas, guardando a posição de cada letra no texto original.
 export function normalizar(s) {
   let n = '';
