@@ -20,7 +20,7 @@ import { conferirTemas } from "../src/plugins/conferir-temas.mjs";
 
 const require = createRequire(import.meta.url);
 const axeFonte = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
-const PORTA = 4329;
+const PORTA = Number(process.env.LDA_PORTA) || 4329;
 // Pasta do livro (LDA_BASE). O site é gerado para essa pasta, então o teste também o abre nela.
 const PASTA_BASE = (process.env.LDA_BASE || "/").replace(/^\/?/, "/").replace(/\/?$/, "/");
 const SERVIDOR = `http://localhost:${PORTA}`;
@@ -123,9 +123,10 @@ const alvosPequenos = (p) =>
 async function buscarNoPainel(p, termo) {
   if (!(await p.locator("#dlg-busca").evaluate((d) => d.open))) await p.locator("[data-barra] [data-abrir='dlg-busca'], .cabecalho [data-abrir='dlg-busca']").first().click();
   await p.locator("#busca-campo").fill(termo);
+  // Troca o aviso por um sinal e espera a busca escrever o dela, junto com os resultados.
+  await p.locator("[data-busca-estado]").evaluate((e) => { e.textContent = "esperando"; });
   await p.keyboard.press("Enter");
-  await p.waitForLoadState("networkidle");
-  await p.waitForTimeout(100);
+  await p.waitForFunction(() => document.querySelector("[data-busca-estado]").textContent !== "esperando");
   return { n: await p.locator("[data-busca-resultados] li").count(), estado: await p.locator("[data-busca-estado]").textContent() };
 }
 
@@ -260,7 +261,8 @@ async function testarBusca(navegador) {
   await axe(p, "capítulo com termo buscado", r);
   r.ok(await p.locator("[data-nav='voltar']").isVisible(), "oferece voltar para onde eu estava");
   await nav.locator("[data-abrir='dlg-busca']").click();
-  r.ok((await p.locator("[data-busca-resultados] li").count()) > 0, "\"Resultados\" reabre o painel com a mesma busca");
+  const reabriu = await p.locator("[data-busca-resultados] li").first().waitFor({ timeout: 5000 }).then(() => true, () => false);
+  r.ok(reabriu, "\"Resultados\" reabre o painel com a mesma busca");
   await buscarNoPainel(p, "texto");
   const marca = await p.evaluate(() => { window.__mesma = true; return location.pathname; });
   await p.locator(`[data-busca-resultados] a[href*='${marca}']`).first().click();
@@ -597,7 +599,10 @@ async function main() {
     // CHROMIUM_PATH: use um Chromium já instalado em vez do baixado por "npx playwright install"
     const navegador = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
     const doModelo = [testarAjustes, testarSumario, testarBoasVindas, testarBusca, testarLeituraEGlossario, testarJustificado, testarLibras];
-    const partes = [testarAxe, ...(LIVRO_DE_EXEMPLO ? doModelo : []), testarTelas, testarEstrutura, testarConferidorDeTemas];
+    const partes = [testarAxe, ...(LIVRO_DE_EXEMPLO ? doModelo : []), testarTelas, testarEstrutura, testarConferidorDeTemas].filter(
+      // LDA_PARTES=Axe,Telas roda só essas partes. Com outra LDA_PORTA, dá para rodar as demais ao mesmo tempo.
+      (parte) => !process.env.LDA_PARTES || process.env.LDA_PARTES.split(",").includes(parte.name.replace("testar", "")),
+    );
     if (!LIVRO_DE_EXEMPLO) console.log("\nOs capítulos de exemplo não estão no livro: as ferramentas de leitura já foram testadas no modelo e ficam de fora.");
     const resultados = await Promise.all(
       partes.map(async (parte) =>

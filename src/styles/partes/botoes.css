@@ -5,6 +5,7 @@
     display: inline-flex; align-items: center; justify-content: center; gap: 0.45em;
     min-width: var(--alvo); min-height: var(--alvo); padding: 0.35em 0.9em;
     font: inherit; font-weight: 700; line-height: 1.3; text-align: start; text-decoration: none;
+    letter-spacing: inherit; word-spacing: inherit; /* o navegador não repassa o espaçamento aos botões */
     color: var(--primaria); background: var(--fundo);
     border: 2px solid var(--primaria); border-radius: var(--raio);
     cursor: pointer;

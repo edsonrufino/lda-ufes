@@ -61,6 +61,12 @@ npm run check
 npm run test:a11y
 ```
 
+Para repetir só uma parte do teste, depois de gerar o livro com `npm run build`:
+
+```bash
+LDA_PARTES=Busca,Telas node scripts/testar-acessibilidade.mjs
+```
+
 E confira à mão o que os testes não pegam:
 
 - [ ] **Teclado:** dá para chegar a tudo com `Tab`, acionar com `Enter`/`Espaço` e sair com `Esc`? O foco aparece sempre e segue uma ordem lógica?
