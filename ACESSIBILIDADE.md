@@ -1,6 +1,8 @@
 # Acessibilidade
 
-Este modelo segue a **WCAG 2.2, nível AA**, e os padrões de interação do **WAI-ARIA Authoring Practices Guide (APG)**.
+Este modelo é feito para atender à **WCAG 2.2, nível AA**, e segue os padrões de interação do **WAI-ARIA Authoring Practices Guide (APG)**.
+
+**Situação em 25/12/2026: atende em parte.** Na [revisão de qualidade](QUALIDADE.md#4-capacidade-de-interação-e-acessibilidade), o livro de exemplo não teve falhas. Três recursos que ele não usa tiveram: **blocos de código** no tema claro (1.4.3), **notas de rodapé** (3.1.2) e **vídeos incorporados** (1.4.10). Até a correção, não declare que um livro com esses recursos atende ao nível AA.
 
 Os blocos citados abaixo (`:::nota`, `:::figura`...) são descritos no [guia para autores](AUTORIA.md); o HTML que geram vem de `src/plugins/remark-diretivas.mjs`.
 
@@ -80,10 +82,11 @@ A tabela abaixo liga cada item da revisão feita no projeto original (`lda-ufes`
 Testes automáticos não substituem pessoas e tecnologias assistivas reais. Antes de cada publicação:
 
 1. **Leitores de tela:** NVDA + Firefox/Chrome (Windows), VoiceOver + Safari (macOS e iOS), TalkBack + Chrome (Android). Em especial: equações em MathML, o sumário, os ajustes, o glossário e a leitura em voz alta junto com o leitor de tela.
-2. **Alto contraste do Windows** (`forced-colors`): bordas dos botões, opções dos ajustes e realces do texto.
+2. **Alto contraste do Windows** (`forced-colors`): bordas dos botões, opções dos ajustes e realces do texto. Na simulação do navegador, tudo continuou visível; falta conferir no Windows.
 3. **Ampliação de 400%** e lupa do sistema.
 4. **Controle por voz** (Voice Control, Voice Access): nomes visíveis batem com os nomes acessíveis.
 5. **Voz:** a voz em português muda de um aparelho para outro.
    **Texto justificado com leitor de tela:** as marcas de divisão das palavras podem mudar a pronúncia em alguns leitores. Elas só existem quando a pessoa escolhe esse alinhamento.
-6. **VLibras:** a qualidade da tradução dos termos, com pessoas surdas; o painel no celular e com leitor de tela. O painel é do governo federal e não segue os ajustes de letra e cores do livro.
-7. **Conteúdo real:** a qualidade do texto alternativo e das descrições só pode ser avaliada por pessoas.
+6. **Safari no Mac, no iPhone e no iPad:** o motor parecido, no Linux, mostrou que `Esc` não fecha a busca quando o foco está no campo (Q4 da [revisão de qualidade](QUALIDADE.md#o-que-corrigir)). O Firefox passou sem falhas.
+7. **VLibras:** a qualidade da tradução dos termos, com pessoas surdas; o painel no celular e com leitor de tela. O painel é do governo federal e não segue os ajustes de letra e cores do livro.
+8. **Conteúdo real:** a qualidade do texto alternativo e das descrições só pode ser avaliada por pessoas.

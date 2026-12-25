@@ -139,6 +139,8 @@ Os componentes interativos usam HTML nativo sempre que possível (`<dialog>`, `p
 | Avisos do conteúdo em modo estrito | `LDA_ESTRITO=1` | Junto com o teste de acessibilidade |
 | Importador | documento `para-autores/exemplo-de-capitulo.docx` | Em cada envio e pull request |
 
+**Limites de hoje:** os testes rodam só no Chromium e só veem os recursos que estão no livro de exemplo. Por isso não pegaram as falhas do bloco de código, das notas de rodapé e da busca no motor do Safari (Q1, Q3 e Q4 em [QUALIDADE.md](QUALIDADE.md#o-que-corrigir)).
+
 Os testes automáticos pegam boa parte dos problemas, mas não todos. Leitores de tela, compreensão do texto e uso real precisam de teste manual e com pessoas (veja [ACESSIBILIDADE.md](ACESSIBILIDADE.md#o-que-ainda-precisa-de-teste-manual)).
 
 ## Publicação
