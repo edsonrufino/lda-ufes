@@ -73,6 +73,8 @@ E confira à mão o que os testes não pegam:
 - [ ] **Leitor de tela:** o elemento é anunciado com nome, papel e estado certos? Teste com o [NVDA](https://www.nvaccess.org) (Windows) ou o VoiceOver (macOS, iOS).
 - [ ] **Zoom e texto grande:** a página funciona com zoom de 200% e na largura de 320 px, sem rolagem horizontal?
 - [ ] **Temas:** funciona nos temas claro, escuro e de alto contraste, e no alto contraste do Windows? As cores novas estão em `temas.css`, e não soltas em `partes/`?
+- [ ] **Outros navegadores:** funciona no Firefox e no Safari? `Esc` fecha cada painel, também com o foco num campo? Os testes automáticos rodam só no Chromium.
+- [ ] **Recurso novo:** ele aparece no livro de exemplo (`guia-de-recursos.md`)? Sem isso, os testes não o veem.
 - [ ] **Movimento:** respeita "reduzir movimento" do sistema?
 - [ ] **Documentação:** se a mudança afeta quem escreve, o [AUTORIA.md](AUTORIA.md) foi atualizado? Se afeta o funcionamento, a [ARQUITETURA.md](ARQUITETURA.md)?
 
@@ -111,6 +113,10 @@ Os testes automáticos rodam sozinhos. **Se algum falhar, o *pull request* fica 
 Outra pessoa da equipe revisa, comenta e aprova. Depois do merge, apague a branch.
 
 Se a mudança afeta livros já publicados, combine com a equipe quando gerar novas versões.
+
+## Revisão de qualidade
+
+A cada versão importante, ou uma vez por ano, a equipe avalia o projeto inteiro. O método, a última avaliação e o passo a passo estão em [QUALIDADE.md](QUALIDADE.md#como-repetir). Os problemas têm um número (Q1, Q2…): cite-o na *issue* e no *pull request* que o corrige, e atualize a tabela.
 
 ## Quando ficar em dúvida
 

@@ -201,6 +201,24 @@ Se a palavra não estiver no glossário, ela fica como texto comum e aparece um 
 
 A caixa da explicação tem o botão **Ver em Libras**. Ele abre o VLibras, serviço do governo federal, e traduz o termo. A tradução é automática: confira o resultado com uma pessoa que saiba Libras, principalmente em termos técnicos. Para tirar o botão do livro, escreva `vlibras: false` em `acessibilidade`, no arquivo `conteudo/livro.yaml`.
 
+### Palavras em outro idioma
+
+Marque o idioma para o leitor de tela usar a pronúncia certa:
+
+```md
+O termo <span lang="en">open source</span> aparece em vários textos.
+```
+
+Use `en` para inglês, `es` para espanhol e `fr` para francês. Não é preciso marcar nomes próprios nem palavras já comuns em português, como "software".
+
+### Recursos que ainda têm falhas
+
+Evite estes três até o modelo ser corrigido (veja a [revisão de qualidade](QUALIDADE.md#o-que-corrigir)):
+
+- **Bloco de código:** o texto quase não aparece no tema claro.
+- **Nota de rodapé:** o leitor de tela anuncia o título em inglês. Se puder, use uma caixa `:::nota`.
+- **Vídeo incorporado:** pode passar da largura da tela no celular. Prefira um link para o vídeo.
+
 ## 6. Como colocar imagens
 
 1. Copie a imagem para a pasta `conteudo/imagens`.
@@ -293,6 +311,8 @@ x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
 $$
 :::
 ```
+
+**Preço em reais:** escreva uma barra invertida antes do cifrão, assim: `R\$ 10`. Sem ela, dois preços no mesmo parágrafo viram uma fórmula, e o sistema não avisa. Se o texto veio do Word pelo importador, isso já está feito.
 
 Não use imagem de equação: o leitor de tela não consegue ler. Se não houver outra saída, use uma figura e escreva no texto alternativo como a fórmula é lida em voz alta. Exemplo: "x é igual a menos b, mais ou menos a raiz de b ao quadrado menos 4ac, tudo dividido por 2a".
 
@@ -454,6 +474,7 @@ Confira cada item:
 - [ ] Os títulos seguem a ordem `##` e `###`, sem pular níveis.
 - [ ] Os links dizem para onde levam.
 - [ ] As equações estão em LaTeX, e não em imagem.
+- [ ] Os preços em reais aparecem certos na prévia (`R\$ 10`).
 - [ ] As tabelas têm título e cabeçalho.
 - [ ] As legendas não trazem "Figura 1" ou "Tabela 1" escritos à mão.
 - [ ] Todas as obras citadas estão no `referencias.bib`.

@@ -20,6 +20,7 @@ O LDA é uma iniciativa do Laboratório de Design Instrucional (LDI), da Superin
 | Saber o que foi feito para a acessibilidade | [Acessibilidade](ACESSIBILIDADE.md) |
 | Mudar o visual ou o funcionamento | [Como contribuir](CONTRIBUINDO.md) e [Arquitetura](ARQUITETURA.md) |
 | Entender as decisões do projeto | [Planejamento](PLANEJAMENTO.md) |
+| Saber o que ainda precisa ser corrigido | [Revisão de qualidade](QUALIDADE.md) |
 
 ## Do modelo ao livro no ar
 
@@ -226,6 +227,7 @@ Na prévia do GitHub Pages, o `.github/workflows/publicar.yml` preenche `LDA_SIT
 - [AUTORIA.md](AUTORIA.md): guia para quem monta o livro.
 - [para-autores/como-preparar-seu-texto.md](para-autores/como-preparar-seu-texto.md): guia para quem escreve no Word ou no Google Docs.
 - [ACESSIBILIDADE.md](ACESSIBILIDADE.md): o que foi feito para atender à WCAG 2.2 e ao WAI-ARIA.
+- [QUALIDADE.md](QUALIDADE.md): revisão de qualidade do projeto, com o método, os resultados e o que corrigir.
 - [PRIORIDADES-DESIGN.md](PRIORIDADES-DESIGN.md): mudanças de visual a decidir.
 - [REVISAO-ACESSIBILIDADE.md](REVISAO-ACESSIBILIDADE.md): revisão da versão anterior, feita em React.
 

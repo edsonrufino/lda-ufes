@@ -76,6 +76,9 @@ Um modelo aberto para produzir **livros digitais acessíveis** na SEAD/UFES, em 
 | D37 | 24/12/2026 | O CSS que não se edita é dividido em **uma parte por assunto** (`src/styles/partes/`). `temas.css` continua sendo o único arquivo a editar. Substitui a segunda metade de D36. | `global.css` passou de 500 linhas e ficou difícil de percorrer. A pasta separada mantém a proteção contra edição por engano. O CSS gerado ficou idêntico, byte a byte. |
 | D38 | 24/12/2026 | A **busca abre em painel, na mesma página**, como Sumário e Ajustes. A página de busca deixa de existir. | É o caminho do candidato 1 (D28). Quem busca não perde o lugar da leitura. |
 | D39 | 24/12/2026 | **Dois testes com pessoas**: o de leitura (quem usa o livro) e o de instalação (quem faz um livro com o modelo). Cada um tem participantes, tarefas e roteiro próprios. | São públicos e problemas diferentes. Um livro ótimo de ler ainda pode ser impossível de publicar sem ajuda. |
+| D41 | 25/12/2026 | A **revisão de qualidade** segue a ISO/IEC 25010:2023 (o que avaliar), a ISO/IEC 25040:2024 (em que ordem) e a WCAG-EM 2.0 (como avaliar a acessibilidade). Repete-se a cada versão importante ou uma vez por ano. | Cobre o projeto todo, não só o que uma ferramenta mede, e permite comparar uma revisão com a outra. Lighthouse e axe são instrumentos, não o método. Justificativa e alternativas em [QUALIDADE.md](QUALIDADE.md#a-metodologia-e-por-que-ela). |
+
+A D40, sobre a barra embaixo, está em teste e registrada só na branch `barra-inferior`.
 
 ### Regras para manter EPUB e PDF possíveis
 
@@ -91,6 +94,7 @@ EPUB 3 e PDF são extras, não prioridade. Para não fechar essa porta:
 
 | Prioridade | O quê | Onde está detalhado |
 | --- | --- | --- |
+| 0 | Corrigir as falhas altas da revisão de qualidade (Q1 a Q5), **antes** dos testes com pessoas; depois, as médias (Q6 a Q14) | [QUALIDADE.md](QUALIDADE.md#o-que-corrigir) |
 | 1 | Testar o importador com capítulos reais do Word e do Google Docs e ajustar | — |
 | 2 | Testes com leitores e testes de instalação; transformar os achados em *issues* | [Testes de usabilidade](#testes-de-usabilidade), [Teste de instalação](#teste-de-instalação) |
 | 3 | Testar com pessoas o modelo com o design novo (D32) e ajustar; avaliar com pessoas surdas a tradução dos termos (D34) | [PRIORIDADES-DESIGN.md](PRIORIDADES-DESIGN.md#consolidação-de-dezembro-de-2026) |
